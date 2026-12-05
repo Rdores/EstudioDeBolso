@@ -10,6 +10,8 @@ tests/
     audio/test_audio.mp3      # locução edge-tts (pt-BR-AntonioNeural)
     audio/test_audio.json     # duração exata + timestamps word-level
     images/test_img.jpg       # imagem DuckDuckGo validada (>= 500px)
+    images/neymar.jpg         # retrato vertical do Neymar, sem marca d'água
+    images/neymar.json        # fonte/autoria/licença (CC BY 3.0)
     sfx/whoosh.mp3            # efeito via yt-dlp + ffmpeg loudnorm
     video/                    # reservado para clipes --ytdl-video
   results/last_run.json       # registro da última execução real
@@ -18,6 +20,10 @@ tests/
 
 Os mesmos arquivos ficam em `assets/` (usados pelo estúdio) e em
 `tests/fixtures/` (cópia imutável para regressão).
+
+`neymar.jpg` vem do Wikimedia Commons, é CC BY 3.0 e exibe crédito em
+`neymar.json`: **Danilo Borges/copa2014.gov.br**. Mantenha a atribuição se a
+imagem for usada em um vídeo publicado.
 
 ## Rodar
 

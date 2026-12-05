@@ -1,0 +1,12 @@
+{
+  "file": "tests/fixtures/images/neymar.jpg",
+  "subject": "Neymar Jr",
+  "source": "https://commons.wikimedia.org/wiki/File:Neymar_Barcelona_presentation_1.jpg",
+  "author": "Danilo Borges/copa2014.gov.br",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "attribution_required": true,
+  "width": 1662,
+  "height": 2401,
+  "watermark": false
+}
