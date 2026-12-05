@@ -1,5 +1,6 @@
 node_modules/
 .hyperframes/
+.transcode-cache/
 *.log
 
 # Estúdio Python / mídia gerada
@@ -11,5 +12,9 @@ assets/sfx/*
 assets/cache/*
 !assets/sfx/.gitkeep
 !assets/sfx/whoosh.mp3
+!assets/sfx/scratch.mp3
+!assets/sfx/boom.mp3
+!assets/sfx/riser.mp3
+!assets/sfx/blip.mp3
 !assets/cache/.gitkeep
 !assets/cache/test_img.jpg

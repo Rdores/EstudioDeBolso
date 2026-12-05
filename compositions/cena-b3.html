@@ -1,0 +1,80 @@
+<!-- hyperframes-registry-item: cena-b3 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #04060d;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="cena-b3">
+      <div class="fachada" data-start="0" data-duration="12"></div>
+      <div class="cartaz" data-start="0" data-duration="12">IBOVESPA</div>
+      <div class="grafico" data-start="0" data-duration="12">
+        <div class="ibovespa-label">Termômetro das maiores empresas da B3</div>
+      </div>
+      <div class="termometro">
+        <div class="mercury" id="mercury-bar"></div>
+      </div>
+      <div class="seta" data-start="0" data-duration="12"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      var tl = gsap.timeline({ paused: true });
+
+      // Cinematic zoom in
+      tl.fromTo(
+        "#root",
+        { scale: 1.1 },
+        { scale: 1, duration: 2, ease: "power3.out" },
+        0
+      );
+
+      // Label fade-in
+      tl.fromTo(
+        ".cartaz",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5, ease: "power2.out" },
+        0.5
+      );
+
+      // Pulse no gráfico (4 cycles in 12s)
+      tl.to(
+        ".grafico",
+        { y: -5, duration: 3, ease: "power2.inOut", repeat: 3, yoyo: true },
+        1
+      );
+
+      // Animate mercury bar
+      tl.to(
+        "#mercury-bar",
+        { borderLeftWidth: "120px", duration: 3, ease: "power2.out" },
+        2
+      );
+
+      // Setinha animada
+      tl.to(
+        ".seta",
+        { y: -20, duration: 0.5, ease: "power2.inOut", repeat: 3, yoyo: true },
+        3
+      );
+
+      window.__timelines["cena-b3"] = tl;
+    </script>
+  </body>
+</html>

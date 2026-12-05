@@ -1,0 +1,2162 @@
+{
+  "text": "Você acha que quando compra uma ação no celular, o seu dinheiro vai direto pra empresa? Mentira. Eu vou te explicar a Bolsa de Valores do jeito mais simples que você já viu. No Brasil, toda essa negociação acontece dentro da B3, a nossa Bolsa de Valores. E sabe o Ibovespa que passa toda hora no jornal? Ele não é uma ação. Ele é só um termômetro que mostra se as maiores empresas da B3 estão subindo ou caindo juntas. Agora, o segredo está dividido em dois mercados. O primeiro é o Mercado Primário. É quando uma empresa decide abrir o capital pela primeira vez, o famoso IPO. Aqui sim, a empresa cria ações novas e vende direto para grandes bancos, fundos e investidores. Nessa hora, o dinheiro vai pro caixa da empresa. Depois disso, começa o Mercado Secundário. É aqui que você entra pelo seu aplicativo. Quando você compra uma ação hoje, você não está comprando da empresa. Você está comprando de outro investidor que decidiu vender a parte dele. A empresa não vê um centavo disso. Resumo simples: no primário, a empresa vende. No secundário, os investidores trocam entre si. Salva esse vídeo pra nunca mais confundir!",
+  "voice": "pt-BR-AntonioNeural",
+  "audio": "/workspaces/projetoCode/assets/bolsa_voz.mp3",
+  "duration": 82.416,
+  "duration_ms": 82416,
+  "language": "pt",
+  "words": [
+    {
+      "word": " Você",
+      "start": 0.0,
+      "end": 0.44
+    },
+    {
+      "word": " acha",
+      "start": 0.44,
+      "end": 0.76
+    },
+    {
+      "word": " que,",
+      "start": 0.76,
+      "end": 0.96
+    },
+    {
+      "word": " quando",
+      "start": 1.08,
+      "end": 1.18
+    },
+    {
+      "word": " compra",
+      "start": 1.18,
+      "end": 1.5
+    },
+    {
+      "word": " uma",
+      "start": 1.5,
+      "end": 1.64
+    },
+    {
+      "word": " ação",
+      "start": 1.64,
+      "end": 1.92
+    },
+    {
+      "word": " no",
+      "start": 1.92,
+      "end": 2.02
+    },
+    {
+      "word": " celular,",
+      "start": 2.02,
+      "end": 2.4
+    },
+    {
+      "word": " o",
+      "start": 2.84,
+      "end": 2.94
+    },
+    {
+      "word": " seu",
+      "start": 2.94,
+      "end": 3.06
+    },
+    {
+      "word": " dinheiro",
+      "start": 3.06,
+      "end": 3.4
+    },
+    {
+      "word": " vai",
+      "start": 3.4,
+      "end": 3.62
+    },
+    {
+      "word": " direto",
+      "start": 3.62,
+      "end": 4.0
+    },
+    {
+      "word": " para",
+      "start": 4.0,
+      "end": 4.16
+    },
+    {
+      "word": " a",
+      "start": 4.16,
+      "end": 4.24
+    },
+    {
+      "word": " empresa?",
+      "start": 4.24,
+      "end": 4.48
+    },
+    {
+      "word": " Mentira!",
+      "start": 5.6,
+      "end": 6.12
+    },
+    {
+      "word": " Eu",
+      "start": 6.96,
+      "end": 7.22
+    },
+    {
+      "word": " vou",
+      "start": 7.22,
+      "end": 7.42
+    },
+    {
+      "word": " te",
+      "start": 7.42,
+      "end": 7.58
+    },
+    {
+      "word": " explicar",
+      "start": 7.58,
+      "end": 7.92
+    },
+    {
+      "word": " a",
+      "start": 7.92,
+      "end": 8.14
+    },
+    {
+      "word": " bolsa",
+      "start": 8.14,
+      "end": 8.4
+    },
+    {
+      "word": " de",
+      "start": 8.4,
+      "end": 8.54
+    },
+    {
+      "word": " valores",
+      "start": 8.54,
+      "end": 8.86
+    },
+    {
+      "word": " do",
+      "start": 8.86,
+      "end": 9.14
+    },
+    {
+      "word": " jeito",
+      "start": 9.14,
+      "end": 9.34
+    },
+    {
+      "word": " mais",
+      "start": 9.34,
+      "end": 9.62
+    },
+    {
+      "word": " simples",
+      "start": 9.62,
+      "end": 10.04
+    },
+    {
+      "word": " que",
+      "start": 10.04,
+      "end": 10.3
+    },
+    {
+      "word": " você",
+      "start": 10.3,
+      "end": 10.54
+    },
+    {
+      "word": " já",
+      "start": 10.54,
+      "end": 10.76
+    },
+    {
+      "word": " viu.",
+      "start": 10.76,
+      "end": 10.98
+    },
+    {
+      "word": " No",
+      "start": 11.84,
+      "end": 12.08
+    },
+    {
+      "word": " Brasil,",
+      "start": 12.08,
+      "end": 12.46
+    },
+    {
+      "word": " toda",
+      "start": 12.74,
+      "end": 12.94
+    },
+    {
+      "word": " essa",
+      "start": 12.94,
+      "end": 13.22
+    },
+    {
+      "word": " negociação",
+      "start": 13.22,
+      "end": 13.86
+    },
+    {
+      "word": " acontece",
+      "start": 13.86,
+      "end": 14.24
+    },
+    {
+      "word": " dentro",
+      "start": 14.24,
+      "end": 14.7
+    },
+    {
+      "word": " da",
+      "start": 14.7,
+      "end": 14.88
+    },
+    {
+      "word": " B3",
+      "start": 14.88,
+      "end": 15.28
+    },
+    {
+      "word": " à",
+      "start": 15.28,
+      "end": 15.86
+    },
+    {
+      "word": " nossa",
+      "start": 15.86,
+      "end": 16.12
+    },
+    {
+      "word": " bolsa",
+      "start": 16.12,
+      "end": 16.56
+    },
+    {
+      "word": " de",
+      "start": 16.56,
+      "end": 16.68
+    },
+    {
+      "word": " valores.",
+      "start": 16.68,
+      "end": 17.08
+    },
+    {
+      "word": " E",
+      "start": 18.06,
+      "end": 18.26
+    },
+    {
+      "word": " sabe",
+      "start": 18.26,
+      "end": 18.52
+    },
+    {
+      "word": " o",
+      "start": 18.52,
+      "end": 18.68
+    },
+    {
+      "word": " bovespa",
+      "start": 18.68,
+      "end": 19.14
+    },
+    {
+      "word": " que",
+      "start": 19.14,
+      "end": 19.32
+    },
+    {
+      "word": " passa",
+      "start": 19.32,
+      "end": 19.56
+    },
+    {
+      "word": " toda",
+      "start": 19.56,
+      "end": 19.9
+    },
+    {
+      "word": " a",
+      "start": 19.9,
+      "end": 20.08
+    },
+    {
+      "word": " hora",
+      "start": 20.08,
+      "end": 20.24
+    },
+    {
+      "word": " no",
+      "start": 20.24,
+      "end": 20.4
+    },
+    {
+      "word": " jornal?",
+      "start": 20.4,
+      "end": 20.78
+    },
+    {
+      "word": " Ele",
+      "start": 21.6,
+      "end": 21.92
+    },
+    {
+      "word": " não",
+      "start": 21.92,
+      "end": 22.12
+    },
+    {
+      "word": " é",
+      "start": 22.12,
+      "end": 22.34
+    },
+    {
+      "word": " a",
+      "start": 22.34,
+      "end": 22.44
+    },
+    {
+      "word": " uma",
+      "start": 22.44,
+      "end": 22.54
+    },
+    {
+      "word": " ação.",
+      "start": 22.54,
+      "end": 22.88
+    },
+    {
+      "word": " Ele",
+      "start": 23.68,
+      "end": 24.0
+    },
+    {
+      "word": " é",
+      "start": 24.0,
+      "end": 24.1
+    },
+    {
+      "word": " só",
+      "start": 24.1,
+      "end": 24.3
+    },
+    {
+      "word": " um",
+      "start": 24.3,
+      "end": 24.48
+    },
+    {
+      "word": " termômetro",
+      "start": 24.48,
+      "end": 25.04
+    },
+    {
+      "word": " que",
+      "start": 25.04,
+      "end": 25.22
+    },
+    {
+      "word": " mostra",
+      "start": 25.22,
+      "end": 25.58
+    },
+    {
+      "word": " se",
+      "start": 25.58,
+      "end": 25.8
+    },
+    {
+      "word": " as",
+      "start": 25.8,
+      "end": 25.96
+    },
+    {
+      "word": " maiores",
+      "start": 25.96,
+      "end": 26.28
+    },
+    {
+      "word": " empresas",
+      "start": 26.28,
+      "end": 26.72
+    },
+    {
+      "word": " da",
+      "start": 26.72,
+      "end": 27.0
+    },
+    {
+      "word": " B3",
+      "start": 27.0,
+      "end": 27.36
+    },
+    {
+      "word": " estão",
+      "start": 27.36,
+      "end": 27.76
+    },
+    {
+      "word": " subindo",
+      "start": 27.76,
+      "end": 28.26
+    },
+    {
+      "word": " ou",
+      "start": 28.26,
+      "end": 28.4
+    },
+    {
+      "word": " caindo",
+      "start": 28.4,
+      "end": 28.68
+    },
+    {
+      "word": " juntas.",
+      "start": 28.68,
+      "end": 29.28
+    },
+    {
+      "word": " Agora,",
+      "start": 30.14,
+      "end": 30.52
+    },
+    {
+      "word": " o",
+      "start": 30.94,
+      "end": 31.02
+    },
+    {
+      "word": " segredo",
+      "start": 31.02,
+      "end": 31.5
+    },
+    {
+      "word": " está",
+      "start": 31.5,
+      "end": 31.7
+    },
+    {
+      "word": " dividido",
+      "start": 31.7,
+      "end": 32.16
+    },
+    {
+      "word": " em",
+      "start": 32.16,
+      "end": 32.3
+    },
+    {
+      "word": " dois",
+      "start": 32.3,
+      "end": 32.56
+    },
+    {
+      "word": " mercados.",
+      "start": 32.56,
+      "end": 33.14
+    },
+    {
+      "word": " O",
+      "start": 34.1,
+      "end": 34.32
+    },
+    {
+      "word": " primeiro",
+      "start": 34.32,
+      "end": 34.62
+    },
+    {
+      "word": " é",
+      "start": 34.62,
+      "end": 34.88
+    },
+    {
+      "word": " o",
+      "start": 34.88,
+      "end": 34.94
+    },
+    {
+      "word": " mercado",
+      "start": 34.94,
+      "end": 35.28
+    },
+    {
+      "word": " primário.",
+      "start": 35.28,
+      "end": 35.88
+    },
+    {
+      "word": " É",
+      "start": 36.68,
+      "end": 36.88
+    },
+    {
+      "word": " quando",
+      "start": 36.88,
+      "end": 37.12
+    },
+    {
+      "word": " uma",
+      "start": 37.12,
+      "end": 37.3
+    },
+    {
+      "word": " empresa",
+      "start": 37.3,
+      "end": 37.62
+    },
+    {
+      "word": " decide",
+      "start": 37.62,
+      "end": 38.02
+    },
+    {
+      "word": " abrir",
+      "start": 38.02,
+      "end": 38.3
+    },
+    {
+      "word": " o",
+      "start": 38.3,
+      "end": 38.48
+    },
+    {
+      "word": " capital",
+      "start": 38.48,
+      "end": 38.78
+    },
+    {
+      "word": " pela",
+      "start": 38.78,
+      "end": 39.02
+    },
+    {
+      "word": " primeira",
+      "start": 39.02,
+      "end": 39.3
+    },
+    {
+      "word": " vez",
+      "start": 39.3,
+      "end": 39.68
+    },
+    {
+      "word": " o",
+      "start": 39.68,
+      "end": 40.1
+    },
+    {
+      "word": " famoso",
+      "start": 40.1,
+      "end": 40.42
+    },
+    {
+      "word": " IPO.",
+      "start": 40.42,
+      "end": 40.88
+    },
+    {
+      "word": " Aqui",
+      "start": 41.84,
+      "end": 42.2
+    },
+    {
+      "word": " sim,",
+      "start": 42.2,
+      "end": 42.5
+    },
+    {
+      "word": " a",
+      "start": 42.86,
+      "end": 42.94
+    },
+    {
+      "word": " empresa",
+      "start": 42.94,
+      "end": 43.22
+    },
+    {
+      "word": " criações",
+      "start": 43.22,
+      "end": 43.96
+    },
+    {
+      "word": " novas",
+      "start": 43.96,
+      "end": 44.3
+    },
+    {
+      "word": " e",
+      "start": 44.3,
+      "end": 44.44
+    },
+    {
+      "word": " vem",
+      "start": 44.44,
+      "end": 44.56
+    },
+    {
+      "word": " de",
+      "start": 44.56,
+      "end": 44.72
+    },
+    {
+      "word": " direto",
+      "start": 44.72,
+      "end": 45.08
+    },
+    {
+      "word": " para",
+      "start": 45.08,
+      "end": 45.26
+    },
+    {
+      "word": " grandes",
+      "start": 45.26,
+      "end": 45.66
+    },
+    {
+      "word": " bancos",
+      "start": 45.66,
+      "end": 46.22
+    },
+    {
+      "word": " fundos",
+      "start": 46.22,
+      "end": 46.94
+    },
+    {
+      "word": " investidores.",
+      "start": 46.94,
+      "end": 47.64
+    },
+    {
+      "word": " Nessa",
+      "start": 48.42,
+      "end": 49.06
+    },
+    {
+      "word": " hora,",
+      "start": 49.06,
+      "end": 49.38
+    },
+    {
+      "word": " o",
+      "start": 49.68,
+      "end": 49.76
+    },
+    {
+      "word": " dinheiro",
+      "start": 49.76,
+      "end": 50.04
+    },
+    {
+      "word": " vai",
+      "start": 50.04,
+      "end": 50.3
+    },
+    {
+      "word": " pro",
+      "start": 50.3,
+      "end": 50.48
+    },
+    {
+      "word": " caixa",
+      "start": 50.48,
+      "end": 50.78
+    },
+    {
+      "word": " da",
+      "start": 50.78,
+      "end": 50.92
+    },
+    {
+      "word": " empresa.",
+      "start": 50.92,
+      "end": 51.34
+    },
+    {
+      "word": " Depois",
+      "start": 52.22,
+      "end": 52.58
+    },
+    {
+      "word": " disso,",
+      "start": 52.58,
+      "end": 53.08
+    },
+    {
+      "word": " comece",
+      "start": 53.4,
+      "end": 53.8
+    },
+    {
+      "word": " o",
+      "start": 53.8,
+      "end": 53.9
+    },
+    {
+      "word": " mercado",
+      "start": 53.9,
+      "end": 54.24
+    },
+    {
+      "word": " secundário.",
+      "start": 54.24,
+      "end": 55.06
+    },
+    {
+      "word": " É",
+      "start": 55.64,
+      "end": 56.08
+    },
+    {
+      "word": " aqui",
+      "start": 56.08,
+      "end": 56.32
+    },
+    {
+      "word": " que",
+      "start": 56.32,
+      "end": 56.48
+    },
+    {
+      "word": " você",
+      "start": 56.48,
+      "end": 56.76
+    },
+    {
+      "word": " entra",
+      "start": 56.76,
+      "end": 57.06
+    },
+    {
+      "word": " pelo",
+      "start": 57.06,
+      "end": 57.28
+    },
+    {
+      "word": " seu",
+      "start": 57.28,
+      "end": 57.52
+    },
+    {
+      "word": " aplicativo.",
+      "start": 57.52,
+      "end": 58.26
+    },
+    {
+      "word": " Quando",
+      "start": 59.08,
+      "end": 59.42
+    },
+    {
+      "word": " você",
+      "start": 59.42,
+      "end": 59.68
+    },
+    {
+      "word": " compra",
+      "start": 59.68,
+      "end": 59.92
+    },
+    {
+      "word": " uma",
+      "start": 59.92,
+      "end": 60.2
+    },
+    {
+      "word": " ação",
+      "start": 60.2,
+      "end": 60.46
+    },
+    {
+      "word": " hoje,",
+      "start": 60.46,
+      "end": 60.86
+    },
+    {
+      "word": " você",
+      "start": 61.18,
+      "end": 61.4
+    },
+    {
+      "word": " não",
+      "start": 61.4,
+      "end": 61.56
+    },
+    {
+      "word": " está",
+      "start": 61.56,
+      "end": 61.78
+    },
+    {
+      "word": " comprando",
+      "start": 61.78,
+      "end": 62.16
+    },
+    {
+      "word": " da",
+      "start": 62.16,
+      "end": 62.36
+    },
+    {
+      "word": " empresa.",
+      "start": 62.36,
+      "end": 62.64
+    },
+    {
+      "word": " Você",
+      "start": 63.6,
+      "end": 63.96
+    },
+    {
+      "word": " está",
+      "start": 63.96,
+      "end": 64.2
+    },
+    {
+      "word": " comprando",
+      "start": 64.2,
+      "end": 64.58
+    },
+    {
+      "word": " de",
+      "start": 64.58,
+      "end": 64.82
+    },
+    {
+      "word": " outro",
+      "start": 64.82,
+      "end": 65.06
+    },
+    {
+      "word": " investidor",
+      "start": 65.06,
+      "end": 65.64
+    },
+    {
+      "word": " que",
+      "start": 65.64,
+      "end": 65.88
+    },
+    {
+      "word": " decidiu",
+      "start": 65.88,
+      "end": 66.3
+    },
+    {
+      "word": " vender",
+      "start": 66.3,
+      "end": 66.6
+    },
+    {
+      "word": " a",
+      "start": 66.6,
+      "end": 66.78
+    },
+    {
+      "word": " parte",
+      "start": 66.78,
+      "end": 67.06
+    },
+    {
+      "word": " dele.",
+      "start": 67.06,
+      "end": 67.4
+    },
+    {
+      "word": " A",
+      "start": 68.16,
+      "end": 68.44
+    },
+    {
+      "word": " empresa",
+      "start": 68.44,
+      "end": 68.74
+    },
+    {
+      "word": " não",
+      "start": 68.74,
+      "end": 69.06
+    },
+    {
+      "word": " vê",
+      "start": 69.06,
+      "end": 69.28
+    },
+    {
+      "word": " um",
+      "start": 69.28,
+      "end": 69.44
+    },
+    {
+      "word": " centavo",
+      "start": 69.44,
+      "end": 69.92
+    },
+    {
+      "word": " disso.",
+      "start": 69.92,
+      "end": 70.3
+    },
+    {
+      "word": " Resumo",
+      "start": 71.28,
+      "end": 71.66
+    },
+    {
+      "word": " simples,",
+      "start": 71.66,
+      "end": 72.28
+    },
+    {
+      "word": " no",
+      "start": 72.62,
+      "end": 72.68
+    },
+    {
+      "word": " primário,",
+      "start": 72.68,
+      "end": 73.18
+    },
+    {
+      "word": " a",
+      "start": 73.44,
+      "end": 73.46
+    },
+    {
+      "word": " empresa",
+      "start": 73.46,
+      "end": 73.86
+    },
+    {
+      "word": " vende.",
+      "start": 73.86,
+      "end": 74.3
+    },
+    {
+      "word": " No",
+      "start": 74.78,
+      "end": 75.34
+    },
+    {
+      "word": " secundário,",
+      "start": 75.34,
+      "end": 76.02
+    },
+    {
+      "word": " os",
+      "start": 76.32,
+      "end": 76.46
+    },
+    {
+      "word": " investidores",
+      "start": 76.46,
+      "end": 77.1
+    },
+    {
+      "word": " trocam",
+      "start": 77.1,
+      "end": 77.54
+    },
+    {
+      "word": " entre",
+      "start": 77.54,
+      "end": 77.8
+    },
+    {
+      "word": " si.",
+      "start": 77.8,
+      "end": 78.1
+    },
+    {
+      "word": " Salve",
+      "start": 78.1,
+      "end": 79.5
+    },
+    {
+      "word": " esse",
+      "start": 79.5,
+      "end": 79.7
+    },
+    {
+      "word": " vídeo",
+      "start": 79.7,
+      "end": 80.0
+    },
+    {
+      "word": " para",
+      "start": 80.0,
+      "end": 80.2
+    },
+    {
+      "word": " nunca",
+      "start": 80.2,
+      "end": 80.52
+    },
+    {
+      "word": " mais",
+      "start": 80.52,
+      "end": 80.92
+    },
+    {
+      "word": " confundir.",
+      "start": 80.92,
+      "end": 81.58
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.48,
+      "text": " Você acha que, quando compra uma ação no celular, o seu dinheiro vai direto para a empresa?",
+      "words": [
+        {
+          "word": " Você",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": " acha",
+          "start": 0.44,
+          "end": 0.76
+        },
+        {
+          "word": " que,",
+          "start": 0.76,
+          "end": 0.96
+        },
+        {
+          "word": " quando",
+          "start": 1.08,
+          "end": 1.18
+        },
+        {
+          "word": " compra",
+          "start": 1.18,
+          "end": 1.5
+        },
+        {
+          "word": " uma",
+          "start": 1.5,
+          "end": 1.64
+        },
+        {
+          "word": " ação",
+          "start": 1.64,
+          "end": 1.92
+        },
+        {
+          "word": " no",
+          "start": 1.92,
+          "end": 2.02
+        },
+        {
+          "word": " celular,",
+          "start": 2.02,
+          "end": 2.4
+        },
+        {
+          "word": " o",
+          "start": 2.84,
+          "end": 2.94
+        },
+        {
+          "word": " seu",
+          "start": 2.94,
+          "end": 3.06
+        },
+        {
+          "word": " dinheiro",
+          "start": 3.06,
+          "end": 3.4
+        },
+        {
+          "word": " vai",
+          "start": 3.4,
+          "end": 3.62
+        },
+        {
+          "word": " direto",
+          "start": 3.62,
+          "end": 4.0
+        },
+        {
+          "word": " para",
+          "start": 4.0,
+          "end": 4.16
+        },
+        {
+          "word": " a",
+          "start": 4.16,
+          "end": 4.24
+        },
+        {
+          "word": " empresa?",
+          "start": 4.24,
+          "end": 4.48
+        }
+      ]
+    },
+    {
+      "start": 5.6,
+      "end": 6.12,
+      "text": " Mentira!",
+      "words": [
+        {
+          "word": " Mentira!",
+          "start": 5.6,
+          "end": 6.12
+        }
+      ]
+    },
+    {
+      "start": 6.96,
+      "end": 10.98,
+      "text": " Eu vou te explicar a bolsa de valores do jeito mais simples que você já viu.",
+      "words": [
+        {
+          "word": " Eu",
+          "start": 6.96,
+          "end": 7.22
+        },
+        {
+          "word": " vou",
+          "start": 7.22,
+          "end": 7.42
+        },
+        {
+          "word": " te",
+          "start": 7.42,
+          "end": 7.58
+        },
+        {
+          "word": " explicar",
+          "start": 7.58,
+          "end": 7.92
+        },
+        {
+          "word": " a",
+          "start": 7.92,
+          "end": 8.14
+        },
+        {
+          "word": " bolsa",
+          "start": 8.14,
+          "end": 8.4
+        },
+        {
+          "word": " de",
+          "start": 8.4,
+          "end": 8.54
+        },
+        {
+          "word": " valores",
+          "start": 8.54,
+          "end": 8.86
+        },
+        {
+          "word": " do",
+          "start": 8.86,
+          "end": 9.14
+        },
+        {
+          "word": " jeito",
+          "start": 9.14,
+          "end": 9.34
+        },
+        {
+          "word": " mais",
+          "start": 9.34,
+          "end": 9.62
+        },
+        {
+          "word": " simples",
+          "start": 9.62,
+          "end": 10.04
+        },
+        {
+          "word": " que",
+          "start": 10.04,
+          "end": 10.3
+        },
+        {
+          "word": " você",
+          "start": 10.3,
+          "end": 10.54
+        },
+        {
+          "word": " já",
+          "start": 10.54,
+          "end": 10.76
+        },
+        {
+          "word": " viu.",
+          "start": 10.76,
+          "end": 10.98
+        }
+      ]
+    },
+    {
+      "start": 11.84,
+      "end": 17.08,
+      "text": " No Brasil, toda essa negociação acontece dentro da B3 à nossa bolsa de valores.",
+      "words": [
+        {
+          "word": " No",
+          "start": 11.84,
+          "end": 12.08
+        },
+        {
+          "word": " Brasil,",
+          "start": 12.08,
+          "end": 12.46
+        },
+        {
+          "word": " toda",
+          "start": 12.74,
+          "end": 12.94
+        },
+        {
+          "word": " essa",
+          "start": 12.94,
+          "end": 13.22
+        },
+        {
+          "word": " negociação",
+          "start": 13.22,
+          "end": 13.86
+        },
+        {
+          "word": " acontece",
+          "start": 13.86,
+          "end": 14.24
+        },
+        {
+          "word": " dentro",
+          "start": 14.24,
+          "end": 14.7
+        },
+        {
+          "word": " da",
+          "start": 14.7,
+          "end": 14.88
+        },
+        {
+          "word": " B3",
+          "start": 14.88,
+          "end": 15.28
+        },
+        {
+          "word": " à",
+          "start": 15.28,
+          "end": 15.86
+        },
+        {
+          "word": " nossa",
+          "start": 15.86,
+          "end": 16.12
+        },
+        {
+          "word": " bolsa",
+          "start": 16.12,
+          "end": 16.56
+        },
+        {
+          "word": " de",
+          "start": 16.56,
+          "end": 16.68
+        },
+        {
+          "word": " valores.",
+          "start": 16.68,
+          "end": 17.08
+        }
+      ]
+    },
+    {
+      "start": 18.06,
+      "end": 20.78,
+      "text": " E sabe o bovespa que passa toda a hora no jornal?",
+      "words": [
+        {
+          "word": " E",
+          "start": 18.06,
+          "end": 18.26
+        },
+        {
+          "word": " sabe",
+          "start": 18.26,
+          "end": 18.52
+        },
+        {
+          "word": " o",
+          "start": 18.52,
+          "end": 18.68
+        },
+        {
+          "word": " bovespa",
+          "start": 18.68,
+          "end": 19.14
+        },
+        {
+          "word": " que",
+          "start": 19.14,
+          "end": 19.32
+        },
+        {
+          "word": " passa",
+          "start": 19.32,
+          "end": 19.56
+        },
+        {
+          "word": " toda",
+          "start": 19.56,
+          "end": 19.9
+        },
+        {
+          "word": " a",
+          "start": 19.9,
+          "end": 20.08
+        },
+        {
+          "word": " hora",
+          "start": 20.08,
+          "end": 20.24
+        },
+        {
+          "word": " no",
+          "start": 20.24,
+          "end": 20.4
+        },
+        {
+          "word": " jornal?",
+          "start": 20.4,
+          "end": 20.78
+        }
+      ]
+    },
+    {
+      "start": 21.6,
+      "end": 22.88,
+      "text": " Ele não é a uma ação.",
+      "words": [
+        {
+          "word": " Ele",
+          "start": 21.6,
+          "end": 21.92
+        },
+        {
+          "word": " não",
+          "start": 21.92,
+          "end": 22.12
+        },
+        {
+          "word": " é",
+          "start": 22.12,
+          "end": 22.34
+        },
+        {
+          "word": " a",
+          "start": 22.34,
+          "end": 22.44
+        },
+        {
+          "word": " uma",
+          "start": 22.44,
+          "end": 22.54
+        },
+        {
+          "word": " ação.",
+          "start": 22.54,
+          "end": 22.88
+        }
+      ]
+    },
+    {
+      "start": 23.8,
+      "end": 29.28,
+      "text": " Ele é só um termômetro que mostra se as maiores empresas da B3 estão subindo ou caindo juntas.",
+      "words": [
+        {
+          "word": " Ele",
+          "start": 23.68,
+          "end": 24.0
+        },
+        {
+          "word": " é",
+          "start": 24.0,
+          "end": 24.1
+        },
+        {
+          "word": " só",
+          "start": 24.1,
+          "end": 24.3
+        },
+        {
+          "word": " um",
+          "start": 24.3,
+          "end": 24.48
+        },
+        {
+          "word": " termômetro",
+          "start": 24.48,
+          "end": 25.04
+        },
+        {
+          "word": " que",
+          "start": 25.04,
+          "end": 25.22
+        },
+        {
+          "word": " mostra",
+          "start": 25.22,
+          "end": 25.58
+        },
+        {
+          "word": " se",
+          "start": 25.58,
+          "end": 25.8
+        },
+        {
+          "word": " as",
+          "start": 25.8,
+          "end": 25.96
+        },
+        {
+          "word": " maiores",
+          "start": 25.96,
+          "end": 26.28
+        },
+        {
+          "word": " empresas",
+          "start": 26.28,
+          "end": 26.72
+        },
+        {
+          "word": " da",
+          "start": 26.72,
+          "end": 27.0
+        },
+        {
+          "word": " B3",
+          "start": 27.0,
+          "end": 27.36
+        },
+        {
+          "word": " estão",
+          "start": 27.36,
+          "end": 27.76
+        },
+        {
+          "word": " subindo",
+          "start": 27.76,
+          "end": 28.26
+        },
+        {
+          "word": " ou",
+          "start": 28.26,
+          "end": 28.4
+        },
+        {
+          "word": " caindo",
+          "start": 28.4,
+          "end": 28.68
+        },
+        {
+          "word": " juntas.",
+          "start": 28.68,
+          "end": 29.28
+        }
+      ]
+    },
+    {
+      "start": 30.14,
+      "end": 33.14,
+      "text": " Agora, o segredo está dividido em dois mercados.",
+      "words": [
+        {
+          "word": " Agora,",
+          "start": 30.14,
+          "end": 30.52
+        },
+        {
+          "word": " o",
+          "start": 30.94,
+          "end": 31.02
+        },
+        {
+          "word": " segredo",
+          "start": 31.02,
+          "end": 31.5
+        },
+        {
+          "word": " está",
+          "start": 31.5,
+          "end": 31.7
+        },
+        {
+          "word": " dividido",
+          "start": 31.7,
+          "end": 32.16
+        },
+        {
+          "word": " em",
+          "start": 32.16,
+          "end": 32.3
+        },
+        {
+          "word": " dois",
+          "start": 32.3,
+          "end": 32.56
+        },
+        {
+          "word": " mercados.",
+          "start": 32.56,
+          "end": 33.14
+        }
+      ]
+    },
+    {
+      "start": 34.1,
+      "end": 35.88,
+      "text": " O primeiro é o mercado primário.",
+      "words": [
+        {
+          "word": " O",
+          "start": 34.1,
+          "end": 34.32
+        },
+        {
+          "word": " primeiro",
+          "start": 34.32,
+          "end": 34.62
+        },
+        {
+          "word": " é",
+          "start": 34.62,
+          "end": 34.88
+        },
+        {
+          "word": " o",
+          "start": 34.88,
+          "end": 34.94
+        },
+        {
+          "word": " mercado",
+          "start": 34.94,
+          "end": 35.28
+        },
+        {
+          "word": " primário.",
+          "start": 35.28,
+          "end": 35.88
+        }
+      ]
+    },
+    {
+      "start": 36.68,
+      "end": 40.88,
+      "text": " É quando uma empresa decide abrir o capital pela primeira vez o famoso IPO.",
+      "words": [
+        {
+          "word": " É",
+          "start": 36.68,
+          "end": 36.88
+        },
+        {
+          "word": " quando",
+          "start": 36.88,
+          "end": 37.12
+        },
+        {
+          "word": " uma",
+          "start": 37.12,
+          "end": 37.3
+        },
+        {
+          "word": " empresa",
+          "start": 37.3,
+          "end": 37.62
+        },
+        {
+          "word": " decide",
+          "start": 37.62,
+          "end": 38.02
+        },
+        {
+          "word": " abrir",
+          "start": 38.02,
+          "end": 38.3
+        },
+        {
+          "word": " o",
+          "start": 38.3,
+          "end": 38.48
+        },
+        {
+          "word": " capital",
+          "start": 38.48,
+          "end": 38.78
+        },
+        {
+          "word": " pela",
+          "start": 38.78,
+          "end": 39.02
+        },
+        {
+          "word": " primeira",
+          "start": 39.02,
+          "end": 39.3
+        },
+        {
+          "word": " vez",
+          "start": 39.3,
+          "end": 39.68
+        },
+        {
+          "word": " o",
+          "start": 39.68,
+          "end": 40.1
+        },
+        {
+          "word": " famoso",
+          "start": 40.1,
+          "end": 40.42
+        },
+        {
+          "word": " IPO.",
+          "start": 40.42,
+          "end": 40.88
+        }
+      ]
+    },
+    {
+      "start": 41.84,
+      "end": 47.64,
+      "text": " Aqui sim, a empresa criações novas e vem de direto para grandes bancos fundos investidores.",
+      "words": [
+        {
+          "word": " Aqui",
+          "start": 41.84,
+          "end": 42.2
+        },
+        {
+          "word": " sim,",
+          "start": 42.2,
+          "end": 42.5
+        },
+        {
+          "word": " a",
+          "start": 42.86,
+          "end": 42.94
+        },
+        {
+          "word": " empresa",
+          "start": 42.94,
+          "end": 43.22
+        },
+        {
+          "word": " criações",
+          "start": 43.22,
+          "end": 43.96
+        },
+        {
+          "word": " novas",
+          "start": 43.96,
+          "end": 44.3
+        },
+        {
+          "word": " e",
+          "start": 44.3,
+          "end": 44.44
+        },
+        {
+          "word": " vem",
+          "start": 44.44,
+          "end": 44.56
+        },
+        {
+          "word": " de",
+          "start": 44.56,
+          "end": 44.72
+        },
+        {
+          "word": " direto",
+          "start": 44.72,
+          "end": 45.08
+        },
+        {
+          "word": " para",
+          "start": 45.08,
+          "end": 45.26
+        },
+        {
+          "word": " grandes",
+          "start": 45.26,
+          "end": 45.66
+        },
+        {
+          "word": " bancos",
+          "start": 45.66,
+          "end": 46.22
+        },
+        {
+          "word": " fundos",
+          "start": 46.22,
+          "end": 46.94
+        },
+        {
+          "word": " investidores.",
+          "start": 46.94,
+          "end": 47.64
+        }
+      ]
+    },
+    {
+      "start": 48.42,
+      "end": 51.34,
+      "text": " Nessa hora, o dinheiro vai pro caixa da empresa.",
+      "words": [
+        {
+          "word": " Nessa",
+          "start": 48.42,
+          "end": 49.06
+        },
+        {
+          "word": " hora,",
+          "start": 49.06,
+          "end": 49.38
+        },
+        {
+          "word": " o",
+          "start": 49.68,
+          "end": 49.76
+        },
+        {
+          "word": " dinheiro",
+          "start": 49.76,
+          "end": 50.04
+        },
+        {
+          "word": " vai",
+          "start": 50.04,
+          "end": 50.3
+        },
+        {
+          "word": " pro",
+          "start": 50.3,
+          "end": 50.48
+        },
+        {
+          "word": " caixa",
+          "start": 50.48,
+          "end": 50.78
+        },
+        {
+          "word": " da",
+          "start": 50.78,
+          "end": 50.92
+        },
+        {
+          "word": " empresa.",
+          "start": 50.92,
+          "end": 51.34
+        }
+      ]
+    },
+    {
+      "start": 52.22,
+      "end": 55.06,
+      "text": " Depois disso, comece o mercado secundário.",
+      "words": [
+        {
+          "word": " Depois",
+          "start": 52.22,
+          "end": 52.58
+        },
+        {
+          "word": " disso,",
+          "start": 52.58,
+          "end": 53.08
+        },
+        {
+          "word": " comece",
+          "start": 53.4,
+          "end": 53.8
+        },
+        {
+          "word": " o",
+          "start": 53.8,
+          "end": 53.9
+        },
+        {
+          "word": " mercado",
+          "start": 53.9,
+          "end": 54.24
+        },
+        {
+          "word": " secundário.",
+          "start": 54.24,
+          "end": 55.06
+        }
+      ]
+    },
+    {
+      "start": 55.64,
+      "end": 58.26,
+      "text": " É aqui que você entra pelo seu aplicativo.",
+      "words": [
+        {
+          "word": " É",
+          "start": 55.64,
+          "end": 56.08
+        },
+        {
+          "word": " aqui",
+          "start": 56.08,
+          "end": 56.32
+        },
+        {
+          "word": " que",
+          "start": 56.32,
+          "end": 56.48
+        },
+        {
+          "word": " você",
+          "start": 56.48,
+          "end": 56.76
+        },
+        {
+          "word": " entra",
+          "start": 56.76,
+          "end": 57.06
+        },
+        {
+          "word": " pelo",
+          "start": 57.06,
+          "end": 57.28
+        },
+        {
+          "word": " seu",
+          "start": 57.28,
+          "end": 57.52
+        },
+        {
+          "word": " aplicativo.",
+          "start": 57.52,
+          "end": 58.26
+        }
+      ]
+    },
+    {
+      "start": 59.08,
+      "end": 62.64,
+      "text": " Quando você compra uma ação hoje, você não está comprando da empresa.",
+      "words": [
+        {
+          "word": " Quando",
+          "start": 59.08,
+          "end": 59.42
+        },
+        {
+          "word": " você",
+          "start": 59.42,
+          "end": 59.68
+        },
+        {
+          "word": " compra",
+          "start": 59.68,
+          "end": 59.92
+        },
+        {
+          "word": " uma",
+          "start": 59.92,
+          "end": 60.2
+        },
+        {
+          "word": " ação",
+          "start": 60.2,
+          "end": 60.46
+        },
+        {
+          "word": " hoje,",
+          "start": 60.46,
+          "end": 60.86
+        },
+        {
+          "word": " você",
+          "start": 61.18,
+          "end": 61.4
+        },
+        {
+          "word": " não",
+          "start": 61.4,
+          "end": 61.56
+        },
+        {
+          "word": " está",
+          "start": 61.56,
+          "end": 61.78
+        },
+        {
+          "word": " comprando",
+          "start": 61.78,
+          "end": 62.16
+        },
+        {
+          "word": " da",
+          "start": 62.16,
+          "end": 62.36
+        },
+        {
+          "word": " empresa.",
+          "start": 62.36,
+          "end": 62.64
+        }
+      ]
+    },
+    {
+      "start": 63.6,
+      "end": 67.4,
+      "text": " Você está comprando de outro investidor que decidiu vender a parte dele.",
+      "words": [
+        {
+          "word": " Você",
+          "start": 63.6,
+          "end": 63.96
+        },
+        {
+          "word": " está",
+          "start": 63.96,
+          "end": 64.2
+        },
+        {
+          "word": " comprando",
+          "start": 64.2,
+          "end": 64.58
+        },
+        {
+          "word": " de",
+          "start": 64.58,
+          "end": 64.82
+        },
+        {
+          "word": " outro",
+          "start": 64.82,
+          "end": 65.06
+        },
+        {
+          "word": " investidor",
+          "start": 65.06,
+          "end": 65.64
+        },
+        {
+          "word": " que",
+          "start": 65.64,
+          "end": 65.88
+        },
+        {
+          "word": " decidiu",
+          "start": 65.88,
+          "end": 66.3
+        },
+        {
+          "word": " vender",
+          "start": 66.3,
+          "end": 66.6
+        },
+        {
+          "word": " a",
+          "start": 66.6,
+          "end": 66.78
+        },
+        {
+          "word": " parte",
+          "start": 66.78,
+          "end": 67.06
+        },
+        {
+          "word": " dele.",
+          "start": 67.06,
+          "end": 67.4
+        }
+      ]
+    },
+    {
+      "start": 68.16,
+      "end": 70.3,
+      "text": " A empresa não vê um centavo disso.",
+      "words": [
+        {
+          "word": " A",
+          "start": 68.16,
+          "end": 68.44
+        },
+        {
+          "word": " empresa",
+          "start": 68.44,
+          "end": 68.74
+        },
+        {
+          "word": " não",
+          "start": 68.74,
+          "end": 69.06
+        },
+        {
+          "word": " vê",
+          "start": 69.06,
+          "end": 69.28
+        },
+        {
+          "word": " um",
+          "start": 69.28,
+          "end": 69.44
+        },
+        {
+          "word": " centavo",
+          "start": 69.44,
+          "end": 69.92
+        },
+        {
+          "word": " disso.",
+          "start": 69.92,
+          "end": 70.3
+        }
+      ]
+    },
+    {
+      "start": 71.28,
+      "end": 74.3,
+      "text": " Resumo simples, no primário, a empresa vende.",
+      "words": [
+        {
+          "word": " Resumo",
+          "start": 71.28,
+          "end": 71.66
+        },
+        {
+          "word": " simples,",
+          "start": 71.66,
+          "end": 72.28
+        },
+        {
+          "word": " no",
+          "start": 72.62,
+          "end": 72.68
+        },
+        {
+          "word": " primário,",
+          "start": 72.68,
+          "end": 73.18
+        },
+        {
+          "word": " a",
+          "start": 73.44,
+          "end": 73.46
+        },
+        {
+          "word": " empresa",
+          "start": 73.46,
+          "end": 73.86
+        },
+        {
+          "word": " vende.",
+          "start": 73.86,
+          "end": 74.3
+        }
+      ]
+    },
+    {
+      "start": 74.78,
+      "end": 78.1,
+      "text": " No secundário, os investidores trocam entre si.",
+      "words": [
+        {
+          "word": " No",
+          "start": 74.78,
+          "end": 75.34
+        },
+        {
+          "word": " secundário,",
+          "start": 75.34,
+          "end": 76.02
+        },
+        {
+          "word": " os",
+          "start": 76.32,
+          "end": 76.46
+        },
+        {
+          "word": " investidores",
+          "start": 76.46,
+          "end": 77.1
+        },
+        {
+          "word": " trocam",
+          "start": 77.1,
+          "end": 77.54
+        },
+        {
+          "word": " entre",
+          "start": 77.54,
+          "end": 77.8
+        },
+        {
+          "word": " si.",
+          "start": 77.8,
+          "end": 78.1
+        }
+      ]
+    },
+    {
+      "start": 78.1,
+      "end": 81.58,
+      "text": " Salve esse vídeo para nunca mais confundir.",
+      "words": [
+        {
+          "word": " Salve",
+          "start": 78.1,
+          "end": 79.5
+        },
+        {
+          "word": " esse",
+          "start": 79.5,
+          "end": 79.7
+        },
+        {
+          "word": " vídeo",
+          "start": 79.7,
+          "end": 80.0
+        },
+        {
+          "word": " para",
+          "start": 80.0,
+          "end": 80.2
+        },
+        {
+          "word": " nunca",
+          "start": 80.2,
+          "end": 80.52
+        },
+        {
+          "word": " mais",
+          "start": 80.52,
+          "end": 80.92
+        },
+        {
+          "word": " confundir.",
+          "start": 80.92,
+          "end": 81.58
+        }
+      ]
+    }
+  ]
+}

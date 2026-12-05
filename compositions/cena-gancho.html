@@ -1,0 +1,94 @@
+<!-- hyperframes-registry-item: cena-gancho -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #04060d;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="cena-gancho">
+      <div class="card" data-start="0" data-duration="8">
+        <div class="texto-grande" id="hook-text">SEU DINHEIRO VAI PRA EMPRESA?</div>
+        <div class="carimbo" id="mentira-carimbo">MENTIRA!</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      var tl = gsap.timeline({ paused: true });
+
+      // Hook text entrance with scale up
+      tl.fromTo(
+        "#hook-text",
+        { opacity: 0, scale: 1.2 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" },
+        0.2
+      );
+
+      // Red stamp "MENTIRA!" entrance with quick scale
+      tl.fromTo(
+        "#mentira-carimbo",
+        { opacity: 0, scale: 0.5 },
+        { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" },
+        0.5
+      );
+
+      // Flash on "MENTIRA!" - brighten then fade
+      tl.to("#mentira-carimbo", {
+        opacity: 1, duration: 0.1, ease: "power2.in",
+        onComplete: function() {
+          this.target.style.textShadow = "0 0 20px #ff0, 0 0 40px #ff0";
+        }
+      }, 0.7);
+      tl.to("#mentira-carimbo", {
+        textShadow: "0 0 0 #ff0",
+        duration: 0.3, ease: "power2.out",
+      }, 0.8);
+
+      // Camera shake during "MENTIRA!" moment (5.5s to 6.5s into the 8s scene)
+      tl.to({}, {
+        duration: 8,
+        ease: "none",
+        onUpdate: function () {
+          var t = tl.time();
+          if (t >= 5.5 && t < 6.5) {
+            var progress = (t - 5.5) / 1.0;
+            var shake = Math.sin(progress * Math.PI * 4) * (1 - progress) * 5;
+            var root = document.getElementById("root");
+            root.style.transform = `translateY(${shake}px)`;
+          } else {
+            var root = document.getElementById("root");
+            root.style.transform = "";
+          }
+        }
+      });
+
+      // Text exit
+      tl.to("#hook-text", {
+        opacity: 0, scale: 0.9, duration: 0.5, ease: "power2.in" },
+        7.5
+      );
+      tl.to("#mentira-carimbo", {
+        opacity: 0, duration: 0.3, ease: "power2.in" },
+        7.5
+      );
+
+      window.__timelines["cena-gancho"] = tl;
+    </script>
+  </body>
+</html>

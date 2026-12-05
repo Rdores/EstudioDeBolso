@@ -1,0 +1,158 @@
+<template>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      pointer-events: none;
+    }
+
+    .cap-group {
+      left: 72px;
+      right: 72px;
+      top: auto;
+      bottom: 268px;
+      height: auto;
+      inset: auto 72px 268px 72px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cap-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 576px;
+      padding: 12px 18px;
+      background: rgba(6, 3, 8, 0.8);
+      border-left: 6px solid #ffe600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .cap-word {
+      display: inline-block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+      transform-origin: 50% 80%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-overlay" data-width="720" data-height="1280">
+    <div id="cap-g0" class="clip cap-group" data-start="0" data-duration="0.44" data-track-index="0">
+      <div id="cap-inner-0" class="cap-inner">
+        <span id="cap-w0" class="cap-word" data-var-text="capW0">Ficou?</span>
+      </div>
+    </div>
+
+    <div id="cap-g1" class="clip cap-group" data-start="0.52" data-duration="0.22" data-track-index="0">
+      <div id="cap-inner-1" class="cap-inner">
+        <span id="cap-w1" class="cap-word" data-var-text="capW1">Não</span>
+        <span id="cap-w2" class="cap-word" data-var-text="capW2">é</span>
+        <span id="cap-w3" class="cap-word" data-var-text="capW3">assim?</span>
+      </div>
+    </div>
+
+    <div id="cap-g2" class="clip cap-group" data-start="0.84" data-duration="0.5" data-track-index="0">
+      <div id="cap-inner-2" class="cap-inner">
+        <span id="cap-w4" class="cap-word" data-var-text="capW4">Não</span>
+        <span id="cap-w5" class="cap-word" data-var-text="capW5">está</span>
+        <span id="cap-w6" class="cap-word" data-var-text="capW6">um</span>
+      </div>
+    </div>
+
+    <div id="cap-g3" class="clip cap-group" data-start="1.34" data-duration="0.5" data-track-index="0">
+      <div id="cap-inner-3" class="cap-inner">
+        <span id="cap-w7" class="cap-word" data-var-text="capW7">real</span>
+        <span id="cap-w8" class="cap-word" data-var-text="capW8">para</span>
+        <span id="cap-w9" class="cap-word" data-var-text="capW9">o</span>
+      </div>
+    </div>
+
+    <div id="cap-g4" class="clip cap-group" data-start="1.84" data-duration="0.58" data-track-index="0">
+      <div id="cap-inner-4" class="cap-inner">
+        <span id="cap-w10" class="cap-word" data-var-text="capW10">seu</span>
+        <span id="cap-w11" class="cap-word" data-var-text="capW11">celular?</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const WORDS = [
+      ["cap-w0", 0.0, 0.44],
+      ["cap-w1", 0.52, 0.58],
+      ["cap-w2", 0.58, 0.66],
+      ["cap-w3", 0.66, 0.74],
+      ["cap-w4", 0.84, 0.88],
+      ["cap-w5", 0.88, 1.12],
+      ["cap-w6", 1.12, 1.34],
+      ["cap-w7", 1.34, 1.56],
+      ["cap-w8", 1.56, 1.74],
+      ["cap-w9", 1.74, 1.84],
+      ["cap-w10", 1.84, 2.06],
+      ["cap-w11", 2.06, 2.42],
+    ];
+
+    const GROUPS = [
+      [0, 0.0, 0.44, 0],
+      [1, 0.52, 0.74, 1],
+      [2, 0.84, 1.34, 2],
+      [3, 1.34, 1.84, 3],
+      [4, 1.84, 2.42, 4],
+    ];
+
+    GROUPS.forEach(([index, start, end, firstWord]) => {
+      const inner = "#cap-inner-" + index;
+      tl.fromTo(
+        inner,
+        { autoAlpha: 0, y: 14 },
+        { autoAlpha: 1, y: 0, duration: 0.06, ease: "power3.out" },
+        start,
+      );
+      tl.to(inner, { autoAlpha: 0, y: -10, duration: 0.05, ease: "power2.in" }, end - 0.05);
+    });
+
+    WORDS.forEach(([id, start, end], i) => {
+      tl.to(
+        "#" + id,
+        {
+          color: "#ffe600",
+          scale: 1.1,
+          textShadow: "0 0 18px rgba(255,230,0,.75), 0 4px 12px rgba(0,0,0,.9)",
+          duration: 0.05,
+          ease: "power2.out",
+        },
+        start,
+      );
+      tl.to(
+        "#" + id,
+        {
+          color: "rgba(255,255,255,0.88)",
+          scale: 1,
+          textShadow: "0 4px 12px rgba(0,0,0,.9)",
+          duration: 0.06,
+          ease: "power2.out",
+        },
+        end,
+      );
+    });
+
+    window.__timelines["captions-overlay"] = tl;
+  </script>
+</template>

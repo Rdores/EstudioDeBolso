@@ -1,0 +1,216 @@
+<template>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "Archivo Black", sans-serif;
+    }
+
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Fitas de advertência: decoração fora da área segura. */
+    .tape {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 34px;
+      background: repeating-linear-gradient(115deg, #ffd400 0 32px, #150c05 32px 64px);
+      opacity: 0.92;
+    }
+    #tape-top {
+      top: 0;
+    }
+    #tape-bottom {
+      bottom: 0;
+    }
+
+    .sticker {
+      position: absolute;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow:
+        0 0 0 6px #160600,
+        0 22px 60px rgba(0, 0, 0, 0.85);
+      will-change: transform, opacity;
+    }
+    #shock-a {
+      right: 150px;
+      top: 620px;
+      width: 306px;
+      height: 306px;
+      border: 8px solid #ffe600;
+    }
+    #coin-a {
+      left: 150px;
+      top: 690px;
+      width: 268px;
+      height: 268px;
+      border: 8px solid #fff;
+    }
+    #shock-b {
+      right: 170px;
+      top: 520px;
+      width: 250px;
+      height: 250px;
+      border: 8px solid #ff2b1d;
+    }
+
+    .badge {
+      position: absolute;
+      padding: 10px 20px;
+      background: #ff2b1d;
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 4px solid #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+    #badge-real {
+      left: 132px;
+      top: 980px;
+      transform: rotate(-7deg);
+    }
+    #badge-viral {
+      right: 150px;
+      top: 790px;
+      transform: rotate(8deg);
+      background: #ffe600;
+      color: #160600;
+      border-color: #160600;
+    }
+
+    .arrow {
+      position: absolute;
+      width: 150px;
+      height: 26px;
+      background: #ffe600;
+      transform-origin: 50% 50%;
+    }
+    .arrow::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -20px;
+      border-left: 40px solid #ffe600;
+      border-top: 33px solid transparent;
+      border-bottom: 33px solid transparent;
+    }
+    #arrow-coin {
+      left: 430px;
+      top: 830px;
+      transform: rotate(-12deg);
+    }
+    #arrow-shock {
+      right: 430px;
+      top: 730px;
+      transform: rotate(172deg);
+    }
+
+    #marks {
+      position: absolute;
+      right: 150px;
+      top: 430px;
+      color: #ffe600;
+      font-family: "Outfit", sans-serif;
+      font-size: 168px;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 10px 40px #000;
+    }
+  </style>
+
+  <div id="root" data-composition-id="meme-stickers" data-width="1080" data-height="1920">
+    <div id="meme-tape" class="clip" data-start="0" data-duration="4.4" data-track-index="0">
+      <div id="tape-top" class="tape" data-layout-ignore></div>
+      <div id="tape-bottom" class="tape" data-layout-ignore></div>
+    </div>
+
+    <div id="sticker-shock-a" class="clip" data-start="0.46" data-duration="0.66" data-track-index="1">
+      <img id="shock-a" class="sticker" src="assets/images/shocked.png" alt="Reação de choque" />
+      <div id="marks" data-var-text="shockMarks">?!</div>
+    </div>
+
+    <div id="sticker-coin-a" class="clip" data-start="1.12" data-duration="0.6" data-track-index="1">
+      <img id="coin-a" class="sticker" src="assets/images/moeda.png" alt="Moeda de um real" />
+      <div id="badge-real" class="badge" data-var-text="realBadge">R$ 1,00 ?!</div>
+      <div id="arrow-coin" class="arrow" data-layout-allow-overflow></div>
+    </div>
+
+    <div id="sticker-shock-b" class="clip" data-start="2.16" data-duration="0.42" data-track-index="1">
+      <img id="shock-b" class="sticker" src="assets/images/shocked.png" alt="Reação viral" />
+      <div id="badge-viral" class="badge" data-var-text="viralBadge">#VIRAL</div>
+      <div id="arrow-shock" class="arrow" data-layout-allow-overflow></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      function pop(sel, at, scale, rot, dur) {
+        tl.fromTo(
+          sel,
+          { autoAlpha: 0, scale: scale, rotation: rot, y: 40 },
+          { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: dur, ease: "back.out(2)" },
+          at,
+        );
+      }
+      function out(sel, at) {
+        tl.to(sel, { autoAlpha: 0, scale: 1.12, duration: 0.07, ease: "power2.in" }, at);
+      }
+
+      // "O QUE?" — rosto de choque e ponto de exclamação.
+      pop("#shock-a", 0.46, 0.1, -26, 0.22);
+      pop("#marks", 0.52, 0.3, 12, 0.16);
+      tl.to("#shock-a", { rotation: 9, duration: 0.4, ease: "sine.inOut" }, 0.68);
+      out("#shock-a", 1.06);
+      out("#marks", 1.06);
+
+      // "UM REAL?" — a moeda gira e o badge explode.
+      tl.fromTo(
+        "#coin-a",
+        { autoAlpha: 0, scale: 0.08, rotationY: -200, y: 90 },
+        {
+          autoAlpha: 1,
+          scale: 1,
+          rotationY: 0,
+          y: 0,
+          duration: 0.3,
+          ease: "back.out(1.6)",
+          transformPerspective: 1000,
+        },
+        1.12,
+      );
+      pop("#badge-real", 1.24, 0.4, -22, 0.14);
+      tl.fromTo("#arrow-coin", { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.1, ease: "power3.out" }, 1.34);
+      out("#coin-a", 1.68);
+      out("#badge-real", 1.68);
+      out("#arrow-coin", 1.68);
+
+      // "NO CELULAR!" — segundo choque e carimbo viral.
+      pop("#shock-b", 2.16, 0.12, 24, 0.2);
+      pop("#badge-viral", 2.28, 0.4, -18, 0.14);
+      tl.fromTo("#arrow-shock", { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.1, ease: "power3.out" }, 2.3);
+      out("#shock-b", 2.54);
+      out("#badge-viral", 2.54);
+      out("#arrow-shock", 2.54);
+
+      window.__timelines["meme-stickers"] = tl;
+    })();
+  </script>
+</template>

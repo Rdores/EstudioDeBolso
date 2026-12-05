@@ -1,0 +1,112 @@
+<!-- hyperframes-registry-item: cena-secondario -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0d0d1a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="cena-secondario">
+      <div class="split-screen">
+        <div class="lado-primary">
+          <div class="titulo" data-start="0" data-duration="12">PRIMÁRIO</div>
+          <div class="investor-card">
+            <div>EMPRESA</div>
+            <div style="font-size: 12px; color: #aaa; margin-top: 10;">R$ 0,00</div>
+          </div>
+          <div class="selo-empresa" data-start="0" data-duration="12">R$ 0,00</div>
+        </div>
+        <div class="lado-secundario">
+          <div class="titulo" data-start="0" data-duration="12">SECUNDÁRIO</div>
+          <div class="investor-card">
+            <div>INVESTIDOR A</div>
+            <div style="font-size: 14px; color: #0f0;">+2,5%</div>
+          </div>
+          <div class="investor-card">
+            <div>INVESTIDOR B</div>
+            <div style="font-size: 14px; color: #0f0;">+1,8%</div>
+          </div>
+        </div>
+      </div>
+      <div class="seta-intercambio" data-start="25" data-duration="8"></div>
+      <div class="celular" data-start="32" data-duration="8">
+        <div>Ação pelo celular</div>
+        <div style="font-size: 12px; color: #888; margin-top: 5;">Comprando de outro investidor</div>
+      </div>
+      <div class="rodape-info" data-start="0" data-duration="12">EMPRESA não recebe centavo desta negociação</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      var tl = gsap.timeline({ paused: true });
+
+      // Entrance - split screen reveal
+      tl.fromTo(
+        ".lado-primary",
+        { opacity: 0, x: -30 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" },
+        0.3
+      );
+      tl.fromTo(
+        ".lado-secundario",
+        { opacity: 0, x: 30 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" },
+        0.3
+      );
+
+      // Setinha de intercâmbio pulse
+      tl.to(
+        ".seta-intercambio",
+        { opacity: 0.5, duration: 0.5, ease: "power2.inOut", repeat: 4, yoyo: true },
+        1
+      );
+
+      // Célula animada - telefone entrando
+      tl.fromTo(
+        ".celular",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+        2
+      );
+
+      // Empresa selo fade pulse
+      tl.to(
+        ".selo-empresa",
+        { opacity: 0.5, duration: 0.5, ease: "power2.inOut", repeat: 4, yoyo: true },
+        1.5
+      );
+
+      // Texto rodape fade in
+      tl.fromTo(
+        ".rodape-info",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, ease: "power2.out" },
+        3
+      );
+
+      // Exit fade out
+      tl.to(
+        ".split-screen",
+        { opacity: 0, duration: 1, ease: "power2.in" },
+        12
+      );
+
+      window.__timelines["cena-secondario"] = tl;
+    </script>
+  </body>
+</html>

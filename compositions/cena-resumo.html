@@ -1,0 +1,95 @@
+<!-- hyperframes-registry-item: cena-resumo -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0a0a12;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="cena-resumo">
+      <div class="tela-dividida">
+        <div class="lado-primario">
+          <div class="secao">
+            <div class="titulo-secao">PRIMÁRIO</div>
+            <div class="item destaque">Empresa vende ações</div>
+            <div class="item">IPO: capital direto ao caixa</div>
+            <div class="item">Bancos & Fundos compradores</div>
+          </div>
+        </div>
+        <div class="lado-secundario">
+          <div class="secao">
+            <div class="titulo-secao">SECUNDÁRIO</div>
+            <div class="item">Investidores trocam entre si</div>
+            <div class="item">Empresa: R$ 0,00</div>
+            <div class="item destaque">Volume diário gigantesco</div>
+          </div>
+        </div>
+      </div>
+      <button class="cta-botao" data-start="70" data-duration="8">Salvar Vídeo</button>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      var tl = gsap.timeline({ paused: true });
+
+      // Split screen entrance
+      tl.fromTo(
+        ".lado-primario",
+        { opacity: 0, x: -30 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" },
+        0.3
+      );
+      tl.fromTo(
+        ".lado-secundario",
+        { opacity: 0, x: 30 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" },
+        0.3
+      );
+
+      // CTA botão pulse (finite repeat)
+      var totalDur = 39;
+      var cycleDur = 1;
+      var repeatCount = Math.max(0, Math.floor(totalDur / cycleDur) - 1);
+      tl.to(
+        ".cta-botao",
+        { boxShadow: "0 0 40px rgba(255, 255, 0, 0.6)", duration: cycleDur, ease: "power2.inOut", repeat: repeatCount, yoyo: true },
+        1
+      );
+
+      // Texto aparecer linha por linha
+      var itens = document.querySelectorAll(".tela-dividida .item");
+      itens.forEach((item, i) => {
+        tl.fromTo(
+          item,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
+          0.5 + i * 0.15
+        );
+      });
+
+      // Exit
+      tl.to(
+        ".tela-dividida",
+        { opacity: 0, duration: 1, ease: "power2.in" },
+        70
+      );
+
+      window.__timelines["cena-resumo"] = tl;
+    </script>
+  </body>
+</html>

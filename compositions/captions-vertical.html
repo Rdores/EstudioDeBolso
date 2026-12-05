@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #04060d; }
+      #root {
+        position: absolute;
+        inset: 0;
+        width: 720px;
+        height: 1280px;
+      }
+      .caption-group {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 120px;  /* 80% title-safe from bottom */
+        width: 100%;
+        text-align: center;
+        pointer-events: none;
+      }
+      .caption-group span {
+        display: inline-block;
+        margin: 0 4px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-size: 28px;
+        color: #fffd;
+        text-shadow: 0 0 20px #ff0;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="captions">
+      <!-- Caption groups will be injected by the root -->
+    </div>
+    <script>
+      const captionTl = gsap.timeline({ paused: true });
+// Group 0: ' Você  acha  que,' start=0.000 end=0.960
+captionTl.to('#caption-group-0', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 0.0);
+captionTl.to('#caption-group-0', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 0.84);
+captionTl.set('#caption-group-0', {opacity: 0, visibility: 'hidden'}, 0.96);
+// Group 1: ' quando  compra  uma' start=1.080 end=1.640
+captionTl.to('#caption-group-1', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 1.08);
+captionTl.to('#caption-group-1', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 1.52);
+captionTl.set('#caption-group-1', {opacity: 0, visibility: 'hidden'}, 1.64);
+// Group 2: ' ação  no  celular,' start=1.640 end=2.400
+captionTl.to('#caption-group-2', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 1.64);
+captionTl.to('#caption-group-2', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 2.28);
+captionTl.set('#caption-group-2', {opacity: 0, visibility: 'hidden'}, 2.4);
+// Group 3: ' o  seu  dinheiro' start=2.840 end=3.400
+captionTl.to('#caption-group-3', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 2.84);
+captionTl.to('#caption-group-3', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 3.28);
+captionTl.set('#caption-group-3', {opacity: 0, visibility: 'hidden'}, 3.4);
+// Group 4: ' vai  direto  para' start=3.400 end=4.160
+captionTl.to('#caption-group-4', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 3.4);
+captionTl.to('#caption-group-4', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 4.04);
+captionTl.set('#caption-group-4', {opacity: 0, visibility: 'hidden'}, 4.16);
+// Group 5: ' a  empresa?  Mentira!' start=4.160 end=6.120
+captionTl.to('#caption-group-5', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 4.16);
+captionTl.to('#caption-group-5', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 6.0);
+captionTl.set('#caption-group-5', {opacity: 0, visibility: 'hidden'}, 6.12);
+// Group 6: ' Eu  vou  te' start=6.960 end=7.580
+captionTl.to('#caption-group-6', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 6.96);
+captionTl.to('#caption-group-6', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 7.46);
+captionTl.set('#caption-group-6', {opacity: 0, visibility: 'hidden'}, 7.58);
+// Group 7: ' explicar  a  bolsa' start=7.580 end=8.400
+captionTl.to('#caption-group-7', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 7.58);
+captionTl.to('#caption-group-7', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 8.280000000000001);
+captionTl.set('#caption-group-7', {opacity: 0, visibility: 'hidden'}, 8.4);
+// Group 8: ' de  valores  do' start=8.400 end=9.140
+captionTl.to('#caption-group-8', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 8.4);
+captionTl.to('#caption-group-8', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 9.020000000000001);
+captionTl.set('#caption-group-8', {opacity: 0, visibility: 'hidden'}, 9.14);
+// Group 9: ' jeito  mais  simples' start=9.140 end=10.040
+captionTl.to('#caption-group-9', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 9.14);
+captionTl.to('#caption-group-9', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 9.92);
+captionTl.set('#caption-group-9', {opacity: 0, visibility: 'hidden'}, 10.04);
+// Group 10: ' que  você  já' start=10.040 end=10.760
+captionTl.to('#caption-group-10', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 10.04);
+captionTl.to('#caption-group-10', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 10.64);
+captionTl.set('#caption-group-10', {opacity: 0, visibility: 'hidden'}, 10.76);
+// Group 11: ' viu.  No  Brasil,' start=10.760 end=12.460
+captionTl.to('#caption-group-11', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 10.76);
+captionTl.to('#caption-group-11', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 12.340000000000002);
+captionTl.set('#caption-group-11', {opacity: 0, visibility: 'hidden'}, 12.46);
+// Group 12: ' toda  essa  negociação' start=12.740 end=13.860
+captionTl.to('#caption-group-12', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 12.74);
+captionTl.to('#caption-group-12', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 13.74);
+captionTl.set('#caption-group-12', {opacity: 0, visibility: 'hidden'}, 13.86);
+// Group 13: ' acontece  dentro  da' start=13.860 end=14.880
+captionTl.to('#caption-group-13', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 13.86);
+captionTl.to('#caption-group-13', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 14.760000000000002);
+captionTl.set('#caption-group-13', {opacity: 0, visibility: 'hidden'}, 14.88);
+// Group 14: ' B3  à  nossa' start=14.880 end=16.120
+captionTl.to('#caption-group-14', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 14.88);
+captionTl.to('#caption-group-14', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 16.0);
+captionTl.set('#caption-group-14', {opacity: 0, visibility: 'hidden'}, 16.12);
+// Group 15: ' bolsa  de  valores.' start=16.120 end=17.080
+captionTl.to('#caption-group-15', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 16.12);
+captionTl.to('#caption-group-15', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 16.959999999999997);
+captionTl.set('#caption-group-15', {opacity: 0, visibility: 'hidden'}, 17.08);
+// Group 16: ' E  sabe  o' start=18.060 end=18.680
+captionTl.to('#caption-group-16', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 18.06);
+captionTl.to('#caption-group-16', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 18.56);
+captionTl.set('#caption-group-16', {opacity: 0, visibility: 'hidden'}, 18.68);
+// Group 17: ' bovespa  que  passa' start=18.680 end=19.560
+captionTl.to('#caption-group-17', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 18.68);
+captionTl.to('#caption-group-17', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 19.439999999999998);
+captionTl.set('#caption-group-17', {opacity: 0, visibility: 'hidden'}, 19.56);
+// Group 18: ' toda  a  hora' start=19.560 end=20.240
+captionTl.to('#caption-group-18', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 19.56);
+captionTl.to('#caption-group-18', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 20.119999999999997);
+captionTl.set('#caption-group-18', {opacity: 0, visibility: 'hidden'}, 20.24);
+// Group 19: ' no  jornal?  Ele' start=20.240 end=21.920
+captionTl.to('#caption-group-19', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 20.24);
+captionTl.to('#caption-group-19', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 21.8);
+captionTl.set('#caption-group-19', {opacity: 0, visibility: 'hidden'}, 21.92);
+// Group 20: ' não  é  a' start=21.920 end=22.440
+captionTl.to('#caption-group-20', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 21.92);
+captionTl.to('#caption-group-20', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 22.32);
+captionTl.set('#caption-group-20', {opacity: 0, visibility: 'hidden'}, 22.44);
+// Group 21: ' uma  ação.  Ele' start=22.440 end=24.000
+captionTl.to('#caption-group-21', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 22.44);
+captionTl.to('#caption-group-21', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 23.88);
+captionTl.set('#caption-group-21', {opacity: 0, visibility: 'hidden'}, 24.0);
+// Group 22: ' é  só  um' start=24.000 end=24.480
+captionTl.to('#caption-group-22', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 24.0);
+captionTl.to('#caption-group-22', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 24.36);
+captionTl.set('#caption-group-22', {opacity: 0, visibility: 'hidden'}, 24.48);
+// Group 23: ' termômetro  que  mostra' start=24.480 end=25.580
+captionTl.to('#caption-group-23', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 24.48);
+captionTl.to('#caption-group-23', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 25.459999999999997);
+captionTl.set('#caption-group-23', {opacity: 0, visibility: 'hidden'}, 25.58);
+// Group 24: ' se  as  maiores' start=25.580 end=26.280
+captionTl.to('#caption-group-24', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 25.58);
+captionTl.to('#caption-group-24', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 26.16);
+captionTl.set('#caption-group-24', {opacity: 0, visibility: 'hidden'}, 26.28);
+// Group 25: ' empresas  da  B3' start=26.280 end=27.360
+captionTl.to('#caption-group-25', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 26.28);
+captionTl.to('#caption-group-25', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 27.24);
+captionTl.set('#caption-group-25', {opacity: 0, visibility: 'hidden'}, 27.36);
+// Group 26: ' estão  subindo  ou' start=27.360 end=28.400
+captionTl.to('#caption-group-26', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 27.36);
+captionTl.to('#caption-group-26', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 28.279999999999998);
+captionTl.set('#caption-group-26', {opacity: 0, visibility: 'hidden'}, 28.4);
+// Group 27: ' caindo  juntas.  Agora,' start=28.400 end=30.520
+captionTl.to('#caption-group-27', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 28.4);
+captionTl.to('#caption-group-27', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 30.4);
+captionTl.set('#caption-group-27', {opacity: 0, visibility: 'hidden'}, 30.52);
+// Group 28: ' o  segredo  está' start=30.940 end=31.700
+captionTl.to('#caption-group-28', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 30.94);
+captionTl.to('#caption-group-28', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 31.58);
+captionTl.set('#caption-group-28', {opacity: 0, visibility: 'hidden'}, 31.7);
+// Group 29: ' dividido  em  dois' start=31.700 end=32.560
+captionTl.to('#caption-group-29', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 31.7);
+captionTl.to('#caption-group-29', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 32.440000000000005);
+captionTl.set('#caption-group-29', {opacity: 0, visibility: 'hidden'}, 32.56);
+// Group 30: ' mercados.  O  primeiro' start=32.560 end=34.620
+captionTl.to('#caption-group-30', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 32.56);
+captionTl.to('#caption-group-30', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 34.5);
+captionTl.set('#caption-group-30', {opacity: 0, visibility: 'hidden'}, 34.62);
+// Group 31: ' é  o  mercado' start=34.620 end=35.280
+captionTl.to('#caption-group-31', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 34.62);
+captionTl.to('#caption-group-31', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 35.160000000000004);
+captionTl.set('#caption-group-31', {opacity: 0, visibility: 'hidden'}, 35.28);
+// Group 32: ' primário.  É  quando' start=35.280 end=37.120
+captionTl.to('#caption-group-32', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 35.28);
+captionTl.to('#caption-group-32', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 37.0);
+captionTl.set('#caption-group-32', {opacity: 0, visibility: 'hidden'}, 37.12);
+// Group 33: ' uma  empresa  decide' start=37.120 end=38.020
+captionTl.to('#caption-group-33', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 37.12);
+captionTl.to('#caption-group-33', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 37.900000000000006);
+captionTl.set('#caption-group-33', {opacity: 0, visibility: 'hidden'}, 38.02);
+// Group 34: ' abrir  o  capital' start=38.020 end=38.780
+captionTl.to('#caption-group-34', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 38.02);
+captionTl.to('#caption-group-34', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 38.660000000000004);
+captionTl.set('#caption-group-34', {opacity: 0, visibility: 'hidden'}, 38.78);
+// Group 35: ' pela  primeira  vez' start=38.780 end=39.680
+captionTl.to('#caption-group-35', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 38.78);
+captionTl.to('#caption-group-35', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 39.56);
+captionTl.set('#caption-group-35', {opacity: 0, visibility: 'hidden'}, 39.68);
+// Group 36: ' o  famoso  IPO.' start=39.680 end=40.880
+captionTl.to('#caption-group-36', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 39.68);
+captionTl.to('#caption-group-36', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 40.760000000000005);
+captionTl.set('#caption-group-36', {opacity: 0, visibility: 'hidden'}, 40.88);
+// Group 37: ' Aqui  sim,  a' start=41.840 end=42.940
+captionTl.to('#caption-group-37', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 41.84);
+captionTl.to('#caption-group-37', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 42.82);
+captionTl.set('#caption-group-37', {opacity: 0, visibility: 'hidden'}, 42.94);
+// Group 38: ' empresa  criações  novas' start=42.940 end=44.300
+captionTl.to('#caption-group-38', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 42.94);
+captionTl.to('#caption-group-38', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 44.18);
+captionTl.set('#caption-group-38', {opacity: 0, visibility: 'hidden'}, 44.3);
+// Group 39: ' e  vem  de' start=44.300 end=44.720
+captionTl.to('#caption-group-39', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 44.3);
+captionTl.to('#caption-group-39', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 44.6);
+captionTl.set('#caption-group-39', {opacity: 0, visibility: 'hidden'}, 44.72);
+// Group 40: ' direto  para  grandes' start=44.720 end=45.660
+captionTl.to('#caption-group-40', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 44.72);
+captionTl.to('#caption-group-40', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 45.54);
+captionTl.set('#caption-group-40', {opacity: 0, visibility: 'hidden'}, 45.66);
+// Group 41: ' bancos  fundos  investidores.' start=45.660 end=47.640
+captionTl.to('#caption-group-41', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 45.66);
+captionTl.to('#caption-group-41', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 47.52);
+captionTl.set('#caption-group-41', {opacity: 0, visibility: 'hidden'}, 47.64);
+// Group 42: ' Nessa  hora,  o' start=48.420 end=49.760
+captionTl.to('#caption-group-42', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 48.42);
+captionTl.to('#caption-group-42', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 49.64);
+captionTl.set('#caption-group-42', {opacity: 0, visibility: 'hidden'}, 49.76);
+// Group 43: ' dinheiro  vai  pro' start=49.760 end=50.480
+captionTl.to('#caption-group-43', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 49.76);
+captionTl.to('#caption-group-43', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 50.36);
+captionTl.set('#caption-group-43', {opacity: 0, visibility: 'hidden'}, 50.48);
+// Group 44: ' caixa  da  empresa.' start=50.480 end=51.340
+captionTl.to('#caption-group-44', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 50.48);
+captionTl.to('#caption-group-44', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 51.220000000000006);
+captionTl.set('#caption-group-44', {opacity: 0, visibility: 'hidden'}, 51.34);
+// Group 45: ' Depois  disso,  comece' start=52.220 end=53.800
+captionTl.to('#caption-group-45', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 52.22);
+captionTl.to('#caption-group-45', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 53.68);
+captionTl.set('#caption-group-45', {opacity: 0, visibility: 'hidden'}, 53.8);
+// Group 46: ' o  mercado  secundário.' start=53.800 end=55.060
+captionTl.to('#caption-group-46', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 53.8);
+captionTl.to('#caption-group-46', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 54.940000000000005);
+captionTl.set('#caption-group-46', {opacity: 0, visibility: 'hidden'}, 55.06);
+// Group 47: ' É  aqui  que' start=55.640 end=56.480
+captionTl.to('#caption-group-47', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 55.64);
+captionTl.to('#caption-group-47', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 56.36);
+captionTl.set('#caption-group-47', {opacity: 0, visibility: 'hidden'}, 56.48);
+// Group 48: ' você  entra  pelo' start=56.480 end=57.280
+captionTl.to('#caption-group-48', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 56.48);
+captionTl.to('#caption-group-48', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 57.160000000000004);
+captionTl.set('#caption-group-48', {opacity: 0, visibility: 'hidden'}, 57.28);
+// Group 49: ' seu  aplicativo.  Quando' start=57.280 end=59.420
+captionTl.to('#caption-group-49', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 57.28);
+captionTl.to('#caption-group-49', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 59.300000000000004);
+captionTl.set('#caption-group-49', {opacity: 0, visibility: 'hidden'}, 59.42);
+// Group 50: ' você  compra  uma' start=59.420 end=60.200
+captionTl.to('#caption-group-50', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 59.42);
+captionTl.to('#caption-group-50', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 60.080000000000005);
+captionTl.set('#caption-group-50', {opacity: 0, visibility: 'hidden'}, 60.2);
+// Group 51: ' ação  hoje,  você' start=60.200 end=61.400
+captionTl.to('#caption-group-51', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 60.2);
+captionTl.to('#caption-group-51', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 61.28);
+captionTl.set('#caption-group-51', {opacity: 0, visibility: 'hidden'}, 61.4);
+// Group 52: ' não  está  comprando' start=61.400 end=62.160
+captionTl.to('#caption-group-52', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 61.4);
+captionTl.to('#caption-group-52', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 62.04);
+captionTl.set('#caption-group-52', {opacity: 0, visibility: 'hidden'}, 62.16);
+// Group 53: ' da  empresa.  Você' start=62.160 end=63.960
+captionTl.to('#caption-group-53', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 62.16);
+captionTl.to('#caption-group-53', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 63.84);
+captionTl.set('#caption-group-53', {opacity: 0, visibility: 'hidden'}, 63.96);
+// Group 54: ' está  comprando  de' start=63.960 end=64.820
+captionTl.to('#caption-group-54', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 63.96);
+captionTl.to('#caption-group-54', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 64.69999999999999);
+captionTl.set('#caption-group-54', {opacity: 0, visibility: 'hidden'}, 64.82);
+// Group 55: ' outro  investidor  que' start=64.820 end=65.880
+captionTl.to('#caption-group-55', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 64.82);
+captionTl.to('#caption-group-55', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 65.75999999999999);
+captionTl.set('#caption-group-55', {opacity: 0, visibility: 'hidden'}, 65.88);
+// Group 56: ' decidiu  vender  a' start=65.880 end=66.780
+captionTl.to('#caption-group-56', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 65.88);
+captionTl.to('#caption-group-56', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 66.66);
+captionTl.set('#caption-group-56', {opacity: 0, visibility: 'hidden'}, 66.78);
+// Group 57: ' parte  dele.  A' start=66.780 end=68.440
+captionTl.to('#caption-group-57', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 66.78);
+captionTl.to('#caption-group-57', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 68.32);
+captionTl.set('#caption-group-57', {opacity: 0, visibility: 'hidden'}, 68.44);
+// Group 58: ' empresa  não  vê' start=68.440 end=69.280
+captionTl.to('#caption-group-58', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 68.44);
+captionTl.to('#caption-group-58', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 69.16);
+captionTl.set('#caption-group-58', {opacity: 0, visibility: 'hidden'}, 69.28);
+// Group 59: ' um  centavo  disso.' start=69.280 end=70.300
+captionTl.to('#caption-group-59', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 69.28);
+captionTl.to('#caption-group-59', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 70.17999999999999);
+captionTl.set('#caption-group-59', {opacity: 0, visibility: 'hidden'}, 70.3);
+// Group 60: ' Resumo  simples,  no' start=71.280 end=72.680
+captionTl.to('#caption-group-60', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 71.28);
+captionTl.to('#caption-group-60', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 72.56);
+captionTl.set('#caption-group-60', {opacity: 0, visibility: 'hidden'}, 72.68);
+// Group 61: ' primário,  a  empresa' start=72.680 end=73.860
+captionTl.to('#caption-group-61', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 72.68);
+captionTl.to('#caption-group-61', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 73.74);
+captionTl.set('#caption-group-61', {opacity: 0, visibility: 'hidden'}, 73.86);
+// Group 62: ' vende.  No  secundário,' start=73.860 end=76.020
+captionTl.to('#caption-group-62', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 73.86);
+captionTl.to('#caption-group-62', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 75.89999999999999);
+captionTl.set('#caption-group-62', {opacity: 0, visibility: 'hidden'}, 76.02);
+// Group 63: ' os  investidores  trocam' start=76.320 end=77.540
+captionTl.to('#caption-group-63', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 76.32);
+captionTl.to('#caption-group-63', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 77.42);
+captionTl.set('#caption-group-63', {opacity: 0, visibility: 'hidden'}, 77.54);
+// Group 64: ' entre  si.  Salve' start=77.540 end=79.500
+captionTl.to('#caption-group-64', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 77.54);
+captionTl.to('#caption-group-64', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 79.38);
+captionTl.set('#caption-group-64', {opacity: 0, visibility: 'hidden'}, 79.5);
+// Group 65: ' esse  vídeo  para' start=79.500 end=80.200
+captionTl.to('#caption-group-65', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 79.5);
+captionTl.to('#caption-group-65', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 80.08);
+captionTl.set('#caption-group-65', {opacity: 0, visibility: 'hidden'}, 80.2);
+// Group 66: ' nunca  mais  confundir.' start=80.200 end=81.580
+captionTl.to('#caption-group-66', {opacity: 1, duration: 0.15, ease: 'power2.out'}, 80.2);
+captionTl.to('#caption-group-66', {opacity: 0, duration: 0.12, ease: 'power2.in'}, 81.46);
+captionTl.set('#caption-group-66', {opacity: 0, visibility: 'hidden'}, 81.58);
+
+window.__timelines['captions'] = captionTl;
+</script>
+  </body>
+</html>

@@ -1,0 +1,544 @@
+<template>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Archivo Black", sans-serif;
+      pointer-events: none;
+    }
+
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* ---- full-frame atmosphere ---- */
+    #fx-atmos {
+      z-index: 1;
+    }
+    #tape-top,
+    #tape-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: repeating-linear-gradient(
+        115deg,
+        #ffd400 0 22px,
+        #16100b 22px 44px
+      );
+      opacity: 0.92;
+    }
+    #tape-top {
+      top: 0;
+    }
+    #tape-bottom {
+      bottom: 0;
+    }
+    #scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.28) 0 2px,
+        rgba(255, 255, 255, 0.02) 2px 5px
+      );
+      opacity: 0.42;
+    }
+    #vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 76% 56% at 50% 46%,
+        rgba(0, 0, 0, 0) 38%,
+        rgba(4, 2, 8, 0.78) 100%
+      );
+    }
+    #grain {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.13;
+    }
+    #rec {
+      position: absolute;
+      left: 88px;
+      top: 286px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      background: rgba(0, 0, 0, 0.88);
+      border-left: 3px solid #ff2419;
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+    #rec-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ff2419;
+      box-shadow: 0 0 16px #ff2419;
+    }
+    #stamp-viral {
+      position: absolute;
+      right: 132px;
+      top: 300px;
+      padding: 8px 14px;
+      border: 4px solid #ff2b1d;
+      color: #ff5b4d;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      background: #140000;
+    }
+
+    /* ---- text beats ---- */
+    .text-clip {
+      position: absolute;
+      z-index: 30;
+      left: 60px;
+      right: 60px;
+      top: 296px;
+      bottom: auto;
+      height: 570px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #fff;
+      background: #111;
+      padding: 6px 12px;
+      margin-bottom: 16px;
+    }
+    .hero {
+      font-size: 104px;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: #ffe600;
+      -webkit-text-stroke: 4px #120600;
+      text-shadow:
+        8px 9px 0 #e42316,
+        0 20px 42px rgba(0, 0, 0, 0.8);
+    }
+    .hero-sm {
+      font-size: 82px;
+    }
+    .hero-lg {
+      font-size: 116px;
+    }
+    .white {
+      color: #fff;
+      -webkit-text-stroke: 4px #140208;
+      text-shadow:
+        7px 8px 0 #111,
+        0 18px 40px rgba(0, 0, 0, 0.8);
+    }
+    .red {
+      color: #ff2b1d;
+      -webkit-text-stroke: 4px #fff;
+      text-shadow:
+        7px 8px 0 #0b0404,
+        0 18px 40px rgba(0, 0, 0, 0.75);
+    }
+    .banner {
+      padding: 10px 22px;
+      background: #ff2b1d;
+      color: #fff;
+      font-size: 62px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      text-shadow: 5px 6px 0 #140000;
+      transform: skew(-5deg);
+    }
+    .subline {
+      margin-top: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #fff;
+      background: rgba(8, 4, 10, 0.78);
+      padding: 7px 14px;
+    }
+    .line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    /* ---- stickers ---- */
+    #sticker-shock,
+    #sticker-coin,
+    #sticker-viral {
+      z-index: 45;
+    }
+    .sticker {
+      position: absolute;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #ffe600;
+      box-shadow:
+        0 0 0 4px #140800,
+        0 18px 45px rgba(0, 0, 0, 0.8);
+    }
+    #shock-img {
+      right: 64px;
+      top: 372px;
+      width: 218px;
+      height: 218px;
+    }
+    #coin-img {
+      left: 70px;
+      top: 430px;
+      width: 184px;
+      height: 184px;
+      border-color: #fff;
+    }
+    #viral-img {
+      right: 66px;
+      top: 700px;
+      width: 152px;
+      height: 152px;
+      border-color: #ff2b1d;
+    }
+
+    /* ---- arrows + glitch + flash ---- */
+    #arrows {
+      z-index: 40;
+    }
+    .arrow {
+      position: absolute;
+      width: 130px;
+      height: 22px;
+      background: #ffe600;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.55);
+    }
+    .arrow::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      top: -17px;
+      border-left: 34px solid #ffe600;
+      border-top: 28px solid transparent;
+      border-bottom: 28px solid transparent;
+    }
+    #arrow-a {
+      left: 250px;
+      top: 520px;
+      transform-origin: center;
+    }
+    #arrow-b {
+      right: 236px;
+      top: 660px;
+      width: 100px;
+    }
+    #glitches {
+      z-index: 80;
+    }
+    .glitch-bar {
+      position: absolute;
+      left: -10%;
+      width: 120%;
+      height: 22px;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+    #glitch-a {
+      top: 430px;
+      background: #00fff0;
+      mix-blend-mode: screen;
+    }
+    #glitch-b {
+      top: 610px;
+      height: 14px;
+      background: #ff00a0;
+      mix-blend-mode: screen;
+    }
+    #glitch-c {
+      top: 780px;
+      height: 34px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ffe600 0 26px,
+        #111 26px 52px
+      );
+    }
+    #flashes {
+      z-index: 90;
+    }
+    #fx-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* ---- end card ---- */
+    #endcard {
+      z-index: 95;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 4, 8, 0.7),
+        rgba(10, 4, 8, 0.9)
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #end-line {
+      font-size: 92px;
+      line-height: 0.95;
+      color: #ffe600;
+      -webkit-text-stroke: 4px #120600;
+      text-shadow: 7px 8px 0 #e42316;
+    }
+    #end-sub {
+      margin-top: 24px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #fff;
+    }
+  </style>
+
+  <div id="root" data-composition-id="chaos-overlay" data-width="720" data-height="1280">
+    <div id="fx-atmos" class="clip" data-start="0" data-duration="4.2" data-track-index="0">
+      <div id="tape-top" data-layout-ignore></div>
+      <div id="tape-bottom" data-layout-ignore></div>
+      <div id="scanlines" data-layout-ignore></div>
+      <div id="vignette" data-layout-ignore></div>
+      <div id="grain" data-layout-ignore></div>
+      <div id="rec">
+        <i id="rec-dot"></i><span>REC</span>
+      </div>
+      <div id="stamp-viral">#VIRAL</div>
+    </div>
+
+    <div id="text-hook" class="clip text-clip" data-start="0" data-duration="0.52" data-track-index="1">
+      <div id="hook-stack">
+        <div class="kicker" data-var-text="hookKicker">ELE DISSE O QUÊ?</div>
+        <div class="hero" id="hook-line" data-var-text="hookLine">FICOU?!</div>
+      </div>
+    </div>
+
+    <div id="text-question" class="clip text-clip" data-start="0.52" data-duration="0.32" data-track-index="1">
+      <div id="question-stack">
+        <div id="question-banner" class="banner" data-var-text="questionLine">NÃO É ASSIM?</div>
+      </div>
+    </div>
+
+    <div id="text-reveal" class="clip text-clip" data-start="0.84" data-duration="1.22" data-track-index="1">
+      <div id="reveal-stack">
+        <div class="line hero-sm white" id="reveal-a" data-var-text="revealLineA">NÃO ESTÁ</div>
+        <div class="line hero-lg" id="reveal-b" data-var-text="revealLineB">UM REAL</div>
+        <div class="subline" id="reveal-sub" data-var-text="revealSub">R$ 1,00 — SÓ ISSO?</div>
+      </div>
+    </div>
+
+    <div id="text-celular" class="clip text-clip" data-start="2.06" data-duration="0.36" data-track-index="1">
+      <div id="celular-stack">
+        <div class="line hero-sm white" id="celular-a" data-var-text="celularLineA">PRA O SEU</div>
+        <div class="line hero red" id="celular-b" data-var-text="celularLineB">CELULAR?!</div>
+      </div>
+    </div>
+
+    <div id="text-after" class="clip text-clip" data-start="2.42" data-duration="1.463" data-track-index="1">
+      <div id="after-stack">
+        <div class="kicker" id="after-kicker" data-var-text="afterKicker">ONDE É QUE É?</div>
+        <div class="hero" id="after-line" data-var-text="afterLine">EXPOSED</div>
+        <div class="subline" id="after-sub" data-var-text="afterSub">NINGUÉM ESPERAVA</div>
+      </div>
+    </div>
+
+    <div id="sticker-shock" class="clip" data-start="0.52" data-duration="0.44" data-track-index="2">
+      <img id="shock-img" class="sticker" src="assets/images/shocked.png" alt="Rosto de choque" />
+    </div>
+    <div id="sticker-coin" class="clip" data-start="1.34" data-duration="0.76" data-track-index="2">
+      <img id="coin-img" class="sticker" src="assets/images/moeda.png" alt="Moeda de um real" />
+    </div>
+    <div id="sticker-viral" class="clip" data-start="2.42" data-duration="0.8" data-track-index="2">
+      <img id="viral-img" class="sticker" src="assets/images/shocked.png" alt="Reação viral" />
+    </div>
+
+    <div id="arrows" class="clip" data-start="1.34" data-duration="1.08" data-track-index="3">
+      <div id="arrow-a" class="arrow" data-layout-allow-overflow></div>
+      <div id="arrow-b" class="arrow" data-layout-allow-overflow></div>
+    </div>
+
+    <div id="glitches" class="clip" data-start="0.52" data-duration="2.08" data-track-index="4">
+      <div id="glitch-a" class="glitch-bar" data-layout-allow-overflow></div>
+      <div id="glitch-b" class="glitch-bar" data-layout-allow-overflow></div>
+      <div id="glitch-c" class="glitch-bar" data-layout-allow-overflow></div>
+    </div>
+
+    <div id="flashes" class="clip" data-start="0" data-duration="4.2" data-track-index="5">
+      <div id="fx-flash" data-layout-ignore></div>
+    </div>
+
+    <div id="endcard" class="clip" data-start="3.883" data-duration="0.317" data-track-index="1">
+      <div id="end-line" data-var-text="endLine">1 REAL? NEM!</div>
+      <div id="end-sub" data-var-text="endSub">SEGUE PRA MAIS 👀</div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    function pop(sel, at, fromScale, fromRot, dur) {
+      tl.fromTo(
+        sel,
+        { autoAlpha: 0, scale: fromScale, rotation: fromRot, y: 24 },
+        { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: dur, ease: "back.out(1.9)" },
+        at,
+      );
+    }
+    function vanish(sel, at, dur) {
+      tl.to(sel, { autoAlpha: 0, scale: 1.1, duration: dur, ease: "power2.in" }, at);
+    }
+    function flash(at) {
+      tl.fromTo(
+        "#fx-flash",
+        { autoAlpha: 0 },
+        { autoAlpha: 0.94, duration: 0.02, ease: "steps(1)" },
+        at,
+      );
+      tl.to("#fx-flash", { autoAlpha: 0, duration: 0.1, ease: "power2.out" }, at + 0.03);
+    }
+    function glitch(at) {
+      [
+        ["#glitch-a", -130, 0.03, 0.11],
+        ["#glitch-b", 90, 0.03, 0.09],
+        ["#glitch-c", -60, 0.02, 0.13],
+      ].forEach(([sel, x, dur, out]) => {
+        tl.fromTo(
+          sel,
+          { autoAlpha: 0, scaleX: 0.12, x: x },
+          { autoAlpha: 1, scaleX: 1, x: 0, duration: dur, ease: "steps(1)" },
+          at,
+        );
+        tl.to(sel, { autoAlpha: 0, scaleX: 0.35, x: -x / 2, duration: out, ease: "power2.in" }, at + dur);
+      });
+    }
+
+    // Grão com passos determinísticos (sem CSS animation infinita).
+    [
+      [0, 0],
+      [-14, 9],
+      [11, -12],
+      [-8, 15],
+      [16, 4],
+      [-12, -10],
+      [7, 17],
+      [-15, -6],
+      [13, 11],
+      [-5, -14],
+    ].forEach((p, i) => tl.set("#grain", { x: p[0], y: p[1] }, i * 0.42));
+
+    // Rec pisca em frames fixos.
+    [0, 0.18, 0.36, 0.54, 0.72, 0.9, 1.08, 1.26, 1.44, 1.62, 1.8, 1.98, 2.16, 2.34, 2.52, 2.7, 2.88, 3.06, 3.24, 3.42, 3.6, 3.78, 3.96, 4.14].forEach(
+      (t, i) => tl.set("#rec-dot", { opacity: i % 2 ? 0.2 : 1 }, t),
+    );
+
+    // 0.00 — gancho: tudo já está na tela no frame 0.
+    flash(0);
+    pop("#hook-stack", 0, 1.8, -7, 0.24);
+    tl.to("#hook-stack", { rotation: -2, duration: 0.44, ease: "power2.out" }, 0);
+    vanish("#hook-stack", 0.44, 0.07);
+
+    // 0.52 — "Não é assim?": scratch + rosto de choque.
+    flash(0.52);
+    glitch(0.52);
+    pop("#question-banner", 0.52, 0.3, 5, 0.16);
+    pop("#shock-img", 0.52, 0.15, -22, 0.2);
+    vanish("#question-banner", 0.78, 0.06);
+    vanish("#shock-img", 0.86, 0.08);
+
+    // 0.84 — a "revelação".
+    pop("#reveal-a", 0.84, 0.5, 4, 0.18);
+    pop("#reveal-b", 0.98, 1.6, -6, 0.2);
+    pop("#reveal-sub", 1.14, 0.6, 0, 0.16);
+    tl.to("#reveal-b", { scale: 1.06, duration: 0.16, ease: "power2.out" }, 1.2);
+    tl.to("#reveal-b", { scale: 1, duration: 0.18, ease: "power2.inOut" }, 1.36);
+
+    // 1.34 — a moeda gira e para em cima do "UM REAL".
+    flash(1.34);
+    glitch(1.34);
+    tl.fromTo(
+      "#coin-img",
+      { autoAlpha: 0, scale: 0.1, rotationY: -180, y: 60 },
+      {
+        autoAlpha: 1,
+        scale: 1,
+        rotationY: 0,
+        y: 0,
+        duration: 0.34,
+        ease: "back.out(1.5)",
+        transformPerspective: 800,
+      },
+      1.34,
+    );
+    tl.to("#coin-img", { rotation: 12, duration: 0.42, ease: "sine.inOut" }, 1.68);
+    tl.fromTo("#arrow-a", { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.12, ease: "power3.out" }, 1.44);
+    tl.fromTo("#arrow-b", { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.12, ease: "power3.out" }, 1.72);
+    vanish("#reveal-a", 2.04, 0.05);
+    vanish("#reveal-b", 2.04, 0.05);
+    vanish("#reveal-sub", 2.04, 0.05);
+    vanish("#coin-img", 2.06, 0.06);
+    vanish("#arrow-a", 2.06, 0.05);
+    vanish("#arrow-b", 2.06, 0.05);
+
+    // 2.06 — "para o seu celular?!" no zoom máximo.
+    flash(2.06);
+    glitch(2.06);
+    pop("#celular-a", 2.06, 0.4, 6, 0.12);
+    pop("#celular-b", 2.16, 1.5, -5, 0.16);
+    vanish("#celular-a", 2.38, 0.05);
+    vanish("#celular-b", 2.38, 0.05);
+
+    // 2.42 — corte seco, carimbo e tremedeira.
+    flash(2.42);
+    glitch(2.42);
+    pop("#after-kicker", 2.42, 0.4, 0, 0.1);
+    pop("#after-line", 2.5, 1.9, 8, 0.2);
+    pop("#after-sub", 2.72, 0.5, 0, 0.14);
+    pop("#viral-img", 2.55, 0.1, -30, 0.24);
+    tl.to("#after-line", { rotation: -3, duration: 0.7, ease: "sine.inOut" }, 2.7);
+    vanish("#after-kicker", 3.78, 0.1);
+    vanish("#after-line", 3.78, 0.1);
+    vanish("#after-sub", 3.78, 0.1);
+    vanish("#viral-img", 3.78, 0.1);
+
+    // 3.883 — cartão final.
+    pop("#end-line", 3.883, 1.4, -4, 0.16);
+    pop("#end-sub", 3.98, 0.7, 0, 0.12);
+
+    window.__timelines["chaos-overlay"] = tl;
+  </script>
+</template>

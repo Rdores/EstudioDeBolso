@@ -1,0 +1,143 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+    #cap-host {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      bottom: 800px;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-inner {
+      display: inline-block;
+      will-change: transform;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: "Outfit", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.06;
+      color: #e9fbff;
+      text-shadow: 0 4px 18px #000, 0 0 26px rgba(0, 255, 240, 0.3);
+      will-change: transform, color, text-shadow;
+    }
+    .cap-word + .cap-word { margin-left: 0.22em; }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-host">
+      <div id="cap-g0" class="cap-group clip" data-start="0.12" data-duration="0.28" data-track-index="0">
+        <div class="cap-inner" id="cap-in0">
+          <span class="cap-word" id="cap-w0">O</span><span class="cap-word" id="cap-w1">que</span><span class="cap-word" id="cap-w2">você</span>
+        </div>
+      </div>
+      <div id="cap-g1" class="cap-group clip" data-start="0.4" data-duration="0.38" data-track-index="0">
+        <div class="cap-inner" id="cap-in1">
+          <span class="cap-word" id="cap-w3">vai</span><span class="cap-word" id="cap-w4">fazer</span><span class="cap-word" id="cap-w5">se</span>
+        </div>
+      </div>
+      <div id="cap-g2" class="cap-group clip" data-start="0.78" data-duration="0.68" data-track-index="0">
+        <div class="cap-inner" id="cap-in2">
+          <span class="cap-word" id="cap-w6">você</span><span class="cap-word" id="cap-w7">gastar</span><span class="cap-word" id="cap-w8">um</span>
+        </div>
+      </div>
+      <div id="cap-g3" class="cap-group clip" data-start="1.46" data-duration="0.7" data-track-index="0">
+        <div class="cap-inner" id="cap-in3">
+          <span class="cap-word" id="cap-w9">real</span><span class="cap-word" id="cap-w10">pelo</span><span class="cap-word" id="cap-w11">seu</span>
+        </div>
+      </div>
+      <div id="cap-g4" class="cap-group clip" data-start="2.16" data-duration="0.46" data-track-index="0">
+        <div class="cap-inner" id="cap-in4">
+          <span class="cap-word" id="cap-w12">celular?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      /* Word timings from faster-whisper medium (word_timestamps=True),
+         source: assets/video/VID_20261205_183611.mp4 */
+      var WORDS = [
+        { text: "O", start: 0.00, end: 0.20 },
+        { text: "que", start: 0.20, end: 0.34 },
+        { text: "você", start: 0.34, end: 0.40 },
+        { text: "vai", start: 0.40, end: 0.46 },
+        { text: "fazer", start: 0.46, end: 0.47 },
+        { text: "se", start: 0.46, end: 0.78 },
+        { text: "você", start: 0.78, end: 1.12 },
+        { text: "gastar", start: 1.12, end: 1.26 },
+        { text: "um", start: 1.26, end: 1.46 },
+        { text: "real", start: 1.46, end: 1.68 },
+        { text: "pelo", start: 1.68, end: 1.94 },
+        { text: "seu", start: 1.94, end: 2.16 },
+        { text: "celular?", start: 2.16, end: 2.54 },
+      ];
+      var GROUPS = [
+        { first: 0, last: 2, start: 0.12, end: 0.40 },
+        { first: 3, last: 5, start: 0.40, end: 0.78 },
+        { first: 6, last: 8, start: 0.78, end: 1.46 },
+        { first: 9, last: 11, start: 1.46, end: 2.16 },
+        { first: 12, last: 12, start: 2.16, end: 2.62 },
+      ];
+      var ACCENT_WORDS = [7, 9, 12]; // gastar, real, celular
+
+      var fitCanvas = document.createElement("canvas");
+      var fitCtx = fitCanvas.getContext("2d");
+      function fit(text, base, maxWidth) {
+        var size = base;
+        while (size > 52) {
+          fitCtx.font = '900 ' + size + 'px Outfit';
+          if (fitCtx.measureText(text).width <= maxWidth) return size;
+          size -= 2;
+        }
+        return 52;
+      }
+
+      GROUPS.forEach(function (g, gi) {
+        var group = document.getElementById("cap-g" + gi);
+        var inner = document.getElementById("cap-in" + gi);
+        var text = WORDS.slice(g.first, g.last + 1).map(function (w) { return w.text; }).join(" ").toUpperCase();
+        inner.style.fontSize = fit(text, 84, 700) + "px";
+
+        tl.set(group, { visibility: "visible", opacity: 0 }, g.start);
+        tl.fromTo(inner, { y: 22, scale: 0.94 }, { y: 0, scale: 1, duration: 0.12, ease: "power3.out" }, g.start);
+        tl.to(group, { opacity: 1, duration: 0.08, ease: "power2.out" }, g.start);
+
+        for (var wi = g.first; wi <= g.last; wi++) {
+          var w = WORDS[wi];
+          var el = document.getElementById("cap-w" + wi);
+          var accent = ACCENT_WORDS.indexOf(wi) !== -1;
+          var color = accent ? "#ff2e88" : "#00fff0";
+          var glow = "0 4px 18px #000, 0 0 34px " + color;
+          var hit = Math.max(w.start, g.start + 0.01);
+          tl.to(el, { color: color, textShadow: glow, scale: 1.1, duration: 0.06, ease: "power2.out" }, hit);
+          tl.to(el, { color: "#e9fbff", textShadow: "0 4px 18px #000, 0 0 26px rgba(0,255,240,0.3)", scale: 1, duration: 0.07, ease: "power2.inOut" }, Math.max(w.end, hit + 0.07));
+        }
+
+        tl.to(group, { opacity: 0, duration: 0.1, ease: "power2.in" }, g.end - 0.1);
+        tl.set(group, { opacity: 0, visibility: "hidden" }, g.end);
+      });
+
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
