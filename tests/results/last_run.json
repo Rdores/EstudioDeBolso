@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-05",
+  "environment": {
+    "python": ".venv/bin/python (3.14.2)",
+    "cli": "hyperframes 0.10.15",
+    "branch": "main"
+  },
+  "tests": {
+    "audio_pipeline": {
+      "ok": true,
+      "text": "Olá, bem-vindos ao nosso estúdio de vídeo por código na nuvem.",
+      "voice": "pt-BR-AntonioNeural",
+      "audio": "assets/test_audio.mp3",
+      "json": "assets/test_audio.json",
+      "duration": 4.8,
+      "words": 12
+    },
+    "web_image": {
+      "ok": true,
+      "query": "astronauta espaço",
+      "out": "assets/cache/test_img.jpg",
+      "source": "DuckDuckGo Imagens (ddgs)",
+      "width": 2000,
+      "height": 1333
+    },
+    "ytdl_audio": {
+      "ok": true,
+      "query": "whoosh sound effect no copyright",
+      "out": "assets/sfx/whoosh.mp3",
+      "primary": "ytsearch5: (bloqueado: YouTube anti-bot / sign-in)",
+      "fallback": "scsearch5: via yt-dlp (SoundCloud)",
+      "source_url": "https://soundcloud.com/miles-fogle/whoosh-sound-effect-hd-no",
+      "source_duration": 0.65,
+      "bytes": 17847
+    }
+  },
+  "project_check": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "contrast": "20/20 WCAG AA"
+  }
+}

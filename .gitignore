@@ -1,0 +1,15 @@
+node_modules/
+.hyperframes/
+*.log
+
+# Estúdio Python / mídia gerada
+.venv/
+__pycache__/
+
+# Mídia em massa fica fora do Git; fixtures de teste são versionadas
+assets/sfx/*
+assets/cache/*
+!assets/sfx/.gitkeep
+!assets/sfx/whoosh.mp3
+!assets/cache/.gitkeep
+!assets/cache/test_img.jpg

@@ -1,0 +1,127 @@
+<template>
+  <style>
+    :root {
+      --ground: #05070f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 42%, #101a30 0%, #070b16 55%, #04060d 100%);
+    }
+
+    #stage {
+      position: absolute;
+      inset: -25%;
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+
+    #aurora-a {
+      top: 8%;
+      left: 2%;
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, rgba(51, 130, 255, 0.62) 0%, rgba(51, 130, 255, 0) 68%);
+    }
+
+    #aurora-b {
+      top: 42%;
+      left: 34%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(29, 233, 200, 0.36) 0%, rgba(29, 233, 200, 0) 68%);
+    }
+
+    #aurora-c {
+      top: 58%;
+      left: -8%;
+      width: 660px;
+      height: 660px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.48) 0%, rgba(139, 92, 246, 0) 68%);
+    }
+
+    #stars {
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, #cfe6ff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 78% 12%, #cfe6ff 50%, transparent 51%),
+        radial-gradient(2px 2px at 62% 30%, #a8d8ff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 28% 44%, #cfe6ff 50%, transparent 51%),
+        radial-gradient(2px 2px at 86% 56%, #cfe6ff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 18% 70%, #a8d8ff 50%, transparent 51%),
+        radial-gradient(2px 2px at 72% 82%, #cfe6ff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 44% 90%, #cfe6ff 50%, transparent 51%);
+    }
+
+    #vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 78% 58% at 50% 48%,
+        rgba(0, 0, 0, 0) 35%,
+        rgba(2, 4, 10, 0.72) 100%
+      );
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="background"
+    data-width="720"
+    data-height="1280"
+    data-layout-ignore
+  >
+    <div id="stage">
+      <div id="aurora-a" class="aurora"></div>
+      <div id="aurora-b" class="aurora"></div>
+      <div id="aurora-c" class="aurora"></div>
+    </div>
+    <div id="stars"></div>
+    <div id="vignette"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Uma órbita lenta do palco e das auroras durante os 5 segundos inteiros.
+    tl.fromTo(
+      "#stage",
+      { rotation: -8, scale: 1.04 },
+      { rotation: 10, scale: 1.12, duration: 5, ease: "none" },
+      0,
+    );
+    tl.fromTo(
+      "#aurora-a",
+      { x: -70, y: 50, scale: 0.92 },
+      { x: 95, y: -45, scale: 1.22, duration: 5, ease: "sine.inOut" },
+      0,
+    );
+    tl.fromTo(
+      "#aurora-b",
+      { x: 85, y: -65, scale: 1.18 },
+      { x: -105, y: 75, scale: 0.96, duration: 5, ease: "sine.inOut" },
+      0,
+    );
+    tl.fromTo(
+      "#aurora-c",
+      { x: -20, y: 95, scale: 1 },
+      { x: 55, y: -85, scale: 1.28, duration: 5, ease: "sine.inOut" },
+      0,
+    );
+
+    window.__timelines["background"] = tl;
+  </script>
+</template>

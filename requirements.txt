@@ -1,0 +1,10 @@
+# Ambiente isolado do estúdio — usar sempre .venv/bin/python
+edge-tts==7.4.2
+faster-whisper==1.2.1
+# faster-whisper 1.2.1 chama av.open(..., metadata_errors="ignore");
+# esse argumento foi removido no PyAV 19. Manter PyAV 18.x.
+av==18.1.1
+yt-dlp==2026.11.23
+ddgs==9.16.1
+requests==2.34.2
+Pillow==13.0.0

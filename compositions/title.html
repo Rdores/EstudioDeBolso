@@ -1,0 +1,136 @@
+<template>
+  <style>
+    :root {
+      --ink: #f4f8ff;
+      --muted: #9db2cc;
+      --cyan: #6fe4ff;
+      --violet: #a78bfa;
+      --font-display: "Archivo Black", sans-serif;
+      --font-ui: "Montserrat", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-ui);
+    }
+
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* O bloco fica no terço superior: área livre da TikTok/Shorts e longe da UI inferior. */
+    #title-clip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 56px 560px;
+    }
+
+    #title-stack {
+      width: 100%;
+      text-align: center;
+    }
+
+    #eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    #eyebrow::before,
+    #eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: rgba(159, 178, 200, 0.6);
+    }
+
+    #title {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 78px;
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      text-shadow: 0 8px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .accent {
+      color: var(--cyan);
+    }
+
+    #rule {
+      width: 132px;
+      height: 3px;
+      margin: 34px auto 0;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      transform-origin: center center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="title" data-width="720" data-height="1280">
+    <div id="title-clip" class="clip" data-start="0" data-duration="5" data-track-index="0">
+      <div id="title-stack">
+        <div id="eyebrow">Produção sem fronteiras</div>
+        <h1 id="title">
+          <span id="line-a" class="line">ESTUDIO</span>
+          <span id="line-b" class="line">NA <span class="accent">NUVEM</span></span>
+        </h1>
+        <div id="rule"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Entrada suave: o título assenta cedo e depois fica completamente parado.
+    tl.fromTo(
+      "#eyebrow",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+      0.1,
+    );
+    tl.fromTo(
+      "#line-a",
+      { opacity: 0.62, filter: "blur(4px)", y: 16 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.85, ease: "power4.out" },
+      0,
+    );
+    tl.fromTo(
+      "#line-b",
+      { opacity: 0.48, filter: "blur(7px)", y: 24 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.95, ease: "power4.out" },
+      0.1,
+    );
+    tl.fromTo(
+      "#rule",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.9, ease: "power3.out" },
+      0.3,
+    );
+
+    window.__timelines["title"] = tl;
+  </script>
+</template>

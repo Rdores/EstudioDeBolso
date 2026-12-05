@@ -1,0 +1,139 @@
+{
+  "text": "Olá, bem-vindos ao nosso estúdio de vídeo por código na nuvem.",
+  "voice": "pt-BR-AntonioNeural",
+  "audio": "/workspaces/projetoCode/assets/test_audio.mp3",
+  "duration": 4.8,
+  "duration_ms": 4800,
+  "language": "pt",
+  "words": [
+    {
+      "word": " Olá,",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": " bem",
+      "start": 0.94,
+      "end": 1.08
+    },
+    {
+      "word": "-vindos",
+      "start": 1.08,
+      "end": 1.52
+    },
+    {
+      "word": " ao",
+      "start": 1.52,
+      "end": 1.66
+    },
+    {
+      "word": " nosso",
+      "start": 1.66,
+      "end": 1.9
+    },
+    {
+      "word": " estúdio",
+      "start": 1.9,
+      "end": 2.32
+    },
+    {
+      "word": " de",
+      "start": 2.32,
+      "end": 2.5
+    },
+    {
+      "word": " vídeo",
+      "start": 2.5,
+      "end": 2.76
+    },
+    {
+      "word": " por",
+      "start": 2.76,
+      "end": 3.04
+    },
+    {
+      "word": " código",
+      "start": 3.04,
+      "end": 3.32
+    },
+    {
+      "word": " na",
+      "start": 3.32,
+      "end": 3.56
+    },
+    {
+      "word": " nuvem.",
+      "start": 3.56,
+      "end": 3.9
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.9,
+      "text": " Olá, bem-vindos ao nosso estúdio de vídeo por código na nuvem.",
+      "words": [
+        {
+          "word": " Olá,",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": " bem",
+          "start": 0.94,
+          "end": 1.08
+        },
+        {
+          "word": "-vindos",
+          "start": 1.08,
+          "end": 1.52
+        },
+        {
+          "word": " ao",
+          "start": 1.52,
+          "end": 1.66
+        },
+        {
+          "word": " nosso",
+          "start": 1.66,
+          "end": 1.9
+        },
+        {
+          "word": " estúdio",
+          "start": 1.9,
+          "end": 2.32
+        },
+        {
+          "word": " de",
+          "start": 2.32,
+          "end": 2.5
+        },
+        {
+          "word": " vídeo",
+          "start": 2.5,
+          "end": 2.76
+        },
+        {
+          "word": " por",
+          "start": 2.76,
+          "end": 3.04
+        },
+        {
+          "word": " código",
+          "start": 3.04,
+          "end": 3.32
+        },
+        {
+          "word": " na",
+          "start": 3.32,
+          "end": 3.56
+        },
+        {
+          "word": " nuvem.",
+          "start": 3.56,
+          "end": 3.9
+        }
+      ]
+    }
+  ]
+}
