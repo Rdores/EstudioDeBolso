@@ -13,7 +13,8 @@ tests/
     images/neymar.jpg         # retrato vertical do Neymar, sem marca d'água
     images/neymar.json        # fonte/autoria/licença (CC BY 3.0)
     sfx/whoosh.mp3            # efeito via yt-dlp + ffmpeg loudnorm
-    video/                    # reservado para clipes --ytdl-video
+    video/neymar.mp4          # clipe de 4 s, 1280x720, 30 fps, sem áudio
+    video/neymar.json         # fonte e parâmetros do corte
   results/last_run.json       # registro da última execução real
   run_studio_tests.sh         # validação offline / execução ao vivo
 ```
@@ -21,9 +22,10 @@ tests/
 Os mesmos arquivos ficam em `assets/` (usados pelo estúdio) e em
 `tests/fixtures/` (cópia imutável para regressão).
 
-`neymar.jpg` vem do Wikimedia Commons, é CC BY 3.0 e exibe crédito em
-`neymar.json`: **Danilo Borges/copa2014.gov.br**. Mantenha a atribuição se a
-imagem for usada em um vídeo publicado.
+`neymar.jpg` tem fonte/licença informativa em `neymar.json` (Wikimedia Commons,
+CC BY 3.0 — Danilo Borges/copa2014.gov.br). Este estúdio **não exige checagem
+de direitos autorais**: o único critério de aceite é estar sem marca d'água e
+com boa resolução.
 
 ## Rodar
 

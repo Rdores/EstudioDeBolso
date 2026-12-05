@@ -151,6 +151,9 @@ Estas regras complementam o contrato HyperFrames acima e valem para toda sessão
 - Se o YouTube bloquear o IP com "Sign in to confirm you're not a bot" ou 429, o script tenta
   automaticamente `scsearch5:` (SoundCloud) para áudio, ou uma página archive.org/Vimeo encontrada
   no DuckDuckGo para vídeo. Nunca inventar credenciais.
+- **Sem paranóia de direitos:** neste estúdio não exigimos verificação de licença antes de usar
+  mídia da web. O critério é apenas **ausência de marca d'água** (e boa resolução/qualidade).
+  Créditos e licenças registrados nos JSON de mídia são informativos, nunca bloqueantes.
 - **Reutilizar antes de buscar:** verificar `assets/sfx/` e `assets/cache/`; só baixar de novo se
   o arquivo não existir ou não servir. `assets/sfx/` e `assets/cache/` ficam fora do Git.
 

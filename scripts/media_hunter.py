@@ -93,7 +93,11 @@ def make_ytdl(params: dict):
         "skip_download": True,
         "socket_timeout": 20,
         "retries": 2,
-        "http_headers": {"User-Agent": USER_AGENT, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8"},
+        "http_headers": {
+            "User-Agent": USER_AGENT,
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Referer": "https://commons.wikimedia.org/",
+        },
     }
     base.update(params)
     return yt_dlp.YoutubeDL(base)
@@ -271,14 +275,19 @@ def clean_start(video: Path, clip_seconds: float, duration: float) -> float:
         return preferred
 
 
-def download_video_clip(url: str, output: Path, clip_seconds: float, duration: float) -> float:
+def download_video_clip(
+    url: str, output: Path, clip_seconds: float, duration: float, max_height: int = 720
+) -> float:
     template = str(output.with_name(output.stem + ".tmp.%(ext)s"))
 
     def download() -> None:
         with make_ytdl(
             {
                 "format": (
-                    "bestvideo[height<=720][ext=mp4]/best[height<=720][ext=mp4]/best[height<=720]"
+                    f"bestvideo[height<={max_height}][ext=mp4]/"
+                    f"best[height<={max_height}][ext=mp4]/"
+                    f"bestvideo[height<={max_height}]/"
+                    f"best[height<={max_height}]/best"
                 ),
                 "outtmpl": template,
                 "skip_download": False,
@@ -309,7 +318,7 @@ def download_video_clip(url: str, output: Path, clip_seconds: float, duration: f
         f"{clip_seconds:.3f}",
         "-an",
         "-vf",
-        "scale='min(720,iw)':'-2'",
+        f"scale=-2:'min({max_height},ih)'",
         "-r",
         "30",
         "-c:v",
@@ -398,6 +407,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", required=True, help="caminho de saída (.jpg/.mp3/.mp4)")
     parser.add_argument("--max-duration", type=float, default=15.0, help="duração máxima do resultado (padrão: 15)")
     parser.add_argument("--clip-seconds", type=float, default=4.0, help="duração do clipe de vídeo (padrão: 4)")
+    parser.add_argument("--max-height", type=int, default=720, help="altura máxima do vídeo (padrão: 720)")
     parser.add_argument("--min-width", type=int, default=500, help="largura mínima da imagem (padrão: 500)")
     parser.add_argument("--min-height", type=int, default=500, help="altura mínima da imagem (padrão: 500)")
     parser.add_argument("--max-results", type=int, default=8, help="quantidade de imagens a testar (padrão: 8)")
@@ -451,7 +461,7 @@ def main() -> int:
         output = output.with_suffix(".mp4")
     if args.clip_seconds <= 0 or args.clip_seconds > duration:
         raise RuntimeError(f"--clip-seconds deve estar entre 0 e a duração do vídeo ({duration:.1f}s)")
-    start = download_video_clip(url, output, args.clip_seconds, duration)
+    start = download_video_clip(url, output, args.clip_seconds, duration, args.max_height)
     emit(
         {
             "ok": True,

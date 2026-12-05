@@ -1,0 +1,13 @@
+{
+  "file": "tests/fixtures/video/neymar.mp4",
+  "subject": "Neymar cobrando falta — Brasil x África do Sul, Rio 2016",
+  "source": "https://commons.wikimedia.org/wiki/File:Neymar_takes_a_free_kick_-_BRA_v._RSA,_Rio_2016.ogv",
+  "tooling": "yt-dlp (wikimedia.org) + ffmpeg",
+  "clip_start": 7.392,
+  "clip_seconds": 4.0,
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "audio": false,
+  "watermark": false
+}
