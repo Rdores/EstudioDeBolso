@@ -1,5 +1,7 @@
 # HyperFrames Composition Project
 
+> **Regra Anti-Tela-Preta Obrigatória:** Nunca inicie containers principais ou cenas com `opacity: 0` sem animação GSAP correspondente garantida ao longo do tempo. Evite propriedades CSS pesadas (como `backdrop-filter: blur` ou `mix-blend-mode` pesados) em camadas grandes para evitar falhas de renderização em ambientes Chrome Headless. Garanta sempre o uso de cores sólidas, gradientes nítidos, bordas neon e animações GSAP limpas (`opacity`, `scale`, `x`, `y`).
+
 This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS and seekable
 animations (GSAP by default) that the `hyperframes` CLI previews in the browser and renders to
 MP4.
