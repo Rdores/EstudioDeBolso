@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, height=1280" />
+  <title>Celular Grátis - Teste Visual Complexo</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      width: 720px;
+      height: 1280px;
+      margin: 0;
+      overflow: hidden;
+      background: #07090f;
+      font-family: "Inter", "Montserrat", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      width: 720px;
+      height: 1280px;
+    }
+    #root {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .aurora {
+      position: absolute;
+      top: -200px;
+      left: -200px;
+      width: 1600px;
+      height: 1600px;
+      background: radial-gradient(circle at 30% 20%, #1a1f3a, #07090f 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .neon-glow {
+      position: absolute;
+      filter: blur(20px);
+      z-index: 1;
+    }
+    .glass-card {
+      position: absolute;
+      backdrop-filter: blur(20px);
+      background: rgba(15, 20, 35, 0.6);
+      border: 1px solid rgba(0, 255, 240, 0.2);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+    .btn-neon {
+      position: absolute;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #0ff, #ff0);
+      border: none;
+      border-radius: 8px;
+      color: #07090f;
+      font-weight: 900;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .btn-neon:hover {
+      box-shadow: 0 0 30px rgba(0, 255, 240, 0.5), 0 0 60px rgba(255, 0, 0, 0.3);
+      transform: scale(1.05);
+    }
+    .title-large {
+      font-size: 48px;
+      font-weight: 900;
+      color: #ff0;
+      text-shadow: 0 0 30px #ff0, 0 0 60px #ff6b35;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+    .title-cyan {
+      font-size: 48px;
+      font-weight: 900;
+      color: #0ff;
+      text-shadow: 0 0 30px #0ff, 0 0 60px #00f;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+    .badge-gold {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #ffd700, #ff6b35);
+      color: #07090f;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border-radius: 20px;
+    }
+    .seal-final {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 24px;
+      background: rgba(255, 0, 0, 0.2);
+      border: 2px solid #ff0;
+      color: #ff0;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      z-index: 10;
+    }
+    .cta-button {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 16px 32px;
+      background: transparent;
+      border: 2px solid #0ff;
+      color: #0ff;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .cta-button:hover {
+      background: #0ff;
+      color: #07090f;
+      box-shadow: 0 0 40px rgba(0, 255, 240, 0.4);
+    }
+    .check-item {
+      position: absolute;
+      color: #0ff;
+      font-size: 24px;
+      font-weight: 900;
+      text-shadow: 0 0 20px #0ff;
+    }
+    .svg-element {
+      pointer-events: none;
+      z-index: 5;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #0ff;
+      border-radius: 50%;
+      opacity: 0;
+    }
+    #legendas {
+      position: absolute;
+      bottom: 170px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #0ff;
+      font-size: 28px;
+      font-weight: 900;
+      text-shadow: 0 0 20px #0ff;
+      pointer-events: none;
+    }
+    .leg-block {
+      display: inline-block;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-start="0" data-duration="5.5" data-width="720" data-height="1280" data-fps="30" data-composition-id="celular-grande-visual">
+    <!-- Camada de fundo: aurora animada -->
+    <div class="bg-layer">
+      <div class="aurora" id="aurora"></div>
+    </div>
+    <!-- Grid tecnológico -->
+    <div class="bg-layer">
+      <div class="grid-overlay" id="grid"></div>
+    </div>
+    
+    <!-- Cena 1: 0-1s - Gancho -->
+    <div class="clip" data-start="0" data-duration="1" data-composition-id="cena1">
+      <div class="glass-card" style="width: 560px; height: 700px; top: 240px; left: 80px;">
+        <div class="title-large" style="margin-top: 100px;">COISAS GRATIS<br>NO CELULAR</div>
+        <div class="badge-gold" style="top: 30px;">100% GRÁTIS</div>
+      </div>
+    </div>
+    
+    <!-- Cena 2: 1-2s - "ESQUEÇA ISSO!" -->
+    <div class="clip" data-start="1" data-duration="1" data-composition-id="cena2">
+      <div class="glass-card" style="width: 560px; height: 700px; top: 240px; left: 80px; margin-top: 100px;">
+        <div class="title-cyan" style="font-size: 56px;">ESQUEÇA ISSO!</div>
+        <div style="text-align: center; margin-top: 40px; color: #0ff; font-size: 24px;">R$ 5.000 Zero</div>
+      </div>
+    </div>
+    
+    <!-- Cena 3: 2-3.5s - Descoberta -->
+    <div class="clip" data-start="2" data-duration="1.5" data-composition-id="cena3">
+      <div class="glass-card" style="width: 560px; height: 800px; top: 200px; left: 80px;">
+        <div style="text-align: center; margin-top: 100px;">
+          <svg class="svg-element" width="200" height="200" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#0ff" stroke-width="3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#ff0" stroke-width="3"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#ff6b35" stroke-width="3"/>
+            <line x1="100" y1="30" x2="100" y2="170" stroke="#0ff" stroke-width="2"/>
+            <line x1="30" y1="100" x2="170" y2="100" stroke="#ff0" stroke-width="2"/>
+            <polyline points="100,10 150,50 100,90 50,50" fill="none" stroke="#0ff" stroke-width="3"/>
+            <text x="100" y="195" text-anchor="middle" font-family="Inter" font-size="16" fill="#0ff">📱</text>
+          </svg>
+          <div style="margin-top: 20px; color: #0ff; font-size: 24px; font-weight: 900;">FÓRMULA SECRETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Cena 4: 3.5-4.5s - Checklist -->
+    <div class="clip" data-start="3.5" data-duration="1" data-composition-id="cena4">
+      <div class="glass-card" style="width: 560px; height: 600px; top: 340px; left: 80px;">
+        <div style="color: #0ff; font-size: 24px; font-weight: 900; margin-bottom: 20px;">Checklist Automático</div>
+        <div class="check-item" style="top: 100px;">✓ Escreve o Código</div>
+        <div class="check-item" style="top: 180px;">✓ Gera a Voz Neural</div>
+        <div class="check-item" style="top: 260px;">✓ Cria as Animações</div>
+        <div class="check-item" style="top: 340px;">✓ Sincroniza Legendas</div>
+      </div>
+    </div>
+    
+    <!-- Cena 5: 4.5-5s - Fechamento -->
+    <div class="clip" data-start="4.5" data-duration="0.5" data-composition-id="cena5">
+      <div class="glass-card" style="width: 560px; height: 400px; top: 440px; left: 80px;">
+        <div style="color: #ff0; font-size: 24px; font-weight: 900; text-align: center; margin-top: 80px;">ZERO TRAVAMENTOS • R$ 0,00</div>
+      </div>
+      <button class="cta-button" style="bottom: 20px;">SALVA ESSE VÍDEO</button>
+    </div>
+    
+    <!-- Legendas dinâmicas -->
+    <div id="legendas" style="position: absolute; bottom: 170px; left: 50%; transform: translateX(-50%); color: #0ff; font-size: 28px; font-weight: 900; text-shadow: 0 0 20px #0ff; pointer-events: none;">
+      <!-- Injected by GSAP -->
+    </div>
+  </div>
+
+  <script>
+    // Registrar timeline raiz pausada com composition-id
+    window.__timelines = window.__timelines || {};
+    window.__timelines["celular-grande-visual"] = gsap.timeline({ paused: true });
+    
+    var tl = window.__timelines["celular-grande-visual"];
+    
+    // Animação da aurora
+    tl.to("#aurora", { 
+      x: -500, 
+      y: -300, 
+      duration: 5, 
+      ease: "power1.inOut" 
+    }, 0);
+    
+    // Grid fade-in
+    tl.to("#grid", { 
+      opacity: 0.3, 
+      duration: 1, 
+      ease: "power1.inOut" 
+    }, 0.5);
+    
+    // Cena 1: Título "COISAS GRATIS NO CELULAR" entrando
+    tl.from("#cena1 .title-large", { 
+      y: -100, 
+      opacity: 0, 
+      duration: 0.8, 
+      ease: "power3.out" 
+    }, 0.2);
+    
+    // Cena 2: "ESQUEÇA ISSO!" com fade
+    tl.from("#cena2 .title-cyan", { 
+      y: -50, 
+      opacity: 0, 
+      duration: 0.5, 
+      ease: "power3.out" 
+    }, 1.2);
+    tl.from("#cena2 .badge-gold", { 
+      x: 50, 
+      opacity: 0, 
+      duration: 0.5, 
+      ease: "power3.out" 
+    }, 1.2);
+    
+    // Cena 3: SVG do celular aparece e brilha
+    tl.from("#cena3 svg", { 
+      scale: 0.5, 
+      opacity: 0, 
+      duration: 0.5, 
+      ease: "back.out(1.7)" 
+    }, 2.2);
+    
+    // Legendas dinâmicas baseadas no áudio
+    // Primeira frase: "Você ainda acha que precisa de um computador caro de R$ 5.000 para editar vídeos profissionais?"
+    var legendaBlocks = [
+      { text: "Você ainda", start: 0.44, end: 0.8 },
+      { text: "acha que precisa", start: 0.8, end: 1.76 },
+      { text: "de um computador", start: 1.76, end: 2.34 },
+      { text: "de R$ 5.000", start: 2.34, end: 3.3 },
+      { text: "para editar vídeos", start: 3.3, end: 4.68 },
+      { text: "profissionais?", start: 4.68, end: 5.36 }
+    ];
+    
+    var legendaHost = document.getElementById("legendas");
+    
+    legendaBlocks.forEach(function(block, i) {
+      var span = document.createElement("span");
+      span.style.opacity = 0;
+      span.style.transform = "scale(0.8)";
+      span.style.marginRight = "10px";
+      span.style.display = "inline-block";
+      span.innerText = block.text;
+      
+      tl.fromTo(span, { opacity: 0, transform: "scale(0.8)" }, { opacity: 1, transform: "scale(1)", duration: 0.3, ease: "power3.out" }, block.start + 0.2);
+      tl.to(span, { opacity: 0, transform: "scale(0.8)", duration: 0.3, ease: "power3.in" }, block.end - 0.1);
+    });
+    
+    // Hover effect no botão
+    var ctaBtn = document.querySelector(".cta-button");
+    if (ctaBtn) {
+      tl.fromTo(ctaBtn, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 4.2);
+    }
+    
+    // Iniciar timeline
+    tl.play();
+  </script>
+</body>
+</html>
