@@ -5,7 +5,7 @@ O HyperFrames transforma HTML, CSS e GSAP em vídeo, por linha de comando (`npx 
 ## Jeito de trabalhar
 - **Versão:** a mais nova a cada vídeo novo, **fixa dentro do vídeo** (anotada no estado do vídeo; todo comando leva a versão: `npx --yes hyperframes@<versão> …`). Trocar no meio de um vídeo pode mudar o desenho do que já foi aprovado.
 - **Um projeto por animação** (ou por sequência encadeada, como um gancho com várias trocas), dentro da pasta de trabalho do vídeo.
-- **Componha em 1080p e renderize na resolução do vídeo** (ex.: 4K). O desenho é o mesmo, só com mais pixels. Mais rápido para trabalhar e para os snapshots.
+- **Componha em 720×1280 e renderize na resolução do vídeo** (ex.: 720×1280 a 30 fps). O desenho é o mesmo, só com mais pixels. Mais rápido para trabalhar e para os snapshots.
 - **Duração exata:** a duração da raiz é `(N − 0,5) / fps`, com `N` = número de frames que a animação ocupa na sequência. O render arredonda `duração × fps` para cima; com a conta direta, alguns itens saem com 1 frame a mais.
 - **Desfoque de movimento** ligado na raiz (`data-motion-blur="on"`), no modo `data-motion-blur-tier="filter"` (ver armadilhas).
 - **Peças-base:** a primeira vez que um elemento ficar bom (card, etiqueta, fundo, ênfase), transforme em peça reaproveitável: o visual em CSS no perfil, o movimento em funções JS. Os próximos vídeos partem delas, e a qualidade não depende de acertar tudo de novo.
@@ -22,7 +22,7 @@ O HyperFrames transforma HTML, CSS e GSAP em vídeo, por linha de comando (`npx 
 - **Fila em segundo plano:** várias animações renderizam em fila enquanto o Claude constrói a próxima. Referência: ~25 s de render para 7 s de animação em 4K; renderizar em 1080p economiza só ~8 s por animação, porque a maior parte do tempo é fixa (abrir o navegador e carregar a cena).
 - **Nunca sobrescrever** um render já entregue: `_v01`, `_v02`…
 - **Asset faltando:** construa com um marcador visível no lugar ("ASSET FALTANDO: logo X"), no mesmo tamanho e tempo. Quando o arquivo chegar, troque e renderize de novo só aquela animação.
-- **Texto:** no mínimo 28 px em 1080p (56 px em 4K), para ler no celular, e dentro da área segura (80% do quadro).
+- **Texto:** no mínimo 28 px em 720p (56 px em 1080p), para ler no celular, e dentro da área segura (80% do quadro). Em vídeos 720×1280, usar fonte ≥28px. Em 1080×1920, usar ≥56px.
 
 ## Eventos para o som
 Ao construir, anote num arquivo de eventos tudo o que um editor de som ia querer saber: o que **chega, sai, bate, troca, clica, digita, conta, revela**. Cada evento leva:

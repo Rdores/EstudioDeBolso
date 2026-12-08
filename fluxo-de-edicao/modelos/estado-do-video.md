@@ -13,9 +13,11 @@ Cada vídeo tem um arquivo de estado em `_CLAUDE/projeto.json`. É a memória do
     "iniciar": "concluido",
     "preparar": "concluido",
     "cortes": "aguardando_aprovacao",
-    "motion_mapa": "pendente"
+    "motion_mapa": "pendente",
+    "assets": "pendente",
+    "motion_render": "pendente"
   },
-  "midia": { "...": "arquivos, fps, proxies, sync, áudio principal" },
+  "midia": { "duracao_segundos": 34.5, "resolucao": "720x1280", "fps": 30, "has_audio": true },
   "transcricao": { "...": "caminhos dos arquivos por câmera e dos silêncios" },
   "notas_edicao": [ { "id": "n01", "texto": "usa esse take", "etapa": "cortes", "interpretacao": "..." } ],
   "cortes": { "versao": 1, "segmentos": [ { "id": "s001", "video": "cam01", "inicio": 3.10, "fim": 15.62, "texto": "..." } ] },
@@ -30,6 +32,9 @@ Cada vídeo tem um arquivo de estado em `_CLAUDE/projeto.json`. É a memória do
 - Status de etapa: `pendente`, `em_andamento`, `aguardando_aprovacao`, `aguardando_<pessoa>`, `concluido`, `nao_precisa`.
 - Tempos de corte e marcadores ficam no **tempo do arquivo de origem** (não da sequência): sobrevivem a novas versões do corte.
 - Ids estáveis (`s001`, `mo04`, `cam07`, `sfx12`): é por eles que a pessoa pede ajustes.
+- `data-duration` na raiz do HTML = `duration + 0.5s` de respiro final (ex.: áudio de 34.5s → composição de 35s).
+- A duração da composição nunca é chute: rodar primeiro `.venv/bin/python scripts/audio_pipeline.py "<texto>" assets/voz.mp3`. O script gera `assets/voz.json` com `duration` (duração exata medida por ffprobe), `duration_ms` e `words` (`{word, start, end}` em segundos, do faster-whisper `base`/`cpu`/`int8`, `word_timestamps=True`).
+- Registrar exatamente uma timeline raiz pausada por composição em `window.__timelines` e adicionar as timelines de cena já tocando; nunca `repeat: -1`, timers ou `Date.now()`.
 
 ## O script de estado
 Escreva cedo (na etapa de iniciar ou preparar) um script pequeno que lê e muda o estado sem abrir o arquivo inteiro:
