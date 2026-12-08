@@ -1,0 +1,177 @@
+<!-- Dynamic captions composition - reads assets/celular_gratis.json -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+    #cap-host {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      bottom: 170px;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-inner {
+      display: inline-block;
+      will-change: transform;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 42px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.06;
+      color: #e9fbff;
+      text-shadow: 0 4px 18px #000, 0 0 26px rgba(0, 255, 240, 0.3);
+      will-change: transform, color, text-shadow;
+    }
+    .cap-word + .cap-word { margin-left: 0.22em; }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="720" data-height="1280">
+    <div id="cap-host"></div>
+  </div>
+
+  <script>
+    // Dynamic captions - populates from assets/celular_gratis.json
+    (function () {
+      var jsonPath = "assets/celular_gratis.json";
+      var capHost = document.getElementById("cap-host");
+      if (!capHost) { window.__timelines["captions"] = gsap.timeline({ paused: true }); return; }
+
+      fetch(jsonPath)
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          var words = data.words;
+          if (!words || words.length === 0) { window.__timelines["captions"] = gsap.timeline({ paused: true }); return; }
+
+          // Group words into blocks of 2-3 words
+          var groups = [];
+          var i = 0;
+          while (i < words.length) {
+            var groupSize = Math.min(3, words.length - i);
+            var groupWords = words.slice(i, i + groupSize);
+            var groupStart = groupWords[0].start;
+            var groupEnd = groupWords[groupWords.length - 1].end;
+            groups.push({
+              first: i,
+              last: i + groupWords.length - 1,
+              start: groupStart,
+              end: groupEnd,
+              words: groupWords
+            });
+            i += groupSize;
+          }
+
+          // Create caption groups
+          var capHostInner = document.getElementById("cap-host");
+          var tl = gsap.timeline({ paused: true });
+
+          groups.forEach(function (g, gi) {
+            var groupId = "cap-g" + gi;
+
+            var capGroup = document.createElement("div");
+            capGroup.id = groupId;
+            capGroup.className = "cap-group clip";
+            capGroup.setAttribute("data-start", g.start);
+            capGroup.setAttribute("data-duration", g.end - g.start);
+            capGroup.setAttribute("data-track-index", "6");
+            capGroup.setAttribute("data-layout-allow-safe-zone", "true");
+
+            // Position at bottom: 170px from bottom
+            capGroup.style.position = "absolute";
+            capGroup.style.left = "0";
+            capGroup.style.width = "100%";
+            capGroup.style.bottom = "170px";
+            capGroup.style.textAlign = "center";
+            capGroup.style.fontFamily = "Inter, sans-serif";
+            capGroup.style.fontSize = "42px";
+            capGroup.style.fontWeight = "bold";
+            capGroup.style.color = "#e9fbff";
+            capGroup.style.textShadow = "0 4px 18px #000, 0 0 30px rgba(0, 255, 200, 0.4)";
+            capGroup.style.overflow = "visible";
+
+            var inner = document.createElement("div");
+            inner.className = "cap-inner";
+            inner.style.display = "inline-block";
+            inner.style.width = "100%";
+
+            // Create word spans (2-3 words per group)
+            var wordElements = [];
+            groupWords.forEach(function (w, wi) {
+              var span = document.createElement("span");
+              span.className = "cap-word";
+              span.id = "cap-w" + g.first + "-" + wi;
+              span.textContent = w.word;
+              span.style.position = "relative";
+              span.style.display = "inline-block";
+              span.style.margin = "0 0.15em";
+              // Highlight color - green for exact word
+              span.style.color = "#ff0";
+              span.style.textShadow = "0 4px 18px #000, 0 0 26px rgba(255, 255, 0, 0.3)";
+              wordElements.push(span);
+            });
+
+            // Clear and add word spans
+            inner.innerHTML = "";
+            wordElements.forEach(function (el) { inner.appendChild(el); });
+            capGroup.appendChild(inner);
+
+            // Insert into cap-host
+            capHostInner.appendChild(capGroup);
+
+            // Build GSAP timeline for this group
+            tl.set(capGroup, { visibility: "visible", opacity: 0 }, g.start);
+            tl.fromTo(inner, { y: 20, scale: 0.95 }, { y: 0, scale: 1, duration: 0.1, ease: "power3.out" }, g.start);
+            tl.to(capGroup, { opacity: 1, duration: 0.08, ease: "power2.out" }, g.start);
+
+            // Animate each word: highlight on start, return on end
+            wordElements.forEach(function (el, wi) {
+              var w = groupWords[wi];
+              var hit = Math.max(w.start, g.start + 0.02);
+              // Highlight the word at its start time
+              tl.to(el, {
+                color: "#0f0",
+                textShadow: "0 4px 18px #000, 0 0 34px rgba(0, 255, 0, 0.5)",
+                scale: 1.15,
+                duration: 0.05,
+                ease: "power2.out"
+              }, hit);
+              // Return to normal after the word ends
+              tl.to(el, {
+                color: "#ff0",
+                textShadow: "0 4px 18px #000, 0 0 26px rgba(255, 255, 0, 0.3)",
+                scale: 1,
+                duration: 0.07,
+                ease: "power2.inOut"
+              }, Math.max(w.end, hit + 0.08));
+            });
+
+            // Fade out the group at the end
+            tl.to(capGroup, { opacity: 0, duration: 0.1, ease: "power2.in" }, g.end - 0.1);
+            tl.set(capGroup, { opacity: 0, visibility: "hidden" }, g.end);
+          });
+
+          window.__timelines["captions"] = tl;
+        })
+        .catch(function (err) {
+          console.error("Failed to load caption JSON:", err);
+          window.__timelines["captions"] = gsap.timeline({ paused: true });
+        });
+    })();
+  </script>
+</template>

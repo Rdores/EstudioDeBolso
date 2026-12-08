@@ -1,0 +1,175 @@
+<!-- Cena 4: Checklist Automático (20s - 29s) - Lista estilo HUD com check verde neon -->
+<template>
+  <style>
+    :root {
+      --bg: #07090f;
+      --accent-neon: #39ff14;
+      --font-mild: #b0b8c4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-hud {
+      position: relative;
+      width: 500px;
+      margin-top: 40px;
+    }
+
+    .check-item {
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 24px;
+      color: var(--font-mild);
+      font-family: "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.4;
+      cursor: default;
+    }
+
+    .check-item:hover {
+      color: var(--accent-neon);
+    }
+
+    .check-mark {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--accent-neon);
+      border-radius: 6px;
+      background: transparent;
+    }
+
+    .check-item.visible .check-mark {
+      background: var(--accent-neon);
+    }
+
+    .check-item.visible .check-mark::before,
+    .check-item.visible .check-mark::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      width: 5px;
+      height: 12px;
+      border: solid var(#07090f);
+      border-width: 0 3px 3px 0;
+      transform: rotate(45deg);
+    }
+
+    .check-mark.done::before,
+    .check-mark.done::after {
+      display: none;
+    }
+
+    .check-text {
+      display: inline-block;
+      margin-left: 12px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="cena-checklist" data-width="720" data-height="1280">
+    <div class="check-hud">
+      <div class="check-item" data-item-idx="0">
+        <span class="check-mark" id="check-0"></span>
+        <span class="check-text">Escreve o Código</span>
+      </div>
+      <div class="check-item" data-item-idx="1">
+        <span class="check-mark" id="check-1"></span>
+        <span class="check-text">Gera a Voz Neural</span>
+      </div>
+      <div class="check-item" data-item-idx="2">
+        <span class="check-mark" id="check-2"></span>
+        <span class="check-text">Cria as Animações</span>
+      </div>
+      <div class="check-item" data-item-idx="3">
+        <span class="check-mark" id="check-3"></span>
+        <span class="check-text">Sincroniza Legendas</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    // Entrada da cena 4: itens aparecem um por um com delay
+    var items = ["#check-0", "#check-1", "#check-2", "#check-3"];
+    var texts = ["Escreve o Código", "Gera a Voz Neural", "Cria as Animações", "Sincroniza Legendas"];
+
+    items.forEach(function (el, idx) {
+      tl.fromTo(
+        el,
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+        idx * 0.6 + 0.2,
+      );
+    });
+
+    // Marcar cada check como "done" com animação de verde
+    tl.fromTo(
+      "#check-0 .check-mark",
+      { background: "transparent" },
+      { background: "#39ff14", duration: 0.4, ease: "power2.out" },
+      0.2,
+    );
+
+    tl.fromTo(
+      "#check-1 .check-mark",
+      { background: "transparent" },
+      { background: "#39ff14", duration: 0.4, ease: "power2.out" },
+      0.8,
+    );
+
+    tl.fromTo(
+      "#check-2 .check-mark",
+      { background: "transparent" },
+      { background: "#39ff14", duration: 0.4, ease: "power2.out" },
+      1.4,
+    );
+
+    tl.fromTo(
+      "#check-3 .check-mark",
+      { background: "transparent" },
+      { background: "#39ff14", duration: 0.4, ease: "power2.out" },
+      2,
+    );
+
+    // Texto fica neon ao ficar visible
+    tl.to(
+      "#check-0 .check-text",
+      { color: "#39ff14" },
+      0.2,
+    );
+    tl.to(
+      "#check-1 .check-text",
+      { color: "#39ff14" },
+      0.8,
+    );
+    tl.to(
+      "#check-2 .check-text",
+      { color: "#39ff14" },
+      1.4,
+    );
+    tl.to(
+      "#check-3 .check-text",
+      { color: "#39ff14" },
+      2,
+    );
+
+    window.__timelines["cena-checklist"] = tl;
+  </script>

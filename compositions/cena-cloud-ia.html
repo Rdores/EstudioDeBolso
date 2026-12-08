@@ -1,0 +1,213 @@
+<!-- Cena 3: Celular + Nuvem + IA (12s - 20s) - Diagrama animado com linhas de energia pulsando -->
+<template>
+  <style>
+    :root {
+      --bg: #07090f;
+      --accent-cyan: #00d4ff;
+      --accent-emerald: #52e13d;
+      --accent-purple: #a855f7;
+      --line-energy: rgba(0, 212, 255, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .connection-diagram {
+      position: relative;
+      width: 500px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .celular-icon {
+      position: absolute;
+      top: 0;
+      width: 120px;
+      height: 200px;
+      background: linear-gradient(180deg, #1e2130 0%, #0f0f23 100%);
+      border: 3px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .celular-icon::after {
+      content: "📱";
+      font-size: 60px;
+      filter: drop-shadow(0 0 30px var(--accent-cyan));
+    }
+
+    .linha-conexao {
+      position: absolute;
+      background: var(--line-energy);
+      box-shadow: 0 0 20px var(--accent-cyan);
+      border-radius: 4px;
+      animation: energyPulse 2s ease-in-out infinite;
+    }
+
+    .linha-celular-nuvem {
+      width: 80px;
+      height: 4px;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .linha-nuvem-ia {
+      width: 60px;
+      height: 4px;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @keyframes energyPulse {
+      0%, 100% { opacity: 0.5; box-shadow: 0 0 10px var(--accent-cyan); }
+      50% { opacity: 1; box-shadow: 0 0 30px var(--accent-cyan); }
+    }
+
+    .nuvem-icon {
+      position: absolute;
+      top: 80px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 30% 30%, #1e3a5f 0%, #0f0f23 100%);
+      border: 3px solid var(--accent-purple);
+      border-radius: 50%;
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.3);
+    }
+
+    .nuvem-icon::before {
+      content: "☁️";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 30px;
+      color: var(--accent-purple);
+    }
+
+    .ia-icon {
+      position: absolute;
+      bottom: 0;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #1e2130 0%, #0d1117 100%);
+      border: 3px solid #7c7c7c;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ia-icon::after {
+      content: "🤖";
+      font-size: 40px;
+      color: #7c7c7c;
+    }
+
+    .seta-conexao {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid var(--line-energy);
+      margin-top: -5px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="cena-cloud-ia" data-width="720" data-height="1280">
+    <div class="connection-diagram">
+      <!-- Celular -->
+      <div class="celular-icon" id="celular" data-layout-allow-occlusion>
+        <div>📱</div>
+      </div>
+
+      <!-- Linha celular -> nuvem -->
+      <div class="linha-conexao linha-celular-nuvem"></div>
+      <div class="seta-conexao" style="top: 120px; left: 50%; margin-top: 0; border-top-color: var(--line-energy);"></div>
+
+      <!-- Nuvem -->
+      <div class="nuvem-icon" id="nuvem" style="top: 60px; left: 50%; transform: translateX(-50%);" data-layout-allow-occlusion></div>
+
+      <!-- Linha nuvem -> IA -->
+      <div class="linha-conexao linha-nuvem-ia" style="bottom: 80px; left: 45%;"></div>
+      <div class="seta-conexao" style="bottom: 80px; left: 45%; margin-top: 0; border-top-color: var(--line-energy);"></div>
+
+      <!-- IA -->
+      <div class="ia-icon" id="ia">🤖</div>
+    </div>
+  </div>
+
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    // Entrada da cena 3: elementos aparecem sequencialmente
+    tl.fromTo(
+      "#celular",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+      0.2,
+    );
+
+    tl.fromTo(
+      "#nuvem",
+      { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" },
+      1,
+    );
+
+    tl.fromTo(
+      "#ia",
+      { opacity: 0, y: -20 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+      1.8,
+    );
+
+    // Linhas de energia aparecem e pulsam
+    tl.fromTo(
+      ".linha-celular-nuvem",
+      { opacity: 0, width: 0 },
+      { opacity: 1, width: "80px", duration: 0.5, ease: "power2.out" },
+      0.2,
+    );
+
+    tl.fromTo(
+      ".linha-nuvem-ia",
+      { opacity: 0, width: 0 },
+      { opacity: 1, width: "60px", duration: 0.5, ease: "power2.out" },
+      1,
+    );
+
+    // Pulse contínuo das linhas
+    tl.to(
+      ".linha-celular-nuvem, .linha-nuvem-ia",
+      { opacity: 0.3, duration: 2, ease: "none" },
+      0,
+    );
+    tl.to(
+      ".linha-celular-nuvem, .linha-nuvem-ia",
+      { opacity: 1, duration: 2, ease: "none" },
+      2,
+    );
+
+    window.__timelines["cena-cloud-ia"] = tl;
+  </script>

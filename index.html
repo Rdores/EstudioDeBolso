@@ -11,14 +11,14 @@
         width: 720px;
         height: 1280px;
         overflow: hidden;
-        background: #04060d;
+        background: #07090f;
       }
       #root {
         position: relative;
         width: 720px;
         height: 1280px;
         overflow: hidden;
-        background: #04060d;
+        background: #07090f;
       }
     </style>
   </head>
@@ -27,118 +27,132 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="83"
+      data-duration="50"
       data-width="720"
       data-height="1280"
       data-fps="30"
+      data-has-audio="true"
     >
-      <!-- Cena 1: Gancho -->
+
+      <!-- Background: aurora animada + grade tecnológica -->
+      <div
+        id="background"
+        data-composition-id="background"
+        data-composition-src="compositions/background.html"
+        data-track-kind="graphics"
+        data-start="0"
+        data-duration="50"
+        data-track-index="0"
+        data-width="720"
+        data-height="1280"
+      ></div>
+
+      <!-- Cena 1: Gancho (0s - 5s) -->
       <div
         id="cena-gancho"
         data-composition-id="cena-gancho"
         data-composition-src="compositions/cena-gancho.html"
+        data-track-kind="graphics"
         data-start="0"
-        data-duration="8"
-        data-track-index="0"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 2: B3 e Ibovespa -->
-      <div
-        id="cena-b3"
-        data-composition-id="cena-b3"
-        data-composition-src="compositions/cena-b3.html"
-        data-start="8"
-        data-duration="12"
-        data-track-index="0"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 3: Mercado Primário / IPO -->
-      <div
-        id="cena-primario"
-        data-composition-id="cena-primario"
-        data-composition-src="compositions/cena-primario.html"
-        data-start="20"
-        data-duration="12"
-        data-track-index="0"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 4: Mercado Secundário -->
-      <div
-        id="cena-secondario"
-        data-composition-id="cena-secondario"
-        data-composition-src="compositions/cena-secondario.html"
-        data-start="32"
-        data-duration="12"
-        data-track-index="0"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 5: Resumo + CTA -->
-      <div
-        id="cena-resumo"
-        data-composition-id="cena-resumo"
-        data-composition-src="compositions/cena-resumo.html"
-        data-start="44"
-        data-duration="39"
-        data-track-index="0"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Legendas -->
-      <div
-        id="legendas"
-        data-composition-id="legendas"
-        data-composition-src="compositions/captions-vertical.html"
-        data-start="0"
-        data-duration="83"
+        data-duration="5"
         data-track-index="1"
         data-width="720"
         data-height="1280"
-        data-track-kind="captions"
       ></div>
 
-      <!-- Áudio -->
-      <audio
-        id="audio-voice"
-        class="clip"
-        data-start="0"
-        data-duration="83"
+      <!-- Cena 2: Descoberta (5s - 12s) -->
+      <div
+        id="cena-descoberta"
+        data-composition-id="cena-descoberta"
+        data-composition-src="compositions/cena-descoberta.html"
+        data-track-kind="graphics"
+        data-start="5"
+        data-duration="7"
         data-track-index="2"
-        data-volume="1"
-        src="assets/bolsa_mix.mp3"
-        data-has-audio="true"
-      ></audio>
-      <audio
-        id="audio-impacto"
-        class="clip"
-        data-start="5.5"
-        data-duration="0.5"
+        data-width="720"
+        data-height="1280"
+      ></div>
+
+      <!-- Cena 3: Celular + Nuvem + IA (12s - 20s) -->
+      <div
+        id="cena-cloud-ia"
+        data-composition-id="cena-cloud-ia"
+        data-composition-src="compositions/cena-cloud-ia.html"
+        data-track-kind="graphics"
+        data-start="12"
+        data-duration="8"
         data-track-index="3"
-        data-volume="0.8"
-        src="assets/sfx/impacto.mp3"
-      ></audio>
-      <audio
-        id="audio-quemosh"
-        class="clip"
-        data-start="8"
-        data-duration="0.3"
-        data-track-index="3"
-        data-volume="0.7"
-        src="assets/sfx/whoosh.mp3"
-      ></audio>
+        data-width="720"
+        data-height="1280"
+      ></div>
+
+      <!-- Cena 4: Checklist Automático (20s - 29s) -->
+      <div
+        id="cena-checklist"
+        data-composition-id="cena-checklist"
+        data-composition-src="compositions/cena-checklist.html"
+        data-track-kind="graphics"
+        data-start="20"
+        data-duration="9"
+        data-track-index="4"
+        data-width="720"
+        data-height="1280"
+      ></div>
+
+      <!-- Cena 5: Fechamento + CTA (29s - 50s) -->
+      <div
+        id="cena-fechamento"
+        data-composition-id="cena-fechamento"
+        data-composition-src="compositions/cena-fechamento.html"
+        data-track-kind="graphics"
+        data-start="29"
+        data-duration="21"
+        data-track-index="5"
+        data-width="720"
+        data-height="1280"
+      ></div>
+
+      <!-- Legendas dinâmicas - sub-composition -->
+      <div
+        id="captions-host"
+        data-composition-src="compositions/captions-dynamic.html"
+        data-composition-id="captions"
+        data-track-kind="captions"
+        data-start="0"
+        data-duration="50"
+        data-track-index="6"
+        data-width="720"
+        data-height="1280"
+      ></div>
+
     </div>
 
+    <audio id="audio-main" data-start="0" data-duration="50" src="assets/celular_mix.mp3" preload="metadata" style="display: none;"></audio>
+
     <script>
+      // Register paused root timelines for each composition
       window.__timelines = window.__timelines || {};
+
+      // Main timeline - will be populated by sub-composition scripts
       window.__timelines["main"] = gsap.timeline({ paused: true });
+
+      // Background timeline (already registered in composition)
+      window.__timelines["background"] = window.__timelines["background"] || gsap.timeline({ paused: true });
+
+      // Cena 1: Gancho
+      window.__timelines["cena-gancho"] = window.__timelines["cena-gancho"] || gsap.timeline({ paused: true });
+
+      // Cena 2: Descoberta
+      window.__timelines["cena-descoberta"] = window.__timelines["cena-descoberta"] || gsap.timeline({ paused: true });
+
+      // Cena 3: Celular + Nuvem + IA
+      window.__timelines["cena-cloud-ia"] = window.__timelines["cena-cloud-ia"] || gsap.timeline({ paused: true });
+
+      // Cena 4: Checklist
+      window.__timelines["cena-checklist"] = window.__timelines["cena-checklist"] || gsap.timeline({ paused: true });
+
+      // Cena 5: Fechamento
+      window.__timelines["cena-fechamento"] = window.__timelines["cena-fechamento"] || gsap.timeline({ paused: true });
     </script>
   </body>
 </html>
