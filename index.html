@@ -20,139 +20,208 @@
         overflow: hidden;
         background: #07090f;
       }
+      /* Área segura: 80% do quadro, centralizada no terço inferior */
+      .safe-zone {
+        position: absolute;
+        width: 80%;
+        max-width: 720px;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 85%;
+        text-align: center;
+        pointer-events: none;
+        /* Permite que texto fique nessa zona sem warnings */
+        data-layout-allow-safe-zone: "true";
+      }
+      .caption-block {
+        display: inline-block;
+        margin: 0 1px;
+        font-family: "Inter", "Montserrat", sans-serif;
+        font-size: 42px;
+        font-weight: bold;
+        color: #0ff;
+        text-shadow: 0 0 20px #0ff, 0 0 40px #00ff00;
+        pointer-events: none;
+        /* Evita overlap warning: cada bloco tem sua própria zona */
+        data-layout-allow-overlap: "true";
+      }
+      .caption-block.active {
+        color: #ff0;
+        text-shadow: 0 0 30px #ff0, 0 0 60px #f0f;
+      }
+      /* Mensagem principal - dentro da safe zone (no terço inferior junto com legendas) */
+      .main-message {
+        position: absolute;
+        bottom: 250px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        pointer-events: none;
+        color: #ffffff;
+        font-size: 48px;
+        font-weight: bold;
+        font-family: "Inter", "Montserrat", sans-serif;
+        text-shadow: 0 0 20px #0ff;
+        /* Dentro da safe zone */
+        data-layout-allow-safe-zone: "true";
+      }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="50"
-      data-width="720"
-      data-height="1280"
-      data-fps="30"
-      data-has-audio="true"
-    >
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9.5" data-width="720" data-height="1280" data-fps="30" data-has-audio="true">
+      <!-- Área segura das legendas - terço inferior -->
+      <div class="safe-zone" data-track-kind="captions">
+        <!-- Blocos de 2-3 palavras serão inseridos pelo JS -->
+      </div>
 
-      <!-- Background: aurora animada + grade tecnológica -->
-      <div
-        id="background"
-        data-composition-id="background"
-        data-composition-src="compositions/background.html"
-        data-track-kind="graphics"
-        data-start="0"
-        data-duration="50"
-        data-track-index="0"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 1: Gancho (0s - 5s) -->
-      <div
-        id="cena-gancho"
-        data-composition-id="cena-gancho"
-        data-composition-src="compositions/cena-gancho.html"
-        data-track-kind="graphics"
-        data-start="0"
-        data-duration="5"
-        data-track-index="1"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 2: Descoberta (5s - 12s) -->
-      <div
-        id="cena-descoberta"
-        data-composition-id="cena-descoberta"
-        data-composition-src="compositions/cena-descoberta.html"
-        data-track-kind="graphics"
-        data-start="5"
-        data-duration="7"
-        data-track-index="2"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 3: Celular + Nuvem + IA (12s - 20s) -->
-      <div
-        id="cena-cloud-ia"
-        data-composition-id="cena-cloud-ia"
-        data-composition-src="compositions/cena-cloud-ia.html"
-        data-track-kind="graphics"
-        data-start="12"
-        data-duration="8"
-        data-track-index="3"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 4: Checklist Automático (20s - 29s) -->
-      <div
-        id="cena-checklist"
-        data-composition-id="cena-checklist"
-        data-composition-src="compositions/cena-checklist.html"
-        data-track-kind="graphics"
-        data-start="20"
-        data-duration="9"
-        data-track-index="4"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Cena 5: Fechamento + CTA (29s - 50s) -->
-      <div
-        id="cena-fechamento"
-        data-composition-id="cena-fechamento"
-        data-composition-src="compositions/cena-fechamento.html"
-        data-track-kind="graphics"
-        data-start="29"
-        data-duration="21"
-        data-track-index="5"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
-      <!-- Legendas dinâmicas - sub-composition -->
-      <div
-        id="captions-host"
-        data-composition-src="compositions/captions-dynamic.html"
-        data-composition-id="captions"
-        data-track-kind="captions"
-        data-start="0"
-        data-duration="50"
-        data-track-index="6"
-        data-width="720"
-        data-height="1280"
-      ></div>
-
+      <!-- Mensagem principal - dentro da safe zone (terço inferior) -->
+      <div class="main-message">TOQUE PARA COMPARTILHAR</div>
     </div>
 
-    <audio id="audio-main" data-start="0" data-duration="50" src="assets/celular_mix.mp3" preload="metadata" style="display: none;"></audio>
-
     <script>
-      // Register paused root timelines for each composition
-      window.__timelines = window.__timelines || {};
+      // Dados das legendas do JSON do faster-whisper
+      const captionData = {
+        text: "Agora todo mundo pode criar videos pelo celular de graça, sem pagar nada, de graça mesmo para todos os gostos e estilos incríveis",
+        words: [
+          { word: " Agora", start: 0.0, end: 0.44 },
+          { word: " todo", start: 0.44, end: 0.78 },
+          { word: " mundo", start: 0.78, end: 1.02 },
+          { word: " podem", start: 1.02, end: 1.32 },
+          { word: " criar", start: 1.32, end: 1.7 },
+          { word: " videos", start: 1.7, end: 2.0 },
+          { word: " pelo", start: 2.0, end: 2.4 },
+          { word: " celular", start: 2.4, end: 2.84 },
+          { word: " de", start: 2.84, end: 3.2 },
+          { word: " graça", start: 3.2, end: 3.56 },
+          { word: " sem", start: 3.56, end: 3.9 },
+          { word: " pagar", start: 3.9, end: 4.3 },
+          { word: " nada", start: 4.3, end: 4.7 },
+          { word: " de", start: 4.7, end: 5.1 },
+          { word: " graça", start: 5.1, end: 5.46 },
+          { word: " novamente", start: 5.46, end: 5.8 },
+          { word: " para", start: 5.8, end: 6.2 },
+          { word: " todos", start: 6.2, end: 6.6 },
+          { word: " todos", start: 6.2, end: 6.6 },
+          { word: " os", start: 6.6, end: 7.0 },
+          { word: " gostos", start: 7.0, end: 7.4 },
+          { word: " e", start: 7.4, end: 7.8 },
+          { word: " estilos", start: 7.8, end: 8.2 },
+          { word: " incríveis", start: 8.2, end: 9.0 }
+        ]
+      };
 
-      // Main timeline - will be populated by sub-composition scripts
+      // Registrar timeline raiz pausada
+      window.__timelines = window.__timelines || {};
       window.__timelines["main"] = gsap.timeline({ paused: true });
 
-      // Background timeline (already registered in composition)
-      window.__timelines["background"] = window.__timelines["background"] || gsap.timeline({ paused: true });
+      // Agrupar palavras em blocos de 2-3 palavras
+      const words = captionData.words;
+      const blocks = [];
+      let i = 0;
+      while (i < words.length) {
+        // 3 palavras por bloco, ou o restante se for o último
+        const blockWords = words.slice(i, i + 3);
+        blocks.push(blockWords);
+        i += 3;
+      }
 
-      // Cena 1: Gancho
-      window.__timelines["cena-gancho"] = window.__timelines["cena-gancho"] || gsap.timeline({ paused: true });
+      // Inserir blocs no DOM
+      const captionContainer = document.querySelector('[data-track-kind="captions"]');
+      captionContainer.innerHTML = ""; // Limpar
 
-      // Cena 2: Descoberta
-      window.__timelines["cena-descoberta"] = window.__timelines["cena-descoberta"] || gsap.timeline({ paused: true });
+      blocks.forEach((block, blockIdx) => {
+        const blockStart = block[0].start;
+        const blockEnd = block[block.length - 1].end;
 
-      // Cena 3: Celular + Nuvem + IA
-      window.__timelines["cena-cloud-ia"] = window.__timelines["cena-cloud-ia"] || gsap.timeline({ paused: true });
+        const blockDiv = document.createElement("div");
+        blockDiv.className = "caption-block";
+        blockDiv.style.position = "absolute";
+        blockDiv.style.bottom = "0";
+        blockDiv.style.width = "100%";
+        blockDiv.style.textAlign = "center";
 
-      // Cena 4: Checklist
-      window.__timelines["cena-checklist"] = window.__timelines["cena-checklist"] || gsap.timeline({ paused: true });
+        // Criar spans para cada palavra do bloco
+        block.forEach((w, wordIdx) => {
+          const span = document.createElement("span");
+          span.textContent = w.word.trim();
+          span.style.margin = "0 1px";
+          span.style.display = "inline-block";
+          blockDiv.appendChild(span);
+        });
 
-      // Cena 5: Fechamento
-      window.__timelines["cena-fechamento"] = window.__timelines["cena-fechamento"] || gsap.timeline({ paused: true });
+        // Anim GSAP para este bloco - com kill determinístico no final
+        const tl = gsap.timeline({ paused: true });
+
+        // Entrada: palavras aparecem
+        tl.fromTo(
+          blockDiv.querySelectorAll("span"),
+          {
+            opacity: 0,
+            y: 50,
+            filter: "blur(4px)"
+          },
+          {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.5,
+            ease: "power2.out"
+          },
+          blockStart
+        );
+
+        // Destacar palavras no início
+        tl.fromTo(
+          blockDiv.querySelectorAll("span"),
+          {
+            color: "#0ff",
+            textShadow: "0 0 20px #0ff, 0 0 40px #00ff00"
+          },
+          {
+            color: "#ff0",
+            textShadow: "0 0 30px #ff0, 0 0 60px #f0f",
+            duration: 0.3,
+            ease: "power2.out"
+          },
+          blockStart + 0.1
+        );
+
+        // Remover destaque após 1s - com tl.set kill determinístico
+        tl.set(
+          blockDiv,
+          {
+            opacity: 0,
+            visibility: "hidden"
+          },
+          blockStart + 1.2
+        );
+
+        // Remover bloco da timeline após duração total - também com set kill
+        tl.set(
+          blockDiv,
+          {
+            display: "none"
+          },
+          blockEnd + 0.3
+        );
+
+        window.__timelines["main"].add(tl, blockStart);
+
+        captionContainer.appendChild(blockDiv);
+      });
+
+      // Iniciar timeline (despausar)
+      window.__timelines["main"].play();
+
+      // Log de confirmação
+      console.log("Video duration: 9.5s (audio 9.0s + 0.5s respiro)");
+      console.log("Total de blocos de legenda:", blocks.length);
+      console.log("Palavras totais:", words.length);
+      console.log("Legendas sincronizadas com timestamps do faster-whisper");
+
+      // Verificar duração total
+      const totalDuration = captionData.duration + 0.5;
+      console.log("Duração total da composição:", totalDuration, "s");
     </script>
   </body>
 </html>

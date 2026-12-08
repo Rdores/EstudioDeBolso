@@ -1,0 +1,239 @@
+{
+  "text": "Agora todo mundo pode criar videos pelo celular de graça, sem pagar nada, de graça mesmo para todos os gostos e estilos incríveis",
+  "voice": "pt-BR-AntonioNeural",
+  "audio": "/workspaces/projetoCode/assets/voz_teste.mp3",
+  "duration": 9.0,
+  "duration_ms": 9000,
+  "language": "pt",
+  "words": [
+    {
+      "word": " Agora",
+      "start": 0.0,
+      "end": 0.44
+    },
+    {
+      "word": " todo",
+      "start": 0.44,
+      "end": 0.76
+    },
+    {
+      "word": " mundo",
+      "start": 0.76,
+      "end": 1.06
+    },
+    {
+      "word": " pode",
+      "start": 1.06,
+      "end": 1.4
+    },
+    {
+      "word": " criar",
+      "start": 1.4,
+      "end": 1.74
+    },
+    {
+      "word": " vídeos",
+      "start": 1.74,
+      "end": 2.1
+    },
+    {
+      "word": " pelo",
+      "start": 2.1,
+      "end": 2.38
+    },
+    {
+      "word": " celular",
+      "start": 2.38,
+      "end": 2.76
+    },
+    {
+      "word": " de",
+      "start": 2.76,
+      "end": 3.0
+    },
+    {
+      "word": " graça,",
+      "start": 3.0,
+      "end": 3.4
+    },
+    {
+      "word": " sem",
+      "start": 3.6,
+      "end": 3.84
+    },
+    {
+      "word": " pagar",
+      "start": 3.84,
+      "end": 4.1
+    },
+    {
+      "word": " nada,",
+      "start": 4.1,
+      "end": 4.56
+    },
+    {
+      "word": " de",
+      "start": 4.9,
+      "end": 4.98
+    },
+    {
+      "word": " graça",
+      "start": 4.98,
+      "end": 5.36
+    },
+    {
+      "word": " mesmo",
+      "start": 5.36,
+      "end": 5.7
+    },
+    {
+      "word": " para",
+      "start": 5.7,
+      "end": 5.92
+    },
+    {
+      "word": " todos",
+      "start": 5.92,
+      "end": 6.24
+    },
+    {
+      "word": " os",
+      "start": 6.24,
+      "end": 6.52
+    },
+    {
+      "word": " gostos",
+      "start": 6.52,
+      "end": 6.94
+    },
+    {
+      "word": " estilos",
+      "start": 6.94,
+      "end": 7.38
+    },
+    {
+      "word": " incríveis.",
+      "start": 7.38,
+      "end": 7.98
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.98,
+      "text": " Agora todo mundo pode criar vídeos pelo celular de graça, sem pagar nada, de graça mesmo para todos os gostos estilos incríveis.",
+      "words": [
+        {
+          "word": " Agora",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": " todo",
+          "start": 0.44,
+          "end": 0.76
+        },
+        {
+          "word": " mundo",
+          "start": 0.76,
+          "end": 1.06
+        },
+        {
+          "word": " pode",
+          "start": 1.06,
+          "end": 1.4
+        },
+        {
+          "word": " criar",
+          "start": 1.4,
+          "end": 1.74
+        },
+        {
+          "word": " vídeos",
+          "start": 1.74,
+          "end": 2.1
+        },
+        {
+          "word": " pelo",
+          "start": 2.1,
+          "end": 2.38
+        },
+        {
+          "word": " celular",
+          "start": 2.38,
+          "end": 2.76
+        },
+        {
+          "word": " de",
+          "start": 2.76,
+          "end": 3.0
+        },
+        {
+          "word": " graça,",
+          "start": 3.0,
+          "end": 3.4
+        },
+        {
+          "word": " sem",
+          "start": 3.6,
+          "end": 3.84
+        },
+        {
+          "word": " pagar",
+          "start": 3.84,
+          "end": 4.1
+        },
+        {
+          "word": " nada,",
+          "start": 4.1,
+          "end": 4.56
+        },
+        {
+          "word": " de",
+          "start": 4.9,
+          "end": 4.98
+        },
+        {
+          "word": " graça",
+          "start": 4.98,
+          "end": 5.36
+        },
+        {
+          "word": " mesmo",
+          "start": 5.36,
+          "end": 5.7
+        },
+        {
+          "word": " para",
+          "start": 5.7,
+          "end": 5.92
+        },
+        {
+          "word": " todos",
+          "start": 5.92,
+          "end": 6.24
+        },
+        {
+          "word": " os",
+          "start": 6.24,
+          "end": 6.52
+        },
+        {
+          "word": " gostos",
+          "start": 6.52,
+          "end": 6.94
+        },
+        {
+          "word": " estilos",
+          "start": 6.94,
+          "end": 7.38
+        },
+        {
+          "word": " incríveis.",
+          "start": 7.38,
+          "end": 7.98
+        }
+      ]
+    }
+  ]
+}
