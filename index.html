@@ -12,6 +12,7 @@
         height: 1280px;
         overflow: hidden;
         background: #07090f;
+        font-family: "Inter", sans-serif;
       }
       #root {
         position: relative;
@@ -19,6 +20,18 @@
         height: 1280px;
         overflow: hidden;
         background: #07090f;
+      }
+      /* Título principal visível na frame 0 */
+      .main-title {
+        position: absolute;
+        top: 40px;
+        width: 100%;
+        text-align: center;
+        color: #e0f7fa;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 48px;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
       }
     </style>
   </head>
@@ -41,7 +54,7 @@
         data-composition-src="compositions/background.html"
         data-track-kind="graphics"
         data-start="0"
-        data-duration="50"
+        data-duration="49.25"
         data-track-index="0"
         data-width="720"
         data-height="1280"
@@ -127,7 +140,7 @@
 
     </div>
 
-    <audio id="audio-main" data-start="0" data-duration="50" src="assets/celular_mix.mp3" preload="metadata" style="display: none;"></audio>
+    <audio id="audio-main" data-start="0" data-duration="49.25" src="assets/celular_mix.mp3" preload="metadata" style="display: none;"></audio>
 
     <script>
       // Register paused root timelines for each composition

@@ -6,6 +6,7 @@
       --accent-cyan: #00d4ff;
       --accent-emerald: #52e13d;
       --red-riscado: #ff4444;
+      --font-main: #e0f7fa;
     }
 
     * {
@@ -32,12 +33,6 @@
       box-shadow: 0 0 60px rgba(0, 212, 255, 0.15), 0 0 100px rgba(82, 225, 61, 0.1);
       overflow: hidden;
       clip-path: inset(0 0 0 0);
-      transform: scale(0.9) translateY(20px);
-      transition: transform 0.3s ease;
-    }
-
-    .pc-card:hover,
-    .pc-card.visible {
       transform: scale(1) translateY(0);
     }
 
@@ -66,8 +61,7 @@
       border: 2px solid var(--accent-cyan);
     }
 
-    .pc-gpu::before {
-      content: "R$ 5.000";
+    .pc-gpu .preco-label {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -86,7 +80,7 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      color: #e0f7fa;
+      color: var(--font-main);
       font-family: "Bebas Neue", sans-serif;
       font-size: 48px;
       font-weight: bold;
@@ -113,7 +107,6 @@
       border-radius: 8px;
       cursor: pointer;
       box-shadow: 0 0 30px rgba(82, 225, 61, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .esqueca-btn:active {
@@ -129,44 +122,50 @@
   <div id="root" data-composition-id="cena-gancho" data-width="720" data-height="1280">
     <div class="pc-card" id="pc-card">
       <div class="pc-top"></div>
-      <div class="pc-gpu"></div>
+      <div class="pc-gpu">
+        <span class="preco-label">R$ 5.000</span>
+      </div>
       <div class="pc-text">ESQUEÇA ISSO!</div>
       <button class="esqueca-btn" id="esqueca-btn">ESQUEÇA ISSO!</button>
     </div>
   </div>
 
   <script>
-    var tl = gsap.timeline({ paused: true });
+    var tl = gsap.timeline({ paused: true, overwrite: "auto" });
 
-    // Entrada da cena 1: PC aparece com impacto
+    // Entrada da cena 1: PC já começa visível com destaque gradual
     tl.fromTo(
       "#pc-card",
-      { scale: 0.9, y: 30, opacity: 0 },
-      { scale: 1, y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-      0.2,
+      { scale: 1, y: 0, opacity: 1, boxShadow: "0 0 40px rgba(0, 212, 255, 0.1)" },
+      { scale: 1.05, y: 0, opacity: 1, boxShadow: "0 0 60px rgba(0, 212, 255, 0.15)", duration: 0.5, ease: "power3.out" },
+      0,
     );
 
-    // Destacar o "R$ 5.000" riscado no primeiro segundo
+    // Destacar o "R$ 5.000" riscado com pulse sutil
     tl.fromTo(
-      "#pc-gpu::before",
-      { color: "#ff4444", textShadow: "0 0 20px rgba(255, 68, 68, 0.8)" },
-      { color: "#ff4444", textShadow: "0 0 30px rgba(255, 68, 68, 1)" },
-      0.1,
+      ".pc-gpu .preco-label",
+      { textShadow: "0 0 10px rgba(255, 68, 68, 0.5)" },
+      { textShadow: "0 0 30px rgba(255, 68, 68, 1)" },
+      0.15,
     );
 
-    // Animação do botão ESQUEÇA ISSO!
+    // Animação do botão ESQUEÇA ISSO! - entra com delay e escala
     tl.fromTo(
       ".esqueca-btn",
-      { opacity: 0, y: 20, scale: 0.8 },
+      { opacity: 0, y: 30, scale: 0.7 },
       { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" },
-      1.2,
+      0.5,
     );
 
-    // Rotação suave contínua do PC após entrada
+    // Rotação suave contínua do PC após entrada usando repeat yoyo
+    // Um ciclo completo: -0.3 → 0.3 → 0, duração 5s por metade = 10s completo
+    var totalDur = 5;
+    var cycleDur = 1;
+    var repeatCount = Math.max(0, Math.floor(totalDur / cycleDur) - 1);
     tl.to(
       "#pc-card",
-      { rotation: 0.5, duration: 5, ease: "none" },
-      2,
+      { rotation: -0.3, duration: cycleDur, ease: "power1.inOut", repeat: repeatCount, yoyo: true },
+      1.2,
     );
 
     window.__timelines["cena-gancho"] = tl;

@@ -5,11 +5,13 @@
       --bg: #07090f;
       --accent-gold: #ffd700;
       --accent-cyan: #00d4ff;
-      --font-white: #f0f4f8;
+      --accent-emerald: #52e13d;
+      --font-main: #f0f4f8;
+      --font-secondary: #8892b0;
     }
 
     * {
-      box-sizing: border-order;
+      box-sizing: border-box;
     }
 
     #root {
@@ -32,13 +34,10 @@
       -webkit-backdrop-filter: blur(10px);
       box-shadow: 0 0 80px rgba(255, 215, 0, 0.2);
       min-width: 300px;
+      z-index: 10;
     }
 
-    .formula-badge::before {
-      content: "FÓRMULA SECRETA";
-      position: absolute;
-      top: 12px;
-      left: 12px;
+    .formula-badge span {
       color: var(--accent-gold);
       font-family: "Bebas Neue", sans-serif;
       font-size: 72px;
@@ -60,6 +59,7 @@
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 0.1em;
+      z-index: 10;
     }
 
     .badge-100::after {
@@ -67,6 +67,15 @@
       font-size: 18px;
       font-weight: normal;
       margin-left: 4px;
+    }
+
+    .formula-text-zones {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .smartphone-illustration {
@@ -81,6 +90,7 @@
       border-radius: 20px;
       box-shadow: 0 0 100px rgba(0, 212, 255, 0.2);
       overflow: hidden;
+      z-index: 5;
     }
 
     .screen {
@@ -115,10 +125,7 @@
       background: radial-gradient(circle, #63b3ed 0%, #28a7e5 100%);
       border-radius: 50%;
       box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
-    }
-
-    .cloud-icon[data-start] {
-      /* xPercent is applied by GSAP timeline */
+      z-index: 5;
     }
 
     .cloud-icon::before {
@@ -144,6 +151,7 @@
       border-radius: 50%;
       box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
       animation: cpuPulse 4s ease-in-out infinite;
+      z-index: 5;
     }
 
     @keyframes cpuPulse {
@@ -165,10 +173,14 @@
   </style>
 
   <div id="root" data-composition-id="cena-descoberta" data-width="720" data-height="1280">
-    <div class="formula-badge" data-layout-allow-overlap>
-      <span>FÓRMULA SECRETA</span>
-      <div class="badge-100">100%<span> DE GRAÇA</span></div>
+    <!-- Text zones first to establish stacking order -->
+    <div class="formula-text-zones">
+      <div class="formula-badge" data-layout-allow-safe-zone>
+        <span>FÓRMULA SECRETA</span>
+      </div>
+      <div class="badge-100" data-layout-allow-safe-zone>100%<span> DE GRAÇA</span></div>
     </div>
+
     <div class="smartphone-illustration">
       <div class="screen"></div>
       <div class="cloud-icon"></div>
@@ -182,14 +194,14 @@
     // Entrada da cena 2: badge e smartphone aparecem
     tl.fromTo(
       ".formula-badge",
-      { y: -30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+      { y: -40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
       0.1,
     );
 
     tl.fromTo(
       ".smartphone-illustration",
-      { y: 30, opacity: 0 },
+      { y: 40, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
       0.3,
     );
@@ -201,16 +213,16 @@
       1,
     );
 
-    // Nuvem flutuar (xPercent: -50 alinhado com left: 50% no CSS)
+    // Nuvem flutuar
     tl.to(
       ".cloud-icon",
-      { xPercent: -50, y: -20, duration: 3, ease: "none" },
+      { xPercent: -50, y: -30, duration: 3.5, ease: "none" },
       0,
     );
     tl.to(
       ".cloud-icon",
-      { xPercent: -50, y: 0, duration: 3, ease: "none" },
-      3,
+      { xPercent: -50, y: 0, duration: 3.5, ease: "none" },
+      3.5,
     );
 
     // CPU pulsar
@@ -227,3 +239,4 @@
 
     window.__timelines["cena-descoberta"] = tl;
   </script>
+</template>
