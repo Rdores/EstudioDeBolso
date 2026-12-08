@@ -1,0 +1,163 @@
+<!-- Cena 5: Fechamento + CTA (29s - 50s) - Selo "ZERO TRAVAMENTOS • R$ 0,00" + chamada final -->
+<template>
+  <style>
+    :root {
+      --bg: #07090f;
+      --accent-green: #00ff88;
+      --accent-cyan: #00d4ff;
+      --seal-bg: rgba(7, 9, 15, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-container {
+      position: relative;
+      width: 400px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal {
+      position: absolute;
+      background: var(--seal-bg);
+      border: 4px solid var(--accent-green);
+      border-radius: 20px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .seal-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #00ff88 0%, #00c86f 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-icon::before {
+      content: "✓";
+      color: #07090f;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .seal-text {
+      color: var(--accent-green);
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 48px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+    }
+
+    .cta-button {
+      position: relative;
+      margin-top: 40px;
+      padding: 16px 48px;
+      background: var(--accent-cyan);
+      color: #07090f;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 40px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+    }
+
+    .cta-button:active {
+      transform: scale(0.96);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+    }
+
+    .cta-button:hover {
+      box-shadow: 0 0 60px rgba(0, 212, 255, 0.6);
+    }
+
+    .pulse-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+  </style>
+
+  <div id="root" data-composition-id="cena-fechamento" data-width="720" data-height="1280">
+    <div class="seal-container">
+      <div class="seal" id="seal">
+        <div class="seal-icon"></div>
+        <div class="seal-text" data-layout-allow-safe-zone>ZERO TRAVAMENTOS • R$ 0,00</div>
+      </div>
+    </div>
+    <button class="cta-button" id="cta-btn" data-layout-allow-safe-zone>SALVA ESSE VÍDEO</button>
+  </div>
+
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    // Entrada da cena 5: selo e botão aparecem
+    tl.fromTo(
+      "#seal",
+      { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" },
+      0.3,
+    );
+
+    tl.fromTo(
+      "#cta-btn",
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+      1.5,
+    );
+
+    // Selo brilha levemente
+    tl.to(
+      "#seal",
+      { boxShadow: "0 0 60px rgba(0, 255, 136, 0.4)", duration: 5, ease: "none" },
+      1,
+    );
+
+    // Botão pulse
+    tl.to(
+      ".cta-button",
+      { boxShadow: "0 0 60px rgba(0, 212, 255, 0.5)", duration: 2, ease: "none" },
+      1.5,
+    );
+    tl.to(
+      ".cta-button",
+      { boxShadow: "0 0 40px rgba(0, 212, 255, 0.4)", duration: 2, ease: "none" },
+      3.5,
+    );
+
+    window.__timelines["cena-fechamento"] = tl;
+  </script>
