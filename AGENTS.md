@@ -22,16 +22,16 @@ MP4.
 - `/slideshow` — a presentation or pitch deck. Output is a navigable deck, not a rendered MP4.
 - `/remotion-to-hyperframes` — bring existing video code or footage into HyperFrames (Remotion first; also Motion Canvas, Lottie, Three.js, canvas, or renders from other tools) and verify it frame by frame against the original.
 
-**Changing how real footage or images look or reveal?** Load `/media-use` and read its `references/media-treatments.md` before editing, even when the request only says dark, flat, boring, retro, private, or “make the reveal cooler.” It governs how footage is treated, never whether media may be used. Use canonical media treatments and seek-safe motion; do not improvise equivalent CSS/SVG filters or overlays.
+**Changing how real footage or images look or reveal?** Load `/media-use` and read its `references/media-treatments.md` before editing, even when the request only says dark, flat, boring, retro, private, or "make the reveal cooler." It governs how footage is treated, never whether media may be used. Use canonical media treatments and seek-safe motion; do not improvise equivalent CSS/SVG filters or overlays.
 
 > **Tailwind v4 projects** (`hyperframes init --tailwind`): see `hyperframes-cli/references/init-and-scaffold.md` (Tailwind).
 
-> Follow the loaded skill’s launcher instructions for every CLI command below.
->
+> Follow the loaded skill's launcher instructions for every CLI command below.
+
 > **Using a HyperFrames plugin?** Load skills from that installed bundle and follow
 > its `hyperframes/references/plugin-installation.md` execution rules. The person updates
 > the plugin through its plugin manager; the standalone commands below do not apply.
->
+
 > **Standalone skill missing or stale?** Installing and updating skills is the person's step:
 > tell them which skill is missing or stale, and do not run the install yourself. For the user:
 > `npx hyperframes skills update <name>` installs/refreshes that skill, and bare
@@ -217,7 +217,7 @@ Leia toda a saída do terminal durante a renderização. Se o HyperFrames mostra
 
 ## 4. Proibido Tela Preta ou Elemento Invisível
 
-Nenhum card ou texto principal pode ficar preso em `opacity: 0`. Garanta que todas as cenas estejam centralizadas (`display: flex; align-items: center; justify-content: center;`) com tipografia grande (`48px` a `74px` em negrito). Todas as animações devem ser no GSAP timeline pausada em `window.__timelines`, nunca `opacity: 0` sem animação garantida ao longo do tempo.
+Nenhum card ou texto principal pode ficarpreso em `opacity: 0`. Garanta que todas as cenas estejam centralizadas (`display: flex; align-items: center; justify-content: center;`) com tipografia grande (`48px` a `74px` em negrito). Todas as animações devem ser no GSAP timeline pausada em `window.__timelines`, nunca `opacity: 0` sem animação garantida ao longo do tempo.
 
 ## 5. Novo Projeto: VÍDEO "FÓRMULA SECRETA NO CELULAR 100% DE GRAÇA"
 
@@ -247,3 +247,125 @@ Crie a composição HTML/CSS/GSAP com duração exata de `assets/celular_gratis.
 2. Extraia 3 frames de amostra (`00:00:03`, `00:00:15`, `00:00:25`) com `ffmpeg` e verifique pelo tamanho/brilho dos arquivos que não há tela preta nem erro de layout.
 3. Atualize o `AGENTS.md` registrando essas regras definitivas de qualidade.
 4. Execute `git add AGENTS.md scripts/ && git add -f out/celular_estudio_reels.mp4 && git commit -m "feat: video estudio no celular 100% gratis" && git push` para que o vídeo já esteja disponível no GitHub.
+
+---
+
+# Fluxo de Edição (fluxo-de-edicao)
+
+O `fluxo-de-edicao` é o principal conjunto de regras e guias para editar vídeos com o Claude Code. Ele define 8 etapas que devem ser seguidas em ordem, com aprovação entre etapas.
+
+## Etapas do Fluxo
+
+| Etapa | Foco | Ação Principal |
+|-------|------|----------------|
+| **iniciar** | Abrir projeto, organizar briefing | Setup da pasta, briefing inicial |
+| **preparar** | Inventário, transcrição, sincronia | Gerar `assets/voz.json` via `audio_pipeline.py`, definir `data-duration` |
+| **cortes** | Define takes, remove erros/pauses | Cortes ancorados no tempo, IDs estáveis (`s001`, `s002`) |
+| **motion-mapa** | Planejamento de animações | Planejar o que anima onde, usando blocks oficiais; NÃO animar ainda |
+| **assets** | Busca/cria mídia | Ícones, cards, fundos SVG/CSS, efeitos sonoros |
+| **motion-render** | Constrói animações | GSAP timelines em `window.__timelines`, CSS embutido, render via `npx hyperframes` |
+| **câmera** | Zoom & movimento | `cinematic-zoom` block; speed ramps (`power4.in` → `expo.out`); punch (~25%) |
+| **sfx** | Efeitos sonoros | SFX curtos de `assets/sfx/` misturados em `assets/celular_mix.mp3`, voz dominante |
+
+## Regras Críticas (do fluxo-de-edicao/guias/principios-do-fluxo.md)
+
+1. **Uma skill por etapa** - Etapas pequenas entregam muito mais que habilidades que tentam fazer tudo
+2. **Planejar inteiro, executar por partes** - Visão do todo, execução por trechos (segments)
+3. **Memória em arquivos, não na conversa** - Estado fica em `_CLAUDE/projeto.json`, não na memória da conversa
+4. **Claude decide, scripts calculam** - Claude escolhe conteúdo; scripts fazem timing, frames, áudio levels
+5. **Ponto salvo, pendência, `/clear`** - Clear between steps; pending items tracked until resolved
+6. **Learning journal** - Correções que servem para futuros videos se tornam learnings; per-video tweaks não
+7. **Taste vs. craft** - Craft (como ir) vai nas skills; taste (cores, fonts, style) vai no **perfil**
+8. **Trend, não rule** - Skills e profile são ponto de partida; regras absolutas fazem todo video sair igual
+9. **Security** - Nunca renomear/apagar arquivos da pessoa; nunca sobrescrever files entregues
+10. **Verify before trust** - Novo formato sempre começa com video teste curto (3-4s); comparar antes/depois
+11. **Limit economy** - `/clear` between steps; ler summaries não arquivos inteiros; render em background
+12. **Tendency, not rule** - Skills e profile são ponto de partida; regras absolutas fazem todo video sair igual
+
+## Regras de Entrevista (do fluxo-de-edicao/guias/decisoes.md)
+
+1. **Contexto do projeto** - HyperFrames renderiza direto pra MP4, nenhum editor intermediário; state em `_CLAUDE/projeto.json`
+2. **Tipo de vídeo e formato** - Vertical 9:16 (720×1280 ou 1080×1920), 30 fps; duração = `assets/voz.json` + 0.5s
+3. **Pasta e organização** - `assets/` (mídia), `compositions/` (sub-composições), `_CLAUDE/` (estado do vídeo)
+4. **Transcrição** - Tempo por palavra exato; audio de `assets/voz.mp3` misturado com SFX em `assets/celular_mix.mp3`; verificar com `ffprobe`
+5. **Notas faladas durante gravação** - Combinar frases de abertura e fechamento com a pessoa
+6. **Cortes** - Quanto ar entre frases; cortar ou não hesitações; IDs estáveis (`s001`, `s002`)
+7. **Animações (motion)** - HyperFrames só; blocks: `cinematic-zoom`, `organic-light-leak-overlay`, `editorial-flash-overlay`, `mk-callout-highlight`, `data-chart`; **NUNCA `opacity: 0` sem animação GSAP garantida**; lógico apenas (sem `Math.random()`, `Date.now()`, network)
+8. **Câmera** - Zoom/contante durante todo filme; `cinematic-zoom` block; speed ramps; punch (~25%); camera fluida (movements enchain sem parar)
+9. **Som** - SFX de `assets/sfx/` (whoosh.mp3, impacto.mp3); voice dominante; música separada; legends por regras
+10. **Revisão e aprovação** - Pessoa assiste video renderizado; ajustes via chat citando tempos; ajustes da pessoa valem mais que sugestões do Claude
+11. **Naming & commands** - Skills seguem padrão `edit-` (ex: `/edit-iniciar`); skill mestra nomeada pelo usuário (não `fluxo-de-edicao`)
+
+## Motivos pelos quais vídeos falham (do fluxo-de-edicao/guias/oficio-motion.md)
+
+- **`opacity: 0` sem animação GSAP** - Elemento preso invisível
+- **CSS externo `<link>`** - Quebra o render do HyperFrames
+- **`Math.random()` / `Date.now()`** - Quebra a determinismo do render
+- **`repeat: -1` / timers / `Date.now()`** - Animações não determinísticas
+- **Textos fora da safe zone** - Legendas/elementos cortados em dispositivos móveis
+- **Transições não encadeadas** - Elementos que começam e param separados
+- **CSS `backdrop-filter: blur` em cards com texto** - Deixa texto ilegível
+- **`filter: drop-shadow` em texto com gradiente** - Deixa caixa visível por trás do texto
+- **Motion blur no modo errado** - Usar `data-motion-blur-tier="filter"` e não o padrão
+- **Vigneta com `box-shadow`** - Deixa texto encoberto; usar `box-shadow: inset`
+- **Luz/reflexo dentro de card** - `z-index` abaixo do texto
+- **Brilho dentro de janela `overflow: hidden`** - Recorta o brilho nas laterais
+
+---
+
+# Pós-Produção e Git
+
+## Comandos Git Obrigatórios
+
+Todo final de etapa ou após mudanças significativas, executar:
+
+```bash
+git add .  # ou git add <arquivos específicos>
+git commit -m "descrição clara do que mudou"
+git push
+```
+
+## Itens que SEMPRE vão pro git
+
+- `index.html` (a composição principal)
+- `compositions/` (sub-composições)
+- `assets/` (mídia, SFX, áudio processado)
+- `out/` (pastas de render, versão _v01, _v02, etc)
+- `AGENTS.md` (regras e estado da montagem)
+- `meta.json` (metadados do projeto)
+
+## Itens que NÃO vão pro Git
+
+- `.venv/` (dependências Python do sistema)
+- `node_modules/` (dependências Node do sistema)
+- `.__pycache__/` (cache Python)
+- Arquivos de teste temporários que não façam parte do projeto final
+
+## Como um novo agente deve proceder
+
+1. **Ler este `AGENTS.md` completamente** — todas as regras estão documentadas aqui
+2. **Executar `npm run check`** após qualquer alteração de HTML — corrigir todos os erros antes de continuar
+3. **Seguir as 8 etapas do fluxo em ordem** — nunca pular ou reordenar etapas sem autorização
+4. **Nunca usar `opacity: 0` sem animação GSAP garantida** — isso é a regra #1 que causa entregas falhas
+5. **Nunca baixar imagens aleatórias da web** com `--web-image` — construir tudo com CSS/SVG do código
+6. **Sempre testar com `npx hyperframes snapshot --at <segundos>`** antes de renderizar — inspecionar os frames
+7. **Manter o `data-duration` sempre = áudio + 0.5s** — nunca chutar a duração
+8. **Registrar timelines em `window.__timelines`** — paused, por composition-id
+9. **Quando em dúvida, perguntar** — antes de fazer mudanças arriscadas, confirmar o que fazer
+
+## Etapas que NÃO podem ser puladas
+
+- **iniciar** → **preparar** → **cortes** → **motion-mapa** → **assets** → **motion-render** → **câmera** → **sfx**
+- A aprovação da etapa anterior é obrigatória antes de avançar
+- `/clear` deve ser sugerido ao final de cada etapa aprovada
+
+---
+
+# Histórico de Versões das Regras
+
+- **1.0.0** (2026-12-05): Regras iniciais do projeto
+- **1.1.0** (2026-12-08): Regras definitivas de qualidade após erro na entrega anterior
+- **1.1.1** (2026-12-08): Adição das regras de anti-tela-preta e proibição de imagens aleatórias
+- **1.2.0** (2026-12-08): Estrutura completa do fluxo-de-edicao com 8 etapas e regras de motion design
+
+---
