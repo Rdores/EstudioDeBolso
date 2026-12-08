@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #07090f;
+      }
+      #root {
+        position: relative;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #07090f;
+      }
+      .clip {
+        position: absolute;
+        width: 720px;
+        height: 1280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .bg-gradient {
+        position: absolute;
+        width: 720px;
+        height: 1280px;
+        top: 0;
+        left: 0;
+      }
+      .title-main {
+        color: #ff0;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-shadow: 0 0 30px rgba(255, 255, 0, 0.3);
+      }
+      .title-sub {
+        color: #0ff;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 24px;
+        margin: 16px;
+      }
+      .safe-zone {
+        position: absolute;
+        bottom: 170px;
+        width: 90%;
+        left: 5%;
+        color: #fff;
+        font-size: 28px;
+        text-align: center;
+      }
+      .cta-button {
+        background: linear-gradient(135deg, #0ff, #ff0);
+        color: #07090f;
+        font-size: 24px;
+        font-weight: 700;
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-width="720"
+      data-height="1280"
+      data-fps="30"
+    >
+
+      <!-- Background: Gradient (0s a 5s) -->
+      <div class="bg-gradient"></div>
+
+      <!-- Cena 1: Título principal entrando (0s a 1s) -->
+      <div
+        class="clip"
+        data-start="0"
+        data-duration="1"
+        data-track-index="0"
+      >
+        <h1
+          id="title-main"
+          class="title-main text-center"
+          data-start="0"
+          data-duration="1"
+        >
+          COISAS GRATIS NO CELULAR
+        </h1>
+      </div>
+
+      <!-- Cena 2: Subtítulo (1s a 2s) -->
+      <div
+        class="clip"
+        data-start="1"
+        data-duration="1"
+        data-track-index="1"
+      >
+        <p
+          id="title-sub"
+          class="title-sub text-center"
+          data-start="1"
+          data-duration="1"
+        >
+          Descubra a formula secreta
+        </p>
+      </div>
+
+      <!-- Cena 3: Card com SVG do celular (2s a 3s) -->
+      <!-- SVG como elemento visual estático - sem data-start/duration nos elementos internos -->
+      <div
+        class="clip"
+        data-start="2"
+        data-duration="1"
+        data-track-index="2"
+      >
+        <div class="card text-center">
+          <svg
+            id="celular-svg"
+            width="200"
+            height="300"
+            viewBox="0 0 200 300"
+            style="margin: 0 auto; display: block;"
+          >
+            <!-- Base do celular -->
+            <rect
+              x="50"
+              y="50"
+              width="100"
+              height="200"
+              fill="#1a1a2e"
+              rx="20"
+            />
+            <!-- Tela -->
+            <rect
+              x="65"
+              y="70"
+              width="70"
+              height="160"
+              fill="#16213e"
+              rx="10"
+            />
+            <!-- Linhas da interface -->
+            <g stroke="#0ff" stroke-width="2">
+              <line x1="100" y1="80" x2="100" y2="220" />
+              <line x1="80" y1="120" x2="120" y2="120" />
+              <line x1="80" y1="160" x2="120" y2="160" />
+            </g>
+            <!-- Brilho na tela -->
+            <ellipse cx="100" cy="100" rx="25" ry="15" fill="#0066ff" opacity="0.3" />
+          </svg>
+          <div class="mt-20 text-sm">Formula Secreta</div>
+        </div>
+      </div>
+
+      <!-- Cena 4: Texto de destaque (3s a 4s) -->
+      <div
+        class="clip"
+        data-start="3"
+        data-duration="1"
+        data-track-index="3"
+      >
+        <div
+          class="safe-zone"
+          style="
+            background: rgba(255, 0, 63, 0.1);
+            border: 2px solid #ff003f;
+            border-radius: 20px;
+            padding: 20px;
+          "
+          data-start="3"
+          data-duration="1"
+        >
+          R$ 0,00 | Zero Travamentos
+        </div>
+      </div>
+
+      <!-- Cena 5: CTA final (4s a 5s) -->
+      <div
+        class="clip"
+        data-start="4"
+        data-duration="1"
+        data-track-index="4"
+      >
+        <div class="text-center">
+          <h1
+            id="title-cta"
+            class="title-main"
+            data-start="4"
+            data-duration="1"
+          >
+            SALVA ESSE VIDEO
+          </h1>
+          <button
+            class="cta-button"
+            data-start="4"
+            data-duration="1"
+          >
+            Compartilhar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Register paused root timelines for each composition
+      window.__timelines = window.__timelines || {};
+
+      // Main timeline - 5 seconds total
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+
+      // Cena 1: Title entrance (0-1s)
+      window.__timelines["main"].fromTo(
+        "#title-main",
+        { y: -100, opacity: 0, scale: 0.9 },
+        { y: 0, opacity: 1, scale: 1, ease: "power2.out", duration: 0.8 },
+        0
+      );
+
+      // Cena 2: Subtitle entrance (1-2s)
+      window.__timelines["main"].fromTo(
+        "#title-sub",
+        { y: 50, opacity: 0 },
+        { y: 0, opacity: 1, ease: "power3.out", duration: 0.8 },
+        1
+      );
+
+      // Cena 3: Card - apenas garantir que SVG esteja visível
+      // Como SVG é estático, não precisamos animar atributos internos
+      // Apenas um fade-in do card
+      window.__timelines["main"].fromTo(
+        ".card",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, ease: "power2.out", duration: 0.5 },
+        2
+      );
+
+      // Cena 4: Safe zone text appear (3-4s)
+      window.__timelines["main"].fromTo(
+        ".safe-zone",
+        { opacity: 0, y: -20 },
+        { opacity: 1, y: 0, ease: "power2.out", duration: 0.5 },
+        3
+      );
+
+      // Cena 5: CTA final (4-5s)
+      window.__timelines["main"].fromTo(
+        "#title-cta",
+        { y: 50, opacity: 0, scale: 0.9 },
+        { y: 0, opacity: 1, scale: 1, ease: "power2.out", duration: 0.8 },
+        4
+      );
+      window.__timelines["main"].fromTo(
+        ".cta-button",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, ease: "power2.out", duration: 0.5 },
+        4.3
+      );
+
+      // Start timeline at 0
+      window.__timelines["main"].seek(0);
+    </script>
+  </body>
+</html>
