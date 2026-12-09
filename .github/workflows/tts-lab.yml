@@ -1,0 +1,36 @@
+name: TTS voice laboratory
+on:
+  push:
+    paths:
+      - 'scripts/tts_benchmark.py'
+      - '.github/workflows/tts-lab.yml'
+  workflow_dispatch:
+jobs:
+  piper-ptbr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install piper-tts
+      - name: Download Portuguese Brazilian voice
+        run: |
+          mkdir -p tts-lab/models
+          curl -fL --retry 3 -o tts-lab/models/pt_BR-faber-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx
+          curl -fL --retry 3 -o tts-lab/models/pt_BR-faber-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx.json
+      - name: Generate MP3 and metrics
+        run: python scripts/tts_benchmark.py --engine piper --model tts-lab/models/pt_BR-faber-medium.onnx
+      - name: Upload MP3 and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: piper-ptbr-voice-test
+          path: tts-lab/outputs/
+          if-no-files-found: warn
