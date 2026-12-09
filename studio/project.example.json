@@ -1,38 +1,32 @@
 {
   "schemaVersion": 1,
   "id": "motion-smoke-test",
-  "name": "Motion smoke test",
+  "name": "Motion system smoke test",
   "locale": "pt-BR",
   "settings": {
     "width": 720,
     "height": 1280,
     "fps": 30,
     "durationMode": "auto",
-    "background": "#07090f"
+    "background": "#080d19"
   },
   "scenes": [
     {
-      "id": "background",
+      "id": "motion-smoke-test",
       "start": 0,
       "duration": 5,
-      "source": "compositions/background.html"
-    },
-    {
-      "id": "cena-gancho",
-      "start": 0,
-      "duration": 5,
-      "source": "compositions/cena-gancho.html",
+      "source": "compositions/motion-smoke-test.html",
       "effects": [
         {
           "effectId": "yt-camera-move",
-          "start": 0.5,
-          "duration": 1.2,
+          "start": 0.45,
+          "duration": 1.5,
           "target": "scene",
           "parameters": {
-            "zoom": 0.11,
-            "slideY": -26,
-            "tilt": 3,
-            "pan": -2
+            "zoom": 0.1,
+            "slideY": -12,
+            "tilt": 1,
+            "pan": -1
           }
         }
       ]
@@ -41,6 +35,6 @@
   "assets": [],
   "metadata": {
     "createdWith": "projetoCode",
-    "description": "Five-second HyperFrames integration smoke test using existing compositions."
+    "description": "Five-second smoke test: 100 sequential GSAP tiles and root-level camera movement."
   }
 }
