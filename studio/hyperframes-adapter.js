@@ -9,7 +9,7 @@ const esc = (value) => String(value)
 
 function safePath(value, label) {
   if (typeof value !== "string" || !value.trim()) throw new Error(label + " requires a source path.");
-  if (/^(?:[a-z]+:|\/|\\\\)/i.test(value) || value.split(/[\\/]/).includes("..")) {
+  if (/^[a-z]+:/i.test(value) || value.startsWith("/") || value.startsWith("\\") || value.split(/[\\/]/).includes("..")) {
     throw new Error(label + " source must be a safe project-relative path.");
   }
 }
