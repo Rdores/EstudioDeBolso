@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveEffectConfig, composeMotionPreset } from "../studio/motion-engine.js";
-import presets from "../studio/motion-presets.json" with { type: "json" };
+import { readFileSync } from "node:fs";
+const presets = JSON.parse(readFileSync(new URL("../studio/motion-presets.json", import.meta.url), "utf8"));
 
 test("effect config merges defaults with validated overrides", () => {
  const config=resolveEffectConfig("camera-shake",{shakeIntensity:1.5,shakeRotation:false});
