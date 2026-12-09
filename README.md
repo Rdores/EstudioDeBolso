@@ -2,21 +2,21 @@
 
 ## Agente de produção no OpenCode
 
-Este repositório inclui a skill `.opencode/skills/hyperframes-production/SKILL.md`. O OpenCode a descobre automaticamente quando a tarefa envolve vídeos, animação ou HyperFrames.
+Este repositório inclui a skill `.opencode/skills/hyperframes-production/SKILL.md` e ferramentas nativas em `.opencode/tools/hyperframes.ts`.
 
-A skill orienta o agente a:
-- consultar o registry oficial com `npx hyperframes templates list` antes de criar visuais do zero;
-- ler e inspecionar os fontes dos templates, componentes e blocos escolhidos;
-- consultar o catálogo local e os presets sem confundi-los com o registry completo;
-- planejar roteiro visual, cenas, motion, áudio e legendas;
-- validar com check, snapshots e render, inspecionando os frames reais;
-- usar 720p/30 FPS como perfil normal, preservando a orientação solicitada.
+Ferramentas disponíveis no OpenCode:
+- `hyperframes_catalog`: pesquisa o **registry oficial completo** por intenção visual, tipo ou tag;
+- `hyperframes_install`: instala blocos e componentes oficiais no projeto;
+- `hyperframes_inspect`: lê os fontes instalados para descobrir o contrato real de integração;
+- `hyperframes_run`: executa help, info, check, snapshots, render, preview, docs, templates e skills.
+
+A skill ensina o agente a pesquisar, comparar, instalar, inspecionar, adaptar, compor e validar recursos. O agente continua responsável pela direção criativa, roteiro, código, montagem e revisão visual. Encontrar ou instalar um bloco não significa que ele já esteja integrado ao vídeo.
 
 Os vídeos de smoke test são apenas verificações técnicas. A produção final é planejada e montada pelo agente a partir do briefing, usando os recursos disponíveis no HyperFrames.
 
 ---
 
-Projeto HyperFrames para vídeo vertical **9:16**, **720×1280** (ou **1080×1920**), **30 fps**.  
+Projeto HyperFrames com perfil padrão **720p / 30 fps**, preservando a orientação pedida: paisagem 1280×720, retrato 720×1280 ou quadrado 720×720.  
 Render direto em MP4 via `npx hyperframes`, sem programas de edição intermediários (Premiere/Resolve/XML).
 
 ---
@@ -67,11 +67,11 @@ npx hyperframes docs <topic>    # referência docs no terminal
 
 ---
 
-## 📦 Templates da Comunidade HyperFrames (OTIMO COMANDO!)
+## 📦 Registry oficial HyperFrames
 
-> **Use antes de hand-build qualquer visual:** `npx hyperframes templates list`  
-> Mostra os ~450 blocos e componentes prontos instalados como fonte editável: transições, overlays, títulos, tipo cinético, gráficos, mapas, 3D, câmera moves.  
-> Evite re-inventar a roda — procure no registry antes de criar à mão.
+Use `hyperframes_catalog` no OpenCode antes de criar um visual do zero. A ferramenta consulta o registry oficial com filtros por descrição, tipo e tag. Depois, instale o item com `hyperframes_install` e leia os arquivos reais com `hyperframes_inspect`.
+
+O catálogo local em `studio/motion-catalog.json` é apenas um índice complementar, não o universo de recursos do HyperFrames.
 
 ---
 

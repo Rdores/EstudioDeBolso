@@ -6,6 +6,16 @@ This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS 
 animations (GSAP by default) that the `hyperframes` CLI previews in the browser and renders to
 MP4.
 
+## OpenCode — tools and production agent
+
+When running in OpenCode, load the project skill `hyperframes-production` before video work.
+The project exposes callable tools in `.opencode/tools/hyperframes.ts`:
+`hyperframes_catalog`, `hyperframes_install`, `hyperframes_inspect` and `hyperframes_run`.
+Use `hyperframes_catalog` to search the official registry; `studio/motion-catalog.json` is not
+the complete registry. Install and inspect candidate sources before integration. Use the
+check/snapshot/render loop and inspect real frames. If the tools do not appear, reload the
+OpenCode session with this repository opened as the project root.
+
 ## Skills — read these first
 
 **Invoke the relevant skill before writing or modifying compositions.** Skills encode framework-specific patterns (e.g., `window.__timelines` registration, `data-*` attribute semantics, shader-compatible CSS rules) that generic web docs don't cover, so compositions written without them break.
@@ -132,9 +142,11 @@ Estas regras complementam o contrato HyperFrames acima e valem para toda sessão
   `av.open(..., metadata_errors="ignore")`, removido no PyAV 19.
 - **Chrome headless:** manter sempre `--disable-dev-shm-usage` nos args do Chrome de render/preview.
   O launcher do HyperFrames já o inclui por padrão — nunca removê-lo ao personalizar a inicialização.
-- **Renders finais:** salvar em `out/<nome>.mp4`, sempre vertical 9:16 (720×1280 ou 1080×1920)
-  a **30 fps**. Declarar `data-width`/`data-height`/`data-fps` na raiz; para o preset 1080×1920 usar
-  `npx hyperframes render --resolution portrait -f 30 -o out/<nome>.mp4`.
+- **Renders finais:** salvar em `out/<nome>.mp4`, por padrão em **720p / 30 fps**.
+  Preservar a orientação e proporção pedidas no briefing: paisagem 1280×720, retrato 720×1280
+  ou quadrado 720×720. Nunca converter silenciosamente um pedido paisagem em retrato (ou vice-versa).
+  Declarar `data-width`/`data-height`/`data-fps` na raiz e confirmar o tamanho real com `ffprobe`.
+  Resoluções maiores podem ser usadas quando solicitadas ou quando a entrega exigir.
 - **Animação:** `gsap` e `lottie-web` estão em `package.json` e disponíveis também via
   `node_modules/`; carregar via `<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js">`
   (ou `lottie.min.js` de `lottie-web`) quando a composição precisar de câmera/vetores.
