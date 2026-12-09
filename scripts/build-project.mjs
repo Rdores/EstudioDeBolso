@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { access, readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { renderHyperFramesDocument } from "../studio/hyperframes-adapter.js";
 
 const args = process.argv.slice(2);
@@ -21,6 +21,7 @@ try {
     if (typeof file !== "string" || !file.trim()) throw new Error("Every scene and audio track must reference a project file.");
     await access(resolve(file));
   }
+  await mkdir(dirname(resolve(output)), { recursive: true });
   await writeFile(resolve(output), renderHyperFramesDocument(project), "utf8");
   console.log("Generated " + resolve(output));
 } catch (error) {
