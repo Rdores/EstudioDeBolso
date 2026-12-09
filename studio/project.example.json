@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "untitled-motion-project",
+  "name": "Untitled Motion Project",
+  "locale": "pt-BR",
+  "settings": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationMode": "auto",
+    "background": "#07090f"
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "start": 0,
+      "duration": 4,
+      "source": "scenes/opening.html"
+    },
+    {
+      "id": "main",
+      "start": 4,
+      "duration": 8,
+      "source": "scenes/main.html"
+    },
+    {
+      "id": "outro",
+      "start": 12,
+      "duration": 3,
+      "source": "scenes/outro.html"
+    }
+  ],
+  "assets": [],
+  "metadata": {
+    "createdWith": "projetoCode",
+    "description": "Starter project. Duration is derived from the end of the last scene."
+  }
+}
