@@ -5,46 +5,40 @@
     <meta name="viewport" content="width=720, height=1280" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      html, body { margin:0; width:720px; height:1280px; overflow:hidden; background:#0a0e17; font-family:'Inter',sans-serif; }
-      #root { position:relative; width:720px; height:1280px; overflow:hidden; background:#0a0e17; }
-      .clip { position:absolute; inset:0; }
-      .bg-layer { position:absolute; inset:0; pointer-events:none; }
-      .main-text { position:absolute; bottom:240px; width:100%; text-align:center; color:#e0f7fa; font-size:48px; font-weight:bold; line-height:1.2; display:none; }
-      .oval { position:absolute; width:280px; height:280px; top:180px; left:50%; transform:translateX(-50%); pointer-events:none; }
-      .oval > div { width:100%; height:100%; border-radius:50%; position:relative; background:linear-gradient(135deg,#00d4ff 0%,#52e13d 100%); box-shadow:0 0 80px rgba(0,212,255,0.4),0 0 120px rgba(82,225,61,0.3); }
-      .oval span { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#07090f; font-family:'Bebas Neue',sans-serif; font-size:40px; font-weight:bold; text-transform:uppercase; letter-spacing:0.3em; text-align:center; line-height:1.2; width:100%; display:block; }
-      .caption-host { position:absolute; width:100%; text-align:center; bottom:100px; margin-bottom:4px; pointer-events:none; }
-      .word-span { display:inline-block; margin:0 2px; }
+      html,body {margin:0; width:720px; height:1280px; overflow:hidden; background:#0a0e17; font-family:'Inter',sans-serif;}
+      #root {position:relative; width:720px; height:1280px; overflow:hidden; background:#0a0e17;}
+      .clip {position:absolute; inset:0;}
+      .brand-text {position:absolute; bottom:240px; width:100%; text-align:center; color:#e0f7fa; font-size:48px; font-weight:bold; line-height:1.2; display:none;}
+      .oval {position:absolute; width:280px; height:280px; top:180px; left:50%; transform:translateX(-50%); pointer-events:none;}
+      .oval > div {width:100%; height:100%; border-radius:50%; position:relative; background:linear-gradient(135deg,#00d4ff 0%,#52e13d 100%); box-shadow:0 0 80px rgba(0,212,255,0.4),0 0 120px rgba(82,225,61,0.3);}
+      .oval span {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#07090f; font-family:'Bebas Neue',sans-serif; font-size:40px; font-weight:bold; text-transform:uppercase; letter-spacing:0.3em; text-align:center; line-height:1.2; width:100%; display:block;}
+      .caption-host {position:absolute; width:100%; text-align:center; bottom:80px; margin-bottom:4px; pointer-events:none;}
+      .word-span {display:inline-block; margin:0 2px;}
     </style>
   </head>
   <body>
 
     <div id="root" data-composition-id="main" data-start="0" data-duration="7.532" data-width="720" data-height="1280" data-fps="30" data-has-audio="true">
 
-      <!-- Aurora/gradient background with moving shapes -->
+      <!-- Aurora/gradient background -->
       <div class="bg-layer" id="bg-gradient" style="
+        position:absolute; inset:0; pointer-events:none;
         background:
           radial-gradient(ellipse 100% 60% at 20% 30%, rgba(0,212,255,0.15) 0%, transparent 50%),
           radial-gradient(ellipse 100% 60% at 80% 70%, rgba(82,225,61,0.12) 0%, transparent 50%),
-          radial-gradient(ellipse 80% 50% at 40% 60%, rgba(168,85,247,0.1) 0%, transparent 50%);
-        "
-      ></div>
+          radial-gradient(ellipse 80% 50% at 50% 60%, rgba(168,85,247,0.1) 0%, transparent 50%);
+      "></div>
 
       <!-- Moving abstract shapes -->
-      <div class="bg-layer" id="bg-shapes" style="
-        position:absolute; inset:0; pointer-events:none;
-        overflow:hidden;
-      "></div>
+      <div class="bg-layer" id="bg-shapes" style="position:absolute; inset:0; pointer-events:none; overflow:hidden;"></div>
 
       <!-- Central ovalo -->
       <div class="oval" id="oval-container" data-layout-allow-safe-zone="true">
-        <div>
-          <span>ISA</span>
-        </div>
+        <div><span>ISA</span></div>
       </div>
 
       <!-- Main text -->
-      <div id="main-text" class="main-text" data-track-kind="subtitle"
+      <div id="main-text" class="brand-text" data-track-kind="subtitle"
         data-start="0" data-duration="7.532"
         style="pointer-events:none; color:#e0f7fa; font-size:48px; font-weight:bold; line-height:1.2; display:none;"
         data-layout-allow-safe-zone="true" data-layout-allow-occlusion="true">
@@ -52,18 +46,18 @@
 
       <!-- Legendas -->
       <div id="caption-host" data-track-kind="captions" data-start="0" data-duration="7.532"
-        style="position absolute; width:100%; text-align:center; bottom:80px; margin-bottom:4px; pointer-events:none;">
-      </div>
+        style="position absolute; width:100%; text-align:center; bottom:80px; margin-bottom:4px; pointer-events:none;"></div>
 
     </div>
 
     <audio id="audio-main" data-start="0" data-duration="7.032" src="assets/voiceover.mp3" preload="metadata" style="display:none;"></audio>
 
     <script>
+      // Initialize timelines - CORRETO: sem template literais em querySelector
       window.__timelines=window.__timelines||{}; window.__timelines["main"]=gsap.timeline({paused:true});
       var tl=window.__timelines["main"];
 
-      // Narration words with exact audio times
+      // Narration words with exact audio times - wordsData arrays
       const wordsData=[
         {id:"w1",text:"A",start:0.0,end:0.3},
         {id:"w2",text:"isa",start:0.3,end:0.52},
@@ -85,67 +79,135 @@
         {id:"w18",text:"sei.",start:5.76,end:6.08},
       ];
 
+      // Insert word spans - sem template literais perigosos
       const mainText=document.getElementById("main-text");
       mainText.innerHTML="";
-      wordsData.forEach((wd,i)=>{const s=document.createElement("span");s.className="word-span";s.setAttribute("data-index",i);s.textContent=wd.text;s.style.margin="0 2px";mainText.appendChild(s);});
+      for(let i=0; i<wordsData.length; i++){
+        const s=document.createElement("span");
+        s.className="word-span";
+        s.setAttribute("data-index", i);
+        s.textContent=wordsData[i].text;
+        s.style.margin="0 2px";
+        mainText.appendChild(s);
+      }
 
-      // Animate words
-      wordsData.forEach((wd,i)=>{const s=mainText.children[i];let c="#00d4ff";if(i<5)c="#00d4ff";else if(i>=5&&i<16)c="#52e13d";else c="#a855f7";tl.fromTo(s,{opacity:0,transform:"scale(0.8)"},{opacity:1,transform:"scale(1.1)",duration:0.4,ease:"power3.out"},wd.start);tl.set(s,{opacity:1,transform:"scale(1)",color:c},{duration:0.2,ease:"power3.in",wd.end+0.3});});
+      // Animate each word entering with scale 1.1 and color highlight
+      for(let i=0; i<wordsData.length; i++){
+        const s=mainText.children[i];
+        let c="#00d4ff";
+        if(i<5) c="#00d4ff";
+        else if(i>=5 && i<16) c="#52e13d";
+        else c="#a855f7";
+        // Use numbered parameters, not template literals
+        tl.fromTo(s, {opacity:0, transform:"scale(0.8)"}, {opacity:1, transform:"scale(1.1)", duration:0.4, ease:"power3.out"}, wordsData[i].start);
+        tl.set(s, {opacity:1, transform:"scale(1)", color:c}, {duration:0.2, ease:"power3.in", wdEnd: wordsData[i].end+0.3});
+      }
 
-      // Highlight key words
-      ["w1","w2","w17","w18"].forEach(id=>{const s=mainText.querySelector(`.word-span[data-index="${id}"]`);if(!s)return;const w=wordsData.find(w=>w.id===id);tl.to(s,{scale:1.3,color:"#ffd700",duration:0.3,ease:"power3.out"},w.start);tl.to(s,{scale:1.1,color:getComputedStyle(s).color,duration:0.3,ease:"power3.in"},w.end-0.2);});
+      // Highlight key words: "A ISA" e "EU SEI!"
+      // Use hardcoded indices, not dynamic string building
+      const keyIndices = [0, 1, 17, 18]; // A, isa, Eu, sei.
+      for(let k=0; k<keyIndices.length; k++){
+        const idx = keyIndices[k];
+        const s=mainText.children[idx];
+        if(!s) continue;
+        const w=wordsData.find(function(wt){return wt.id === "w" + (idx+1);});
+        if(!w) continue;
+        // Fixed tween - using hardcoded values not template literals
+        tl.to(s, {scale:1.3, color:"#ffd700", duration:0.3, ease:"power3.out"}, w.start);
+        tl.to(s, {scale:1.1, color:getComputedStyle(s).color, duration:0.3, ease:"power3.in"}, w.end-0.2);
+      }
 
-      // Ovalo animation
-      tl.fromTo("#oval-container > div",{scale:0.8,opacity:0,boxShadow:"0 0 0 rgba(0,212,255,0.2)"},{scale:1,opacity:1,boxShadow:"0 0 80px rgba(0,212,255,0.4),0 0 120px rgba(82,225,61,0.3)",duration:0.8,ease:"power3.out"},0.5);
-      tl.to("#oval-container > div",{boxShadow:"0 0 100px rgba(0,212,255,0.5),0 0 150px rgba(82,225,61,0.4)",duration:2,ease:"none"},1.5);
-      tl.to("#oval-container > div",{boxShadow:"0 0 80px rgba(0,212,255,0.4),0 0 120px rgba(82,225,61,0.3)",duration:2,ease:"none"},3.5);
+      // Ovalo animation - entrada e pulse contínuo
+      tl.fromTo("#oval-container > div", {scale:0.8, opacity:0, boxShadow:"0 0 0 rgba(0,212,255,0.2)"}, {scale:1, opacity:1, boxShadow:"0 0 80px rgba(0,212,255,0.4),0 0 120px rgba(82,225,61,0.3)", duration:0.8, ease:"power3.out"}, 0.5);
+      tl.to("#oval-container > div", {boxShadow:"0 0 100px rgba(0,212,255,0.5),0 0 150px rgba(82,225,61,0.4)", duration:2, ease:"none"}, 1.5);
+      tl.to("#oval-container > div", {boxShadow:"0 0 80px rgba(0,212,255,0.4),0 0 120px rgba(82,225,61,0.3)", duration:2, ease:"none"}, 3.5);
 
-      // Caption blocks
+      // Entrada do texto principal
+      tl.fromTo("#main-text", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"power3.out"}, 0.8);
+
+      // Legendas em blocos
       const ch=document.getElementById("caption-host");
-      const blocks=[{start:0,end:1.52,text:"A Isa é muito lésbica.",g:"c1"},{start:2.08,end:4.6,text:"Eu sei que você tá de caso com a Ana Clara.",g:"c2"},{start:5.44,end:6.08,text:"Eu sei.",g:"c3"}];
-      blocks.forEach((b,i)=>{const e=document.createElement("div");e.className="caption-block";e.style.opacity="0";e.style.transform="translateY(20px)";e.style.visibility="hidden";e.style.color="#00d4ff";e.style.fontSize="36px";e.style.fontWeight="bold";e.textContent=b.text;ch.appendChild(e);tl.fromTo(e,{opacity:0,transform:"translateY(20px)"},{opacity:1,transform:"translateY(0)",duration:0.5,ease:"power3.out"},b.start);tl.set(e,{opacity:0,transform:"translateY(20px)",visibility:"hidden"},{duration:0.3,ease:"power3.in",b.end});});
+      const blocks=[
+        {start:0, end:1.52, text:"A Isa é muito lésbica.", g:"c1"},
+        {start:2.08, end:4.6, text:"Eu sei que você tá de caso com a Ana Clara.", g:"c2"},
+        {start:5.44, end:6.08, text:"Eu sei.", g:"c3"}
+      ];
+      blocks.forEach(function(b){
+        const e=document.createElement("div");
+        e.className="caption-block";
+        e.style.opacity="0";
+        e.style.transform="translateY(20px)";
+        e.style.visibility="hidden";
+        e.style.color="#00d4ff";
+        e.style.fontSize="36px";
+        e.style.fontWeight="bold";
+        e.textContent=b.text;
+        ch.appendChild(e);
+        // Fixed: using separate variables for tl calls
+        var tl2=window.__timelines["main"];
+        tl2.fromTo(e, {opacity:0, transform:"translateY(20px)"}, {opacity:1, transform:"translateY(0)", duration:0.5, ease:"power3.out"}, b.start);
+        tl2.set(e, {opacity:0, transform:"translateY(20px)", visibility:"hidden"}, {duration:0.3, ease:"power3.in", end:b.end});
+      });
 
-      // Audio
-      const a=document.getElementById("audio-main");if(a){a.currentTime=0;}
+      // ÁUDIO - HyperFrames owns the media, we just set currentTime seek
+      // NÃO fazemos audioMain.play() aqui - o framework controla
+      var a=document.getElementById("audio-main");
+      if(a){ a.currentTime=0; }
 
       // === MOVING SHAPES BACKGROUND ===
       const shapesDiv=document.getElementById("bg-shapes");
-      const shapesHTML=["<div style='position:absolute;width:60px;height:60px;border-radius:50%;background:#00d4ff;top:100px;left:100px;box-shadow:0 0 40px #00d4ff;animation: float 6s ease-in-out infinite;'></div>",
-                        "<div style='position:absolute;width:40px;height:40px;border:3px solid #52e13d;top:300px;left:500px;animation: pulse 4s ease-in-out infinite;'></div>",
-                        "<div style='position:absolute;width:2px;height:200px;background:#a855f7;top:200px;left:600px;opacity:0.6;animation: dash 5s linear infinite;'></div>"].join("");
-      shapesDiv.innerHTML=shapesHTML;
-      tl.to({},{
-        keyframes:{
-          float:["0%",{transform:"translate(0,0)"},"30%",{transform:"translate(20px,20px)"},"60%",{transform:"translate(-20px,-20px)"},"100%",{transform:"translate(0,0)"}]
+      // 3 shapes: circle ciano, triângulo verde, linha roxa
+      shapesDiv.innerHTML=
+        "<div style='position:absolute;width:60px;height:60px;border-radius:50%;background:#00d4ff;top:100px;left:100px;box-shadow:0 0 40px #00d4ff;animation: float 6s ease-in-out infinite;'></div>"+
+        "<div style='position:absolute;width:40px;height:40px;border:3px solid #52e13d;top:300px;left:500px;animation: pulse 4s ease-in-out infinite;'></div>"+
+        "<div style='position:absolute;width:2px;height:200px;background:#a855f7;top:200px;left:600px;opacity:0.6;animation: dash 5s linear infinite;'></div>";
+      // Keyframes for background shapes
+      tl.to({}, {
+        keyframes: {
+          float: ["0%",{transform:"translate(0,0)"},"30%",{transform:"translate(20px,20px)"},"60%",{transform:"translate(-20px,-20px)"},"100%",{transform:"translate(0,0)"}]
         },
-        duration:6,ease:"continuous"
-      },0);
-      tl.to({},{
-        keyframes:{
-          pulse:["0%",{opacity:1},"50%",{opacity:0.5},"100%",{opacity:1}]
+        duration: 6, ease:"continuous"
+      }, 0);
+      tl.to({}, {
+        keyframes: {
+          pulse: ["0%",{opacity:1},"50%",{opacity:0.5},"100%",{opacity:1}]
         },
-        duration:4,ease:"none"
-      },0);
-      tl.to({},{
-        keyframes:{
-          dash:["0%",{strokeDasharray:"1 0"},"50%",{strokeDasharray:"20 100"},"100%",{strokeDasharray:"1 0"}]
+        duration: 4, ease:"none"
+      }, 0);
+      tl.to({}, {
+        keyframes: {
+          dash: ["0%",{strokeDasharray:"1 0"},"50%",{strokeDasharray:"20 100"},"100%",{strokeDasharray:"1 0"}]
         },
-        duration:5,ease:"linear"
-      },0);
+        duration: 5, ease:"linear"
+      }, 0);
 
-      // === ZOOM & SHAKE (LASCA) ===
-      const shotFrame=document.querySelector('[data-composition-id="main"]');
-      tl.fromTo("#root",{scale:1,rotation:0},{scale:1.02,rotation:0.02,duration:0.5,ease:"power1.out"},0);
-      tl.to("#root",{scale:1,rotation:0,duration:0.5,ease:"power1.in"},0.5);
-      // Continuous subtle shake
-      var shakeTl=gsap.timeline({paused:true,repeat:-1,overwrite:"auto"});
-      shakeTl.to("#root",{x:[-5,5],y:[-3,3],rotation:[-2,2],duration:0.3,ease:"power1.inOut"});
+      // === ZOOM & SHAKE (LACRA) - CORRIGIDO ===
+      // Subtle zoom in/out on root
+      tl.fromTo("#root", {scale:1, rotation:0}, {scale:1.01, rotation:0, duration:2, ease:"power1.inOut"}, 0);
+      tl.to("#root", {scale:1, rotation:0, duration:2, ease:"power1.inOut"}, 2);
+      // Continuous subtle shake - usando driver object pattern (deterministic, no Math.random)
+      var shakeDriver = {};
+      Object.defineProperty(shakeDriver, "t", {
+        get: function(){ return shakeDriver._t; },
+        set: function(v){
+          shakeDriver._t = v;
+          var env = v < 3 ? 1 : Math.max(0, 1 - (v - 3) / 2);
+          var x = (Math.sin(v * 12) * 4 + Math.cos(v * 7) * 2.5) * env;
+          var y = (Math.cos(v * 9) * 3 + Math.sin(v * 5) * 2) * env;
+          var r = Math.sin(v * 11) * 0.8 * env;
+          // Apply via GSAP set
+          gsap.set("#root", {x: x, y: y, rotation: r});
+        }
+      });
+      shakeDriver._t = 0;
+      var shakeTl = gsap.timeline({paused:true, repeat:-1, overwrite:"auto"});
+      shakeTl.to(shakeDriver, {t: shakeDriver._t + 6, duration: 6, ease:"none"});
       shakeTl.play();
 
       // Start audio seek
-      if(audioMain){audioMain.currentTime=0;}
+      if(a){ a.currentTime=0; }
 
-      window.__timelines["main"]=tl;
+      window.__timelines["main"] = tl;
     </script>
 
   </body>
