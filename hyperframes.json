@@ -70,6 +70,26 @@
       "name": "grain-overlay",
       "type": "hyperframes:component",
       "target": "compositions/components/grain-overlay.html"
+    },
+    {
+      "name": "aurora",
+      "type": "hyperframes:block",
+      "target": "compositions/aurora.html"
+    },
+    {
+      "name": "caption-editorial-emphasis",
+      "type": "hyperframes:component",
+      "target": "compositions/components/caption-editorial-emphasis.html"
+    },
+    {
+      "name": "shimmer-sweep",
+      "type": "hyperframes:component",
+      "target": "compositions/components/shimmer-sweep.html"
+    },
+    {
+      "name": "mesh-gradient-bg",
+      "type": "hyperframes:component",
+      "target": "compositions/components/mesh-gradient-bg.html"
     }
   ]
 }

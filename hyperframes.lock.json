@@ -1,14 +1,20 @@
 {
+  "compositions/aurora.html": "04fbcf551ace90f847a67b9918c5c07cb58ecb96f3349a6229f5401b103cdb07",
   "compositions/cinematic-zoom.html": "fd166bab4f2de159513ad061bf48878f797944c80ede49a11a264394ffedb7bc",
   "compositions/components/camera-shake.html": "3f64f5da225acb5b408847fef9c388f889b1bf1e8d85ec95f0f4316839a60db4",
+  "compositions/components/caption-editorial-emphasis.html": "6144571b6c73dbdec282284fe2277d3c958e15cddaf362295ba9cca02e705d1c",
   "compositions/components/caption-neon-glow.html": "dc9d43d58879e1422837c213aa7f8921ca43b58f4e9c77f8463232585e05034c",
   "compositions/components/caption-particle-burst.html": "353afa3db4c75245923e6b9df29e4cbaf51e7819c3eb51003691931b4fb25f94",
   "compositions/components/grain-overlay.html": "97a0da8f26feca9574abcf08b8186cef10ea4819b2aeabc30547ae16ed9ae80d",
+  "compositions/components/mesh-gradient-bg.html": "fa2734a794ff802b4fa8390a075f26fb93e584b5640abd2d526aaa10429fae1e",
+  "compositions/components/shimmer-sweep.html": "0358db4e2ec9137c65771e17139741a13e2c12a37be5688fc6cfede9a718d8d6",
   "compositions/components/yt-camera-move.html": "f58d4c2fc7165cf49a701f55f80fcd88eccab5c582cf8c2ae00259523810d58a",
   "compositions/data-chart.html": "de7c99255100819cc38ed0207a74cfa8736cf31e0dea941e3380430777ae6a5c",
   "compositions/editorial-flash-overlay.html": "4d8a3edc42b63aa99de52e5e1bbc932a7f6ba1e83d52e003aba27cd5a20fc432",
   "compositions/flash-through-white.html": "0b5f25cd3eca2de71269475e1178a8a0667afa5f7bc08bb9cf80b49dd6f97596",
   "compositions/glitch.html": "2f88156e658780d2dd99e448ca11394820006371fb3115d10566da7cf16efb84",
+  "compositions/lib/shaders.iife.js": "6ad60b5fe00c6f092ddc9ccc6138743d89401e2886d550b275fc8ce0d0345f2d",
+  "compositions/lib/shaders.THIRD-PARTY-LICENSES.txt": "ace6fbd142afaa20894b285ab6d4e20f164f6ec8557978d23db36197f1bc067c",
   "compositions/mk-callout-highlight.html": "12d9f602852a4d5e57c6d0debe5966b562414a0e8a4e949fa6377abec9ca3e6e",
   "compositions/organic-light-leak-overlay.html": "a7cf27b41d5fc99dea3748e94fe93ab04b94ad744aa5eefe030e756b54e495f0"
 }
