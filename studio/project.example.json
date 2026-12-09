@@ -1,21 +1,27 @@
 {
   "schemaVersion": 1,
-  "id": "untitled-motion-project",
-  "name": "Untitled Motion Project",
+  "id": "estudio-celular",
+  "name": "Estúdio no celular",
   "locale": "pt-BR",
   "settings": {
-    "width": 1080,
-    "height": 1920,
+    "width": 720,
+    "height": 1280,
     "fps": 30,
     "durationMode": "auto",
     "background": "#07090f"
   },
   "scenes": [
     {
-      "id": "opening",
+      "id": "background",
       "start": 0,
-      "duration": 4,
-      "source": "scenes/opening.html",
+      "duration": 49.25,
+      "source": "compositions/background.html"
+    },
+    {
+      "id": "cena-gancho",
+      "start": 0,
+      "duration": 5,
+      "source": "compositions/cena-gancho.html",
       "effects": [
         {
           "effectId": "yt-camera-move",
@@ -32,21 +38,33 @@
       ]
     },
     {
-      "id": "main",
-      "start": 4,
-      "duration": 8,
-      "source": "scenes/main.html"
+      "id": "cena-descoberta",
+      "start": 5,
+      "duration": 7,
+      "source": "compositions/cena-descoberta.html"
     },
     {
-      "id": "outro",
+      "id": "cena-cloud-ia",
       "start": 12,
-      "duration": 3,
-      "source": "scenes/outro.html"
+      "duration": 8,
+      "source": "compositions/cena-cloud-ia.html"
+    },
+    {
+      "id": "cena-checklist",
+      "start": 20,
+      "duration": 9,
+      "source": "compositions/cena-checklist.html"
+    },
+    {
+      "id": "cena-fechamento",
+      "start": 29,
+      "duration": 21,
+      "source": "compositions/cena-fechamento.html"
     }
   ],
   "assets": [],
   "metadata": {
     "createdWith": "projetoCode",
-    "description": "Starter project. Duration is derived from the end of the last scene."
+    "description": "Exemplo conectado às cinco composições existentes no repositório."
   }
 }
