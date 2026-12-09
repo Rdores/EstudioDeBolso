@@ -8,33 +8,33 @@ const base = {
   name: "Motion test",
   locale: "pt-BR",
   settings: { width: 1080, height: 1920, fps: 30, durationMode: "auto" },
-  scenes: [{ id: "opening", start: 0, duration: 4, source: "scenes/opening.html" }]
+  scenes: [{ id: "opening", start: 2, duration: 4, source: "compositions/opening.html" }]
 };
 
-test("renders a configured camera move into its scene GSAP timeline", () => {
+test("renders camera motion on the root timeline at the scene's global start time", () => {
   const project = structuredClone(base);
   project.scenes[0].effects = [{
     effectId: "yt-camera-move",
     start: 0.5,
     duration: 1.4,
-    target: ".hero",
+    target: "scene",
     parameters: { zoom: 0.2, slideY: -40, tilt: 2, pan: -1 }
   }];
   const html = renderHyperFramesDocument(project);
-  assert.match(html, /window\.__timelines\["opening"\]\.to/);
-  assert.match(html, /querySelector\("\.hero"\)/);
+  assert.match(html, /window\.__timelines\["main"\]\.to/);
+  assert.match(html, /getElementById\("opening"\)/);
   assert.match(html, /"scale":1\.2/);
   assert.match(html, /"y":-40/);
   assert.match(html, /"rotationX":2/);
   assert.match(html, /"rotationY":-1/);
-  assert.match(html, /, 0\.5\);/);
+  assert.match(html, /, 2\.5\);/);
+  assert.doesNotMatch(html, /window\.__timelines\["opening"\] =/);
 });
 
-test("uses the scene wrapper as the default camera target", () => {
+test("rejects camera motion targeting nested selectors before composition mount", () => {
   const project = structuredClone(base);
-  project.scenes[0].effects = [{ effectId: "yt-camera-move" }];
-  const html = renderHyperFramesDocument(project);
-  assert.ok(html.includes('const target = "scene" === "scene" ? scene'));
+  project.scenes[0].effects = [{ effectId: "yt-camera-move", target: ".hero" }];
+  assert.throws(() => renderHyperFramesDocument(project), /composition host only/);
 });
 
 test("rejects effects that do not fit inside the scene", () => {
