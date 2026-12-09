@@ -1,7 +1,7 @@
 import { assertValidProject, getProjectDuration, normalizeProject } from "./project.js";
 import { resolveEffectConfig } from "./motion-engine.js";
 
-const esc = (value) => String(value)
+const scriptJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");\n\nconst esc = (value) => String(value)
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;")
@@ -48,10 +48,10 @@ function buildSceneMotion(scene) {
       transformOrigin: "50% 50%",
     };
     lines.push(
-      "      { const scene = document.getElementById(" + JSON.stringify(scene.id) + ");",
-      "        const target = " + JSON.stringify(target) + " === \"scene\" ? scene : scene && scene.querySelector(" + JSON.stringify(target) + ");",
+      "      { const scene = document.getElementById(" + scriptJson(scene.id) + ");",
+      "        const target = " + scriptJson(target) + " === \"scene\" ? scene : scene && scene.querySelector(" + scriptJson(target) + ");",
       "        if (!target) throw new Error(" + JSON.stringify("Motion target not found in scene " + scene.id + ": " + target) + ");",
-      "        window.__timelines[" + JSON.stringify(scene.id) + "].to(target, " + JSON.stringify(vars) + ", " + start + "); }"
+      "        window.__timelines[" + scriptJson(scene.id) + "].to(target, " + scriptJson(vars) + ", " + start + "); }"
     );
   }
   return lines;
@@ -89,7 +89,7 @@ export function renderHyperFramesDocument(input) {
   ).join("\n");
 
   const timelines = project.scenes.map((scene) =>
-    "      window.__timelines[" + JSON.stringify(scene.id) + "] = window.__timelines[" + JSON.stringify(scene.id) + "] || gsap.timeline({ paused: true });"
+    "      window.__timelines[" + scriptJson(scene.id) + "] = window.__timelines[" + scriptJson(scene.id) + "] || gsap.timeline({ paused: true });"
   ).join("\n");
   const motion = project.scenes.flatMap(buildSceneMotion).join("\n");
 
