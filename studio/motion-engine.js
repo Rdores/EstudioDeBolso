@@ -27,7 +27,7 @@ function validateValue(parameter, value, path) {
       if (!Array.isArray(value)) errors.push(`${path} must be an array.`);
       break;
     case "css-color-triplet":
-      if (typeof value !== "string" || !/^\\d{1,3}\\s+\\d{1,3}\\s+\\d{1,3}$/.test(value) || value.split(/\\s+/).some((part) => Number(part) > 255)) errors.push(`${path} must be three CSS RGB channel integers from 0 to 255.`);
+      if (typeof value !== "string" || !/^\d{1,3}\s+\d{1,3}\s+\d{1,3}$/.test(value) || value.split(/\s+/).some((part) => Number(part) > 255)) errors.push(`${path} must be three CSS RGB channel integers from 0 to 255.`);
       break;
     default:
       errors.push(`${path} uses unsupported parameter type: ${parameter.type}.`);
@@ -49,7 +49,7 @@ export function resolveEffectConfig(effectId, overrides = {}) {
   Object.assign(values, overrides);
   const errors = [];
   for (const [key, value] of Object.entries(values)) errors.push(...validateValue(definitions.get(key), value, key));
-  if (errors.length) throw new TypeError(errors.join("\\n"));
+  if (errors.length) throw new TypeError(errors.join("\n"));
   return Object.freeze({ effectId, source: effect.source, kind: effect.kind, category: effect.category, values: Object.freeze(values) });
 }
 
