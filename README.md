@@ -1,5 +1,11 @@
 # Estudio na Nuvem
 
+## Demo dos 100 quadrados: guia para o agente
+
+Antes de produzir o anúncio, leia [o guia visual e técnico](briefs/guia-reproducao-demo-100-quadrados.md) e [o roteiro comercial](briefs/demo-site-ia-100-quadrados.md). O guia especifica narrativa, grade 10×10, HTML/CSS, animações, áudio, HyperFrames e validação. Gere a narração primeiro. Não apresente o protótipo auxiliar como render HyperFrames nem alegue hardware não verificado.
+
+---
+
 ## Agente de produção no OpenCode
 
 Este repositório inclui a skill `.opencode/skills/hyperframes-production/SKILL.md` e ferramentas nativas em `.opencode/tools/hyperframes.ts`.
