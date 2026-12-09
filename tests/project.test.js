@@ -48,3 +48,17 @@ test("normalizes defaults and orders scenes by start time", () => {
 test("assertValidProject gives a useful error for invalid input", () => {
   assert.throws(() => assertValidProject({}), /Invalid project/);
 });
+
+test("includes known audio duration in automatic project duration", () => {
+  const withAudio = { ...base, audio: [{ src: "audio/music.mp3", start: 1, duration: 9 }] };
+  assert.equal(getProjectDuration(withAudio), 10);
+});
+
+test("rejects invalid audio tracks and audio extending past fixed duration", () => {
+  const invalid = { ...base, audio: [{ src: "", start: -1, duration: 4 }] };
+  const errors = validateProject(invalid).join(" ");
+  assert.match(errors, /src is required/);
+  assert.match(errors, /start must be zero or greater/);
+  const fixed = { ...base, settings: { ...base.settings, durationMode: "fixed", duration: 8 }, audio: [{ src: "audio/music.mp3", start: 7, duration: 2 }] };
+  assert.match(validateProject(fixed).join(" "), /extends beyond/);
+});
