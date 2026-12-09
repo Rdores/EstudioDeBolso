@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, writeFile } from "node:fs/promises";
+import { access, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { renderHyperFramesDocument } from "../studio/hyperframes-adapter.js";
 
@@ -13,6 +13,14 @@ if (!input || (outIndex >= 0 && !output)) {
 }
 try {
   const project = JSON.parse(await readFile(resolve(input), "utf8"));
+  const requiredFiles = [
+    ...(project.scenes ?? []).map((scene) => scene.source),
+    ...(project.audio ?? []).map((track) => track.src),
+  ];
+  for (const file of requiredFiles) {
+    if (typeof file !== "string" || !file.trim()) throw new Error("Every scene and audio track must reference a project file.");
+    await access(resolve(file));
+  }
   await writeFile(resolve(output), renderHyperFramesDocument(project), "utf8");
   console.log("Generated " + resolve(output));
 } catch (error) {
