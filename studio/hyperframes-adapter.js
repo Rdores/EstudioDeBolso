@@ -53,7 +53,7 @@ function buildSceneMotion(scene) {
     };
     lines.push(
       "      { const target = document.getElementById(" + scriptJson(scene.id) + ");",
-      "        if (!target) throw new Error(" + JSON.stringify("Motion target not found for scene " + scene.id) + ");",
+      "        if (!target) throw new Error(" + scriptJson("Motion target not found for scene " + scene.id) + ");",
       "        window.__timelines[\"main\"].to(target, " + scriptJson(vars) + ", " + (scene.start + start) + "); }"
     );
   }
