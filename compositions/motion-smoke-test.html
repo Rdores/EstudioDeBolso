@@ -36,7 +36,7 @@
       }
       #motion-smoke-root .eyebrow {
         position: absolute;
-        top: 105px;
+        top: 190px;
         left: 0;
         width: 100%;
         text-align: center;
@@ -47,7 +47,7 @@
       }
       #motion-smoke-root .headline {
         position: absolute;
-        top: 166px;
+        top: 235px;
         left: 0;
         width: 100%;
         text-align: center;
@@ -60,7 +60,7 @@
       #motion-smoke-root .headline strong { color: #ff4d78; }
       #motion-smoke-root .subhead {
         position: absolute;
-        top: 246px;
+        top: 355px;
         left: 0;
         width: 100%;
         text-align: center;
@@ -71,11 +71,11 @@
       }
       #motion-smoke-root .grid-frame {
         position: absolute;
-        top: 355px;
-        left: 90px;
-        width: 540px;
-        height: 540px;
-        padding: 20px;
+        top: 380px;
+        left: 110px;
+        width: 500px;
+        height: 500px;
+        padding: 18px;
         border: 1px solid rgba(104, 212, 239, .4);
         border-radius: 28px;
         background: linear-gradient(145deg, rgba(20, 34, 57, .92), rgba(10, 17, 31, .96));
@@ -98,10 +98,10 @@
       }
       #motion-smoke-root .footer-panel {
         position: absolute;
-        top: 950px;
-        left: 90px;
-        width: 540px;
-        height: 132px;
+        top: 910px;
+        left: 110px;
+        width: 500px;
+        height: 120px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -119,19 +119,19 @@
       }
       #motion-smoke-root .count-label {
         color: #c6d1e2;
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 800;
         letter-spacing: .12em;
         text-align: right;
       }
       #motion-smoke-root .footnote {
         position: absolute;
-        top: 1125px;
+        top: 1050px;
         left: 0;
         width: 100%;
         text-align: center;
         color: #70809b;
-        font-size: 15px;
+        font-size: 19px;
         font-weight: 700;
         letter-spacing: .2em;
       }
@@ -143,7 +143,6 @@
         height: 3px;
         border-radius: 99px;
         background: linear-gradient(90deg, transparent, #00d4ff, #ff4d78, transparent);
-        transform: scaleX(0);
         transform-origin: center;
       }
     </style>
@@ -177,9 +176,9 @@
 
       const tl = gsap.timeline({ paused: true });
       tl.from(".eyebrow", { y: 22, opacity: 0, duration: .45, ease: "power3.out" }, 0);
-      tl.from(".headline", { y: 42, opacity: 0, scale: .94, duration: .58, ease: "back.out(1.5)" }, .08);
+      tl.from(".headline", { y: 34, opacity: .78, scale: .94, duration: .58, ease: "back.out(1.5)" }, 0);
       tl.from(".subhead", { y: 20, opacity: 0, duration: .42, ease: "power3.out" }, .24);
-      tl.to(".accent-line", { scaleX: 1, duration: .5, ease: "power3.out" }, .32);
+      tl.fromTo(".accent-line", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power3.out" }, .32);
       tl.from(".tile", {
         scale: .35,
         opacity: 0,
