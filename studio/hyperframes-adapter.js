@@ -78,7 +78,7 @@ export function renderHyperFramesDocument(input) {
 
   const scenes = project.scenes.map((scene, index) => [
     "    <div",
-    '      id="' + esc(scene.id) + '" data-composition-id="' + esc(scene.id) + '"',
+    '      class="clip" id="' + esc(scene.id) + '" data-composition-id="' + esc(scene.id) + '"',
     '      data-composition-src="' + esc(scene.source) + '" data-track-kind="graphics"',
     '      data-start="' + scene.start + '" data-duration="' + scene.duration + '"',
     '      data-track-index="' + index + '" data-width="' + settings.width + '" data-height="' + settings.height + '"',
