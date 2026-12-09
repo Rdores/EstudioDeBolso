@@ -1,0 +1,36 @@
+name: Studio tests
+
+on:
+  pull_request:
+    branches: [main, foundation/project-system, foundation/motion-catalog, foundation/motion-engine]
+  push:
+    branches: [foundation/gsap-renderer]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npm test
+      - run: npm run build:project
+      # Exercise the generated composition, not just the repository's existing index.html.
+      - run: cp studio/build/index.html index.html
+      - run: npm run check
+      - run: npx --yes hyperframes@0.10.15 snapshot --at 1,3
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: mkdir -p out
+      - run: npx --yes hyperframes@0.10.15 render --resolution portrait -f 30 -o out/motion-smoke-test.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hyperframes-motion-smoke-test
+          path: |
+            .hyperframes/artifacts/checks/**
+            .hyperframes/artifacts/snapshots/**
+            out/motion-smoke-test.mp4
+          if-no-files-found: warn

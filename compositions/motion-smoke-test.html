@@ -1,0 +1,249 @@
+<template>
+  <div id="motion-smoke-root" data-composition-id="motion-smoke-test" data-width="720" data-height="1280">
+    <style>
+      #motion-smoke-root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        color: #f4f7ff;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background:
+          radial-gradient(ellipse 78% 42% at 50% 45%, rgba(31, 67, 112, .52), transparent 72%),
+          radial-gradient(circle at 8% 12%, rgba(0, 212, 255, .16), transparent 30%),
+          radial-gradient(circle at 92% 82%, rgba(255, 48, 105, .16), transparent 34%),
+          linear-gradient(145deg, #070b16 0%, #0b1222 52%, #080d19 100%);
+      }
+      #motion-smoke-root * { box-sizing: border-box; }
+      #motion-smoke-root .grid-glow {
+        position: absolute;
+        inset: 0;
+        opacity: .22;
+        background-image:
+          linear-gradient(rgba(126, 169, 220, .12) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(126, 169, 220, .12) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+      }
+      #motion-smoke-root .orbit {
+        position: absolute;
+        width: 580px;
+        height: 580px;
+        left: 70px;
+        top: 360px;
+        border: 1px solid rgba(0, 212, 255, .13);
+        border-radius: 50%;
+        box-shadow: 0 0 90px rgba(0, 212, 255, .06), inset 0 0 90px rgba(0, 212, 255, .04);
+      }
+      #motion-smoke-root .eyebrow {
+        position: absolute;
+        top: 260px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: #71dff2;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: .24em;
+      }
+      #motion-smoke-root .headline {
+        position: absolute;
+        top: 300px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 60px;
+        line-height: .95;
+        font-weight: 950;
+        letter-spacing: -.055em;
+        text-shadow: 0 8px 36px rgba(0, 0, 0, .4);
+      }
+      #motion-smoke-root .headline strong { color: #ff4d78; }
+      #motion-smoke-root  .subhead {
+        position: absolute;
+        top: 380px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: #aebbd0;
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: .1em;
+      }
+      #motion-smoke-root .grid-frame {
+        position: absolute;
+        top: 430px;
+        left: 110px;
+        width: 500px;
+        height: 500px;
+        padding: 20px;
+        border: 1px solid rgba(104, 212, 239, .4);
+        border-radius: 28px;
+        background: linear-gradient(145deg, rgba(20, 34, 57, .92), rgba(10, 17, 31, .96));
+        box-shadow: 0 24px 90px rgba(0, 0, 0, .35), 0 0 48px rgba(0, 212, 255, .11);
+      }
+      #motion-smoke-root .tile-grid {
+        display: grid;
+        width: 100%;
+        height: 100%;
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: repeat(10, 1fr);
+        gap: 8px;
+      }
+      #motion-smoke-root .tile {
+        border-radius: 9px;
+        border: 1px solid #43516a;
+        background: #27344a;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+        transform: translateZ(0);
+      }
+      #motion-smoke-root .accent-line {
+        position: absolute;
+        top: 415px;
+        left: 210px;
+        width: 300px;
+        height: 3px;
+        border-radius: 99px;
+        background: linear-gradient(90deg, transparent, #00d4ff, #ff4d78, transparent);
+        transform-origin: center;
+      }
+    </style>
+
+    <div class="grid-glow"></div>
+    <div class="orbit"></div>
+    <div class="eyebrow">MOTION SYSTEM / TESTE 001</div>
+    <div class="headline">100 <strong>PESSOAS</strong></div>
+    <div class="subhead">FAZEM ISSO. UMA POR UMA.</div>
+    <div class="accent-line"></div>
+    <div class="grid-frame">
+      <div class="tile-grid" id="tile-grid">
+        <div class="tile" data-index="1"></div>
+        <div class="tile" data-index="2"></div>
+        <div class="tile" data-index="3"></div>
+        <div class="tile" data-index="4"></div>
+        <div class="tile" data-index="5"></div>
+        <div class="tile" data-index="6"></div>
+        <div class="tile" data-index="7"></div>
+        <div class="tile" data-index="8"></div>
+        <div class="tile" data-index="9"></div>
+        <div class="tile" data-index="10"></div>
+        <div class="tile" data-index="11"></div>
+        <div class="tile" data-index="12"></div>
+        <div class="tile" data-index="13"></div>
+        <div class="tile" data-index="14"></div>
+        <div class="tile" data-index="15"></div>
+        <div class="tile" data-index="16"></div>
+        <div class="tile" data-index="17"></div>
+        <div class="tile" data-index="18"></div>
+        <div class="tile" data-index="19"></div>
+        <div class="tile" data-index="20"></div>
+        <div class="tile" data-index="21"></div>
+        <div class="tile" data-index="22"></div>
+        <div class="tile" data-index="23"></div>
+        <div class="tile" data-index="24"></div>
+        <div class="tile" data-index="25"></div>
+        <div class="tile" data-index="26"></div>
+        <div class="tile" data-index="27"></div>
+        <div class="tile" data-index="28"></div>
+        <div class="tile" data-index="29"></div>
+        <div class="tile" data-index="30"></div>
+        <div class="tile" data-index="31"></div>
+        <div class="tile" data-index="32"></div>
+        <div class="tile" data-index="33"></div>
+        <div class="tile" data-index="34"></div>
+        <div class="tile" data-index="35"></div>
+        <div class="tile" data-index="36"></div>
+        <div class="tile" data-index="37"></div>
+        <div class="tile" data-index="38"></div>
+        <div class="tile" data-index="39"></div>
+        <div class="tile" data-index="40"></div>
+        <div class="tile" data-index="41"></div>
+        <div class="tile" data-index="42"></div>
+        <div class="tile" data-index="43"></div>
+        <div class="tile" data-index="44"></div>
+        <div class="tile" data-index="45"></div>
+        <div class="tile" data-index="46"></div>
+        <div class="tile" data-index="47"></div>
+        <div class="tile" data-index="48"></div>
+        <div class="tile" data-index="49"></div>
+        <div class="tile" data-index="50"></div>
+        <div class="tile" data-index="51"></div>
+        <div class="tile" data-index="52"></div>
+        <div class="tile" data-index="53"></div>
+        <div class="tile" data-index="54"></div>
+        <div class="tile" data-index="55"></div>
+        <div class="tile" data-index="56"></div>
+        <div class="tile" data-index="57"></div>
+        <div class="tile" data-index="58"></div>
+        <div class="tile" data-index="59"></div>
+        <div class="tile" data-index="60"></div>
+        <div class="tile" data-index="61"></div>
+        <div class="tile" data-index="62"></div>
+        <div class="tile" data-index="63"></div>
+        <div class="tile" data-index="64"></div>
+        <div class="tile" data-index="65"></div>
+        <div class="tile" data-index="66"></div>
+        <div class="tile" data-index="67"></div>
+        <div class="tile" data-index="68"></div>
+        <div class="tile" data-index="69"></div>
+        <div class="tile" data-index="70"></div>
+        <div class="tile" data-index="71"></div>
+        <div class="tile" data-index="72"></div>
+        <div class="tile" data-index="73"></div>
+        <div class="tile" data-index="74"></div>
+        <div class="tile" data-index="75"></div>
+        <div class="tile" data-index="76"></div>
+        <div class="tile" data-index="77"></div>
+        <div class="tile" data-index="78"></div>
+        <div class="tile" data-index="79"></div>
+        <div class="tile" data-index="80"></div>
+        <div class="tile" data-index="81"></div>
+        <div class="tile" data-index="82"></div>
+        <div class="tile" data-index="83"></div>
+        <div class="tile" data-index="84"></div>
+        <div class="tile" data-index="85"></div>
+        <div class="tile" data-index="86"></div>
+        <div class="tile" data-index="87"></div>
+        <div class="tile" data-index="88"></div>
+        <div class="tile" data-index="89"></div>
+        <div class="tile" data-index="90"></div>
+        <div class="tile" data-index="91"></div>
+        <div class="tile" data-index="92"></div>
+        <div class="tile" data-index="93"></div>
+        <div class="tile" data-index="94"></div>
+        <div class="tile" data-index="95"></div>
+        <div class="tile" data-index="96"></div>
+        <div class="tile" data-index="97"></div>
+        <div class="tile" data-index="98"></div>
+        <div class="tile" data-index="99"></div>
+        <div class="tile" data-index="100"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from(".eyebrow", { y: 22, opacity: 0, duration: .45, ease: "power3.out" }, 0);
+      tl.from(".headline", { y: 34, opacity: .78, scale: .94, duration: .58, ease: "back.out(1.5)" }, 0);
+      tl.from(".subhead", { y: 20, opacity: 0, duration: .42, ease: "power3.out" }, .24);
+      tl.fromTo(".accent-line", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power3.out" }, .32);
+      tl.from(".tile", {
+        scale: .82,
+        opacity: .82,
+        duration: .22,
+        stagger: { each: .008, from: "start" },
+        ease: "back.out(1.7)"
+      }, .42);
+      tl.to(".tile", {
+        backgroundColor: "#ed315f",
+        borderColor: "#ff8da8",
+        boxShadow: "0 0 18px rgba(255, 61, 111, .38), inset 0 1px 0 rgba(255,255,255,.25)",
+        duration: .2,
+        stagger: { each: .032, from: "start" },
+        ease: "power1.out"
+      }, .9);
+      window.__timelines["motion-smoke-test"] = tl;
+    })();
+  </script>
+</template>

@@ -1,38 +1,40 @@
 {
   "schemaVersion": 1,
-  "id": "untitled-motion-project",
-  "name": "Untitled Motion Project",
+  "id": "motion-system-demo",
+  "name": "Motion system smoke test",
   "locale": "pt-BR",
   "settings": {
-    "width": 1080,
-    "height": 1920,
+    "width": 720,
+    "height": 1280,
     "fps": 30,
     "durationMode": "auto",
-    "background": "#07090f"
+    "background": "#080d19"
   },
   "scenes": [
     {
-      "id": "opening",
+      "id": "motion-smoke-test",
       "start": 0,
-      "duration": 4,
-      "source": "scenes/opening.html"
-    },
-    {
-      "id": "main",
-      "start": 4,
-      "duration": 8,
-      "source": "scenes/main.html"
-    },
-    {
-      "id": "outro",
-      "start": 12,
-      "duration": 3,
-      "source": "scenes/outro.html"
+      "duration": 5,
+      "source": "compositions/motion-smoke-test.html",
+      "effects": [
+        {
+          "effectId": "yt-camera-move",
+          "start": 0.45,
+          "duration": 1.5,
+          "target": "scene",
+          "parameters": {
+            "zoom": 0.1,
+            "slideY": -12,
+            "tilt": 1,
+            "pan": -1
+          }
+        }
+      ]
     }
   ],
   "assets": [],
   "metadata": {
     "createdWith": "projetoCode",
-    "description": "Starter project. Duration is derived from the end of the last scene."
+    "description": "Five-second smoke test: 100 sequential GSAP tiles and root-level camera movement."
   }
 }

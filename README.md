@@ -1,5 +1,21 @@
 # Estudio na Nuvem
 
+## Agente de produção no OpenCode
+
+Este repositório inclui a skill `.opencode/skills/hyperframes-production/SKILL.md`. O OpenCode a descobre automaticamente quando a tarefa envolve vídeos, animação ou HyperFrames.
+
+A skill orienta o agente a:
+- consultar o registry oficial com `npx hyperframes templates list` antes de criar visuais do zero;
+- ler e inspecionar os fontes dos templates, componentes e blocos escolhidos;
+- consultar o catálogo local e os presets sem confundi-los com o registry completo;
+- planejar roteiro visual, cenas, motion, áudio e legendas;
+- validar com check, snapshots e render, inspecionando os frames reais;
+- usar 720p/30 FPS como perfil normal, preservando a orientação solicitada.
+
+Os vídeos de smoke test são apenas verificações técnicas. A produção final é planejada e montada pelo agente a partir do briefing, usando os recursos disponíveis no HyperFrames.
+
+---
+
 Projeto HyperFrames para vídeo vertical **9:16**, **720×1280** (ou **1080×1920**), **30 fps**.  
 Render direto em MP4 via `npx hyperframes`, sem programas de edição intermediários (Premiere/Resolve/XML).
 

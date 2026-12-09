@@ -23,6 +23,7 @@ test("exports settings and derives root duration", () => {
 });
 test("exports scene timing and audio", () => {
   const html = renderHyperFramesDocument(project);
+  assert.match(html, /class="clip" id="intro"/);
   assert.match(html, /data-composition-src="scenes\/intro.html"/);
   assert.match(html, /data-start="3"/);
   assert.match(html, /src="assets\/music.mp3"/);

@@ -1,4 +1,7 @@
 import { assertValidProject, getProjectDuration, normalizeProject } from "./project.js";
+import { resolveEffectConfig } from "./motion-engine.js";
+
+const scriptJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");
 
 const esc = (value) => String(value)
   .replaceAll("&", "&amp;")
@@ -12,6 +15,49 @@ function safePath(value, label) {
   if (/^[a-z]+:/i.test(value) || value.startsWith("/") || value.startsWith("\\") || value.split(/[\\/]/).includes("..")) {
     throw new Error(label + " source must be a safe project-relative path.");
   }
+}
+
+function buildSceneMotion(scene) {
+  const effects = scene.effects ?? [];
+  if (!Array.isArray(effects)) throw new TypeError("Scene " + scene.id + " effects must be an array.");
+  const lines = [];
+
+  for (const [index, item] of effects.entries()) {
+    if (!item || typeof item !== "object" || Array.isArray(item) || typeof item.effectId !== "string") {
+      throw new TypeError("Scene " + scene.id + " effect[" + index + "] requires an effectId.");
+    }
+    if (item.effectId !== "yt-camera-move") {
+      throw new Error("Scene " + scene.id + " uses unsupported render effect: " + item.effectId + ".");
+    }
+    const start = item.start ?? 0;
+    if (!Number.isFinite(start) || start < 0) throw new TypeError("Invalid start for " + item.effectId + " in scene " + scene.id + ".");
+    const config = resolveEffectConfig(item.effectId, item.parameters ?? {});
+    const duration = item.duration ?? config.values.dur;
+    if (!Number.isFinite(duration) || duration <= 0 || start + duration > scene.duration + 1e-9) {
+      throw new RangeError("Effect " + item.effectId + " must have a positive duration and fit inside scene " + scene.id + ".");
+    }
+    const target = item.target ?? "scene";
+    if (target !== "scene") {
+      throw new Error("Scene " + scene.id + " currently supports camera motion on its composition host only (target: \"scene\").");
+    }
+    const vars = {
+      scale: 1 + config.values.zoom,
+      x: 0,
+      y: config.values.slideY,
+      rotationX: config.values.tilt,
+      rotationY: config.values.pan,
+      duration,
+      ease: "power2.inOut",
+      transformPerspective: 1200,
+      transformOrigin: "50% 50%",
+    };
+    lines.push(
+      "      { const target = document.getElementById(" + scriptJson(scene.id) + ");",
+      "        if (!target) throw new Error(" + scriptJson("Motion target not found for scene " + scene.id) + ");",
+      "        window.__timelines[\"main\"].to(target, " + scriptJson(vars) + ", " + (scene.start + start) + "); }"
+    );
+  }
+  return lines;
 }
 
 export function renderHyperFramesDocument(input) {
@@ -32,7 +78,7 @@ export function renderHyperFramesDocument(input) {
 
   const scenes = project.scenes.map((scene, index) => [
     "    <div",
-    '      id="' + esc(scene.id) + '" data-composition-id="' + esc(scene.id) + '"',
+    '      class="clip" id="' + esc(scene.id) + '" data-composition-id="' + esc(scene.id) + '"',
     '      data-composition-src="' + esc(scene.source) + '" data-track-kind="graphics"',
     '      data-start="' + scene.start + '" data-duration="' + scene.duration + '"',
     '      data-track-index="' + index + '" data-width="' + settings.width + '" data-height="' + settings.height + '"',
@@ -45,9 +91,7 @@ export function renderHyperFramesDocument(input) {
     ' src="' + esc(track.src) + '" preload="metadata" style="display:none"></audio>'
   ).join("\n");
 
-  const timelines = project.scenes.map((scene) =>
-    "      window.__timelines[" + JSON.stringify(scene.id) + "] = window.__timelines[" + JSON.stringify(scene.id) + "] || gsap.timeline({ paused: true });"
-  ).join("\n");
+  const motion = project.scenes.flatMap(buildSceneMotion).join("\n");
 
   return [
     "<!doctype html>",
@@ -64,7 +108,7 @@ export function renderHyperFramesDocument(input) {
     audioMarkup,
     '    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>',
     '    <script>window.__timelines=window.__timelines||{};window.__timelines["main"]=window.__timelines["main"]||gsap.timeline({paused:true});',
-    timelines,
+    motion,
     "    </script>",
     "  </body>",
     "</html>",

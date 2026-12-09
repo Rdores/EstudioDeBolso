@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "description": "Composable, named motion recipes. These are configuration recipes; renderer bindings are a separate integration step.",
+  "presets": [
+    {
+      "id": "tech-impact",
+      "name": "Tech Impact",
+      "description": "Short digital emphasis using a camera punch and a glitch transition.",
+      "tags": [
+        "tech",
+        "impact",
+        "digital"
+      ],
+      "effects": [
+        {
+          "instanceId": "camera-punch",
+          "effectId": "yt-camera-move",
+          "start": 0,
+          "target": "hero-card",
+          "parameters": {
+            "zoom": 0.16,
+            "slideY": -18,
+            "tilt": 2,
+            "pan": 0,
+            "dur": 0.65
+          }
+        },
+        {
+          "instanceId": "glitch-cut",
+          "effectId": "glitch",
+          "start": 0.55,
+          "end": 1.45,
+          "target": "scene"
+        }
+      ]
+    },
+    {
+      "id": "editorial-reveal",
+      "name": "Editorial Reveal",
+      "description": "A restrained flash accent with a progressive text callout.",
+      "tags": [
+        "editorial",
+        "reveal",
+        "typography"
+      ],
+      "effects": [
+        {
+          "instanceId": "flash",
+          "effectId": "editorial-flash-overlay",
+          "start": 0,
+          "target": "scene",
+          "parameters": {
+            "--hf-editorial-flash-wash": "255 253 250",
+            "--hf-editorial-flash-warm": "255 190 130",
+            "--hf-editorial-flash-cool": "190 220 255"
+          }
+        },
+        {
+          "instanceId": "callout",
+          "effectId": "mk-callout-highlight",
+          "start": 0.12,
+          "end": 2.8,
+          "target": "headline",
+          "parameters": {
+            "animationIn": true,
+            "animationOut": true,
+            "sweep.start": 0.2,
+            "sweep.end": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "film-finish",
+      "name": "Film Finish",
+      "description": "A subtle grain treatment recipe for a finished image layer.",
+      "tags": [
+        "film",
+        "texture",
+        "finish"
+      ],
+      "effects": [
+        {
+          "instanceId": "grain",
+          "effectId": "grain-overlay",
+          "start": 0,
+          "target": "frame",
+          "parameters": {
+            "opacity": 0.12,
+            "speed": 0.65,
+            "zIndex": 100
+          }
+        }
+      ]
+    }
+  ]
+}
