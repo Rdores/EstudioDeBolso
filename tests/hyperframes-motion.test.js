@@ -61,5 +61,5 @@ test("escapes script-breaking scene identifiers in generated JavaScript", () => 
   project.scenes[0].effects = [{ effectId: "yt-camera-move" }];
   const html = renderHyperFramesDocument(project);
   assert.ok(!html.includes('JSON.stringify("</script>'));
-  assert.match(html, /\\u003c\\/script\\u003e/);
+  assert.ok(html.includes("\\u003c/script\\u003e"));
 });
