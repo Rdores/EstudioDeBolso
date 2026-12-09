@@ -15,7 +15,21 @@
       "id": "opening",
       "start": 0,
       "duration": 4,
-      "source": "scenes/opening.html"
+      "source": "scenes/opening.html",
+      "effects": [
+        {
+          "effectId": "yt-camera-move",
+          "start": 0.5,
+          "duration": 1.2,
+          "target": "scene",
+          "parameters": {
+            "zoom": 0.11,
+            "slideY": -26,
+            "tilt": 3,
+            "pan": -2
+          }
+        }
+      ]
     },
     {
       "id": "main",
