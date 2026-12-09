@@ -6,7 +6,9 @@
     "dev": "npx --yes hyperframes@0.10.15 preview",
     "check": "npx --yes hyperframes@0.10.15 check",
     "render": "npx --yes hyperframes@0.10.15 render",
-    "share": "npx --yes hyperframes@0.10.15 share"
+    "share": "npx --yes hyperframes@0.10.15 share",
+    "test:project": "node --test tests/project.test.js",
+    "test": "npm run test:project"
   },
   "dependencies": {
     "gsap": "^3.15.1",
