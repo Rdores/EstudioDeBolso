@@ -1,7 +1,9 @@
 import { assertValidProject, getProjectDuration, normalizeProject } from "./project.js";
 import { resolveEffectConfig } from "./motion-engine.js";
 
-const scriptJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");\n\nconst esc = (value) => String(value)
+const scriptJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");
+
+const esc = (value) => String(value)
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;")
