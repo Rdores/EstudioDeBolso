@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { MOTION_CATALOG, getMotionEffect, searchMotionEffects, validateMotionCatalog } from "../studio/motion-catalog.js";
 
 test("catalog contains unique, valid effects", () => {
-  assert.equal(validateMotionCatalog(), []);
+  assert.deepEqual(validateMotionCatalog(), []);
   assert.equal(MOTION_CATALOG.length, 12);
   assert.equal(new Set(MOTION_CATALOG.map((item) => item.id)).size, 12);
 });
