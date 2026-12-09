@@ -8,8 +8,9 @@
     "render": "npx --yes hyperframes@0.10.15 render",
     "share": "npx --yes hyperframes@0.10.15 share",
     "test:project": "node --test tests/project.test.js tests/adapter.test.js",
-    "test": "npm run test:project",
-    "build:project": "node scripts/build-project.mjs studio/project.example.json --out index.generated.html"
+    "test": "node --test tests/project.test.js tests/adapter.test.js tests/motion-catalog.test.js",
+    "build:project": "node scripts/build-project.mjs studio/project.example.json --out index.generated.html",
+    "test:catalog": "node --test tests/motion-catalog.test.js"
   },
   "dependencies": {
     "gsap": "^3.15.1",
