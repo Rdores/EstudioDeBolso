@@ -22,6 +22,7 @@ jobs:
       - run: cp studio/build/index.html index.html
       - run: npm run check
       - run: npx --yes hyperframes@0.10.15 snapshot --at 1,3
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: mkdir -p out
       - run: npx --yes hyperframes@0.10.15 render --resolution portrait -f 30 -o out/motion-smoke-test.mp4
       - uses: actions/upload-artifact@v4
