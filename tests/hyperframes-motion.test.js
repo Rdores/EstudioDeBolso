@@ -34,7 +34,7 @@ test("uses the scene wrapper as the default camera target", () => {
   const project = structuredClone(base);
   project.scenes[0].effects = [{ effectId: "yt-camera-move" }];
   const html = renderHyperFramesDocument(project);
-  assert.match(html, 'const target = "scene" === "scene" ? scene');
+  assert.ok(html.includes('const target = "scene" === "scene" ? scene'));
 });
 
 test("rejects effects that do not fit inside the scene", () => {
@@ -51,8 +51,8 @@ test("rejects catalog effects without a renderer implementation", () => {
 
 test("rejects invalid camera parameters before generating HTML", () => {
   const project = structuredClone(base);
-  project.scenes[0].effects = [{ effectId: "yt-camera-move", parameters: { zoom: 8 } }];
-  assert.throws(() => renderHyperFramesDocument(project), />=|<=/);
+  project.scenes[0].effects = [{ effectId: "yt-camera-move", parameters: { notAParameter: 8 } }];
+  assert.throws(() => renderHyperFramesDocument(project), /Unknown parameter/);
 });
 
 test("escapes script-breaking scene identifiers in generated JavaScript", () => {
