@@ -12,7 +12,7 @@ export function getMotionEffect(id) {
 }
 
 export function searchMotionEffects(query, filters = {}) {
-  const terms = String(query ?? "").trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean);
+  const terms = String(query ?? "").trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return entries.filter((entry) => {
     if (filters.kind && entry.kind !== filters.kind) return false;
     if (filters.category && entry.category !== filters.category) return false;
@@ -47,6 +47,6 @@ export function validateMotionCatalog(data = catalog) {
 
 export function assertValidMotionCatalog(data = catalog) {
   const errors = validateMotionCatalog(data);
-  if (errors.length) throw new Error(`Invalid motion catalog:\\n- ${errors.join("\\n- ")}`);
+  if (errors.length) throw new Error(`Invalid motion catalog:\\n- ${errors.join("\n- ")}`);
   return data;
 }
