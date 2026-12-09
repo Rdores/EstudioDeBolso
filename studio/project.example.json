@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "estudio-celular",
-  "name": "Estúdio no celular",
+  "id": "motion-smoke-test",
+  "name": "Motion smoke test",
   "locale": "pt-BR",
   "settings": {
     "width": 720,
@@ -14,7 +14,7 @@
     {
       "id": "background",
       "start": 0,
-      "duration": 49.25,
+      "duration": 5,
       "source": "compositions/background.html"
     },
     {
@@ -36,35 +36,11 @@
           }
         }
       ]
-    },
-    {
-      "id": "cena-descoberta",
-      "start": 5,
-      "duration": 7,
-      "source": "compositions/cena-descoberta.html"
-    },
-    {
-      "id": "cena-cloud-ia",
-      "start": 12,
-      "duration": 8,
-      "source": "compositions/cena-cloud-ia.html"
-    },
-    {
-      "id": "cena-checklist",
-      "start": 20,
-      "duration": 9,
-      "source": "compositions/cena-checklist.html"
-    },
-    {
-      "id": "cena-fechamento",
-      "start": 29,
-      "duration": 21,
-      "source": "compositions/cena-fechamento.html"
     }
   ],
   "assets": [],
   "metadata": {
     "createdWith": "projetoCode",
-    "description": "Exemplo conectado às cinco composições existentes no repositório."
+    "description": "Five-second HyperFrames integration smoke test using existing compositions."
   }
 }
