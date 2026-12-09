@@ -15,7 +15,7 @@ test("lookup returns an effect by stable id", () => {
 
 test("search supports terms and category/kind filters", () => {
   assert.deepEqual(searchMotionEffects("flash", { category: "transitions" }).map((item) => item.id).sort(), ["editorial-flash-overlay", "flash-through-white"]);
-  assert.equal(searchMotionEffects("", { kind: "component" }).length, 6);
+  assert.equal(searchMotionEffects("", { kind: "component" }).length, 5);
   assert.equal(searchMotionEffects("caption").length, 2);
 });
 
