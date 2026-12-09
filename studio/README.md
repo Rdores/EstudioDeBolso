@@ -37,6 +37,19 @@ console.log(getProjectDuration(project));
 5. Validate project data before preview or render.
 6. Preserve the current HyperFrames composition as a legacy example until an adapter migrates it to this contract. Do not silently rewrite existing video timing.
 
+## HyperFrames adapter
+
+Generate a HyperFrames-compatible HTML composition from a project file:
+
+```bash
+npm run build:project
+node scripts/build-project.mjs path/to/project.json --out output.html
+```
+
+The adapter maps dimensions, FPS, locale, derived duration, scene timing/sources, and optional audio tracks into composition markup. It writes `index.generated.html` by default and never overwrites the existing `index.html`.
+
+Every scene must point to a project-relative composition file. Absolute URLs and parent-directory traversal are rejected.
+
 ## Current scope
 
 This is the first foundation layer, not yet a replacement renderer. The existing `index.html` remains operational and unchanged. The next integration step is an adapter that reads this project contract and emits HyperFrames composition markup.
