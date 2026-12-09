@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "projetocode.motion",
+  "description": "Reusable HyperFrames motion blocks and components.",
+  "entries": [
+    {
+      "id": "cinematic-zoom",
+      "name": "Cinematic Zoom",
+      "kind": "block",
+      "category": "transitions",
+      "source": "compositions/cinematic-zoom.html",
+      "compositionId": "main",
+      "duration": 4,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "zoom",
+        "shader",
+        "radial-blur",
+        "chromatic-aberration",
+        "transition"
+      ],
+      "summary": "Shader transition that blends two visual states using radial zoom blur.",
+      "useWhen": "Use for a deliberate scene-to-scene transition, not as an always-on camera move.",
+      "integration": "Standalone composition; replace its demo scenes with the intended visual states before production.",
+      "parameters": [],
+      "requirements": [
+        "WebGL-capable browser",
+        "GSAP"
+      ]
+    },
+    {
+      "id": "organic-light-leak-overlay",
+      "name": "Organic Light Leak",
+      "kind": "block",
+      "category": "overlays",
+      "source": "compositions/organic-light-leak-overlay.html",
+      "compositionId": "organic-light-leak-overlay",
+      "duration": 4,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "overlay",
+        "light-leak",
+        "warm",
+        "amber",
+        "film"
+      ],
+      "summary": "Warm amber, red and gold light leak that drifts across the frame.",
+      "useWhen": "Add a warm optical accent over footage or a scene transition.",
+      "integration": "Overlay composition; keep it above the image layer it should affect.",
+      "parameters": [
+        {
+          "id": "duration",
+          "type": "number",
+          "default": 4,
+          "unit": "seconds",
+          "source": "data-duration"
+        }
+      ],
+      "requirements": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "editorial-flash-overlay",
+      "name": "Editorial Flash",
+      "kind": "block",
+      "category": "transitions",
+      "source": "compositions/editorial-flash-overlay.html",
+      "compositionId": "editorial-flash-overlay",
+      "duration": 4,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "flash",
+        "transition",
+        "editorial",
+        "light",
+        "impact"
+      ],
+      "summary": "Layered warm/cool white flash with a sweeping highlight.",
+      "useWhen": "Emphasize a cut, reveal or strong beat without using a hard cut alone.",
+      "integration": "Overlay composition; layer over the cut or moment to accent.",
+      "parameters": [
+        {
+          "id": "--hf-editorial-flash-wash",
+          "type": "css-color-triplet",
+          "default": "255 253 250"
+        },
+        {
+          "id": "--hf-editorial-flash-warm",
+          "type": "css-color-triplet",
+          "default": "255 174 105"
+        },
+        {
+          "id": "--hf-editorial-flash-cool",
+          "type": "css-color-triplet",
+          "default": "183 218 255"
+        },
+        {
+          "id": "duration",
+          "type": "number",
+          "default": 4,
+          "unit": "seconds",
+          "source": "data-duration"
+        }
+      ],
+      "requirements": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mk-callout-highlight",
+      "name": "MK Callout Highlight",
+      "kind": "block",
+      "category": "typography",
+      "source": "compositions/mk-callout-highlight.html",
+      "compositionId": "mk-callout-highlight",
+      "duration": 8,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "text",
+        "highlight",
+        "callout",
+        "kinetic-type",
+        "word-sweep"
+      ],
+      "summary": "Animated text callout with a progressive highlight sweep and configurable entrance/exit.",
+      "useWhen": "Draw attention to a phrase or short statement synchronized with narration.",
+      "integration": "Configure the composition's CONFIG object and text content; align sweep timing with the spoken phrase.",
+      "parameters": [
+        {
+          "id": "animationIn",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "id": "animationOut",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "id": "sweep.start",
+          "type": "number",
+          "default": 0,
+          "unit": "seconds"
+        },
+        {
+          "id": "sweep.end",
+          "type": "number",
+          "default": 8,
+          "unit": "seconds"
+        },
+        {
+          "id": "duration",
+          "type": "number",
+          "default": 8,
+          "unit": "seconds",
+          "source": "data-duration"
+        }
+      ],
+      "requirements": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "data-chart",
+      "name": "Data Chart",
+      "kind": "block",
+      "category": "data-visualization",
+      "source": "compositions/data-chart.html",
+      "compositionId": "data-chart",
+      "duration": 15,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "chart",
+        "data",
+        "bar-chart",
+        "line-chart",
+        "statistics",
+        "editorial"
+      ],
+      "summary": "Animated chart composition with headline, legend, grid, bars, line and source label.",
+      "useWhen": "Explain numeric comparisons or trends that benefit from a chart.",
+      "integration": "Replace the demo headline, labels and data arrays in the composition before use.",
+      "parameters": [
+        {
+          "id": "headline",
+          "type": "text",
+          "default": "Monthly Revenue vs. Conversion Rate",
+          "source": "HTML content"
+        },
+        {
+          "id": "subtitle",
+          "type": "text",
+          "default": "Jan–Jun 2024, in thousands",
+          "source": "HTML content"
+        },
+        {
+          "id": "duration",
+          "type": "number",
+          "default": 15,
+          "unit": "seconds",
+          "source": "data-duration"
+        }
+      ],
+      "requirements": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "caption-neon-glow",
+      "name": "Caption Neon Glow",
+      "kind": "component",
+      "category": "captions",
+      "source": "compositions/components/caption-neon-glow.html",
+      "compositionId": "caption-neon-glow",
+      "duration": 8,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "captions",
+        "subtitles",
+        "neon",
+        "word-highlight",
+        "kinetic-type"
+      ],
+      "summary": "Word-synchronized captions with cyan and magenta neon emphasis.",
+      "useWhen": "Use for energetic tech, gaming or futuristic narration.",
+      "integration": "Provide the component's word/group timing data and keyword indices; keep captions inside the title-safe area.",
+      "parameters": [
+        {
+          "id": "wordTimings",
+          "type": "array",
+          "default": [],
+          "source": "component script input"
+        },
+        {
+          "id": "keywordIndices",
+          "type": "array",
+          "default": [],
+          "source": "component script input"
+        }
+      ],
+      "requirements": [
+        "GSAP",
+        "Timed word data"
+      ]
+    },
+    {
+      "id": "caption-particle-burst",
+      "name": "Caption Particle Burst",
+      "kind": "component",
+      "category": "captions",
+      "source": "compositions/components/caption-particle-burst.html",
+      "compositionId": "caption-particle-burst",
+      "duration": 8,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "captions",
+        "subtitles",
+        "particles",
+        "impact",
+        "word-highlight"
+      ],
+      "summary": "Timed captions with keyword emphasis and small particle bursts.",
+      "useWhen": "Use for energetic emphasis on selected spoken keywords.",
+      "integration": "Provide word/group timing data and keyword indices; avoid overusing bursts on every word.",
+      "parameters": [
+        {
+          "id": "wordTimings",
+          "type": "array",
+          "default": [],
+          "source": "component script input"
+        },
+        {
+          "id": "keywordIndices",
+          "type": "array",
+          "default": [],
+          "source": "component script input"
+        }
+      ],
+      "requirements": [
+        "GSAP",
+        "Timed word data"
+      ]
+    },
+    {
+      "id": "camera-shake",
+      "name": "Camera Shake",
+      "kind": "component",
+      "category": "camera",
+      "source": "compositions/components/camera-shake.html",
+      "compositionId": "camera-shake",
+      "duration": 6,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "camera",
+        "shake",
+        "handheld",
+        "impact",
+        "motion"
+      ],
+      "summary": "Procedural camera shake with selectable camera profile, intensity, frequency and rotation.",
+      "useWhen": "Add controlled handheld energy or a short impact accent; keep intensity intentional.",
+      "integration": "Apply to the target rig/layer and set composition variables.",
+      "parameters": [
+        {
+          "id": "shakeProfile",
+          "type": "enum",
+          "default": "handheld-normal-mild",
+          "options": [
+            "handheld-normal-mild",
+            "handheld-normal-strong",
+            "handheld-normal-extreme",
+            "handheld-wideangle-mild",
+            "handheld-wideangle-strong",
+            "handheld-tele-mild",
+            "handheld-tele-strong",
+            "rig-6d-shake",
+            "rig-6d-wobble"
+          ]
+        },
+        {
+          "id": "shakeIntensity",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 3,
+          "step": 0.05
+        },
+        {
+          "id": "shakeFrequency",
+          "type": "number",
+          "default": 1,
+          "min": 0.1,
+          "max": 4,
+          "step": 0.05
+        },
+        {
+          "id": "shakeRotation",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "requirements": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "yt-camera-move",
+      "name": "YouTube Camera Move",
+      "kind": "component",
+      "category": "camera",
+      "source": "compositions/components/yt-camera-move.html",
+      "compositionId": "yt-camera-move",
+      "duration": 4,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "camera",
+        "punch-in",
+        "zoom",
+        "slide",
+        "tilt",
+        "defocus"
+      ],
+      "summary": "Reusable camera punch-in, slide, 3D tilt, reset and edge-defocus helpers.",
+      "useWhen": "Add a creator-style punch-in to footage, a card or a sub-composition.",
+      "integration": "Call window.ytCameraMove, window.ytCameraReset and optionally window.ytDefocusPulse from the host timeline.",
+      "parameters": [
+        {
+          "id": "zoom",
+          "type": "number",
+          "default": 0.11,
+          "unit": "scale delta"
+        },
+        {
+          "id": "slideY",
+          "type": "number",
+          "default": -26,
+          "unit": "pixels"
+        },
+        {
+          "id": "tilt",
+          "type": "number",
+          "default": 3,
+          "unit": "degrees"
+        },
+        {
+          "id": "pan",
+          "type": "number",
+          "default": -2,
+          "unit": "degrees"
+        },
+        {
+          "id": "dur",
+          "type": "number",
+          "default": 1.2,
+          "unit": "seconds"
+        }
+      ],
+      "requirements": [
+        "GSAP",
+        "Target element"
+      ]
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch Transition",
+      "kind": "block",
+      "category": "transitions",
+      "source": "compositions/glitch.html",
+      "compositionId": "main",
+      "duration": 4,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "glitch",
+        "shader",
+        "transition",
+        "digital",
+        "distortion"
+      ],
+      "summary": "WebGL-based transition with a digital glitch treatment between two demo scenes.",
+      "useWhen": "Use for a deliberate digital interruption, reveal or tech-themed transition.",
+      "integration": "Standalone composition; replace the demo scenes with the actual from/to visuals.",
+      "parameters": [
+        {
+          "id": "duration",
+          "type": "number",
+          "default": 4,
+          "unit": "seconds",
+          "source": "data-duration"
+        }
+      ],
+      "requirements": [
+        "WebGL-capable browser",
+        "GSAP"
+      ]
+    },
+    {
+      "id": "flash-through-white",
+      "name": "Flash Through White",
+      "kind": "block",
+      "category": "transitions",
+      "source": "compositions/flash-through-white.html",
+      "compositionId": "main",
+      "duration": 4,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tags": [
+        "flash",
+        "white-flash",
+        "transition",
+        "impact",
+        "light"
+      ],
+      "summary": "WebGL transition that moves between two visual states through a bright flash.",
+      "useWhen": "Use for a high-energy transition or a visual beat that needs a bright wipe.",
+      "integration": "Standalone composition; replace the demo scenes with the intended visual states.",
+      "parameters": [
+        {
+          "id": "duration",
+          "type": "number",
+          "default": 4,
+          "unit": "seconds",
+          "source": "data-duration"
+        }
+      ],
+      "requirements": [
+        "WebGL-capable browser",
+        "GSAP"
+      ]
+    },
+    {
+      "id": "grain-overlay",
+      "name": "Film Grain Overlay",
+      "kind": "component",
+      "category": "texture",
+      "source": "compositions/components/grain-overlay.html",
+      "compositionId": null,
+      "duration": null,
+      "resolution": null,
+      "tags": [
+        "grain",
+        "texture",
+        "film",
+        "overlay",
+        "noise"
+      ],
+      "summary": "CSS/SVG fractal-noise overlay with animated grain texture.",
+      "useWhen": "Add subtle texture to reduce an overly sterile digital finish.",
+      "integration": "Copy the HTML snippet into the target composition and adjust the documented CSS values.",
+      "parameters": [
+        {
+          "id": "opacity",
+          "type": "number",
+          "default": 0.15,
+          "min": 0,
+          "max": 1,
+          "source": ".grain-texture opacity"
+        },
+        {
+          "id": "speed",
+          "type": "number",
+          "default": 0.5,
+          "unit": "seconds",
+          "source": "hf-grain-noise animation duration"
+        },
+        {
+          "id": "zIndex",
+          "type": "number",
+          "default": 100,
+          "source": "#grain-overlay z-index"
+        }
+      ],
+      "requirements": [
+        "Inline snippet integration"
+      ]
+    }
+  ]
+}
