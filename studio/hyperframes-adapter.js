@@ -37,7 +37,9 @@ function buildSceneMotion(scene) {
       throw new RangeError("Effect " + item.effectId + " must have a positive duration and fit inside scene " + scene.id + ".");
     }
     const target = item.target ?? "scene";
-    if (typeof target !== "string" || !target.trim()) throw new TypeError("Effect target must be a non-empty selector.");
+    if (target !== "scene") {
+      throw new Error("Scene " + scene.id + " currently supports camera motion on its composition host only (target: \"scene\").");
+    }
     const vars = {
       scale: 1 + config.values.zoom,
       x: 0,
@@ -50,10 +52,9 @@ function buildSceneMotion(scene) {
       transformOrigin: "50% 50%",
     };
     lines.push(
-      "      { const scene = document.getElementById(" + scriptJson(scene.id) + ");",
-      "        const target = " + scriptJson(target) + " === \"scene\" ? scene : scene && scene.querySelector(" + scriptJson(target) + ");",
-      "        if (!target) throw new Error(" + JSON.stringify("Motion target not found in scene " + scene.id + ": " + target) + ");",
-      "        window.__timelines[" + scriptJson(scene.id) + "].to(target, " + scriptJson(vars) + ", " + start + "); }"
+      "      { const target = document.getElementById(" + scriptJson(scene.id) + ");",
+      "        if (!target) throw new Error(" + JSON.stringify("Motion target not found for scene " + scene.id) + ");",
+      "        window.__timelines[\"main\"].to(target, " + scriptJson(vars) + ", " + (scene.start + start) + "); }"
     );
   }
   return lines;
@@ -90,9 +91,6 @@ export function renderHyperFramesDocument(input) {
     ' src="' + esc(track.src) + '" preload="metadata" style="display:none"></audio>'
   ).join("\n");
 
-  const timelines = project.scenes.map((scene) =>
-    "      window.__timelines[" + scriptJson(scene.id) + "] = window.__timelines[" + scriptJson(scene.id) + "] || gsap.timeline({ paused: true });"
-  ).join("\n");
   const motion = project.scenes.flatMap(buildSceneMotion).join("\n");
 
   return [
@@ -110,7 +108,6 @@ export function renderHyperFramesDocument(input) {
     audioMarkup,
     '    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>',
     '    <script>window.__timelines=window.__timelines||{};window.__timelines["main"]=window.__timelines["main"]||gsap.timeline({paused:true});',
-    timelines,
     motion,
     "    </script>",
     "  </body>",
