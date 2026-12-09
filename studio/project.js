@@ -32,6 +32,17 @@ export function validateProject(project) {
     }
   }
 
+  if (project.audio !== undefined && !Array.isArray(project.audio)) errors.push("audio must be an array when provided.");
+  if (Array.isArray(project.audio)) {
+    for (const [index, track] of project.audio.entries()) {
+      const label = `audio[${index}]`;
+      if (!isObject(track)) { errors.push(`${label} must be an object.`); continue; }
+      if (typeof track.src !== "string" || !track.src.trim()) errors.push(`${label}.src is required.`);
+      if (track.start !== undefined && (!Number.isFinite(track.start) || track.start < 0)) errors.push(`${label}.start must be zero or greater.`);
+      if (track.duration !== undefined && !positiveNumber(track.duration)) errors.push(`${label}.duration must be positive.`);
+    }
+  }
+
   if (project.locale !== undefined && (typeof project.locale !== "string" || !/^[a-z]{2,3}(-[A-Z]{2})?$/.test(project.locale))) {
     errors.push("locale must be a BCP 47 language tag such as pt-BR or en.");
   }
@@ -56,10 +67,15 @@ export function validateProject(project) {
   }
 
   if (settings && settings.durationMode === "fixed" && Array.isArray(project.scenes)) {
-    const timelineEnd = project.scenes.reduce((end, scene) => {
+    const sceneEnd = project.scenes.reduce((end, scene) => {
       if (!isObject(scene) || !Number.isFinite(scene.start) || !positiveNumber(scene.duration)) return end;
       return Math.max(end, scene.start + scene.duration);
     }, 0);
+    const audioEnd = (project.audio ?? []).reduce((end, track) => {
+      if (!isObject(track) || !Number.isFinite(track.start ?? 0) || !positiveNumber(track.duration)) return end;
+      return Math.max(end, (track.start ?? 0) + track.duration);
+    }, 0);
+    const timelineEnd = Math.max(sceneEnd, audioEnd);
     if (positiveNumber(settings.duration) && timelineEnd > settings.duration + 1e-9) {
       errors.push("A scene extends beyond the fixed project duration.");
     }
@@ -75,7 +91,9 @@ export function assertValidProject(project) {
 
 export function getProjectDuration(project) {
   assertValidProject(project);
-  const timelineEnd = project.scenes.reduce((end, scene) => Math.max(end, scene.start + scene.duration), 0);
+  const sceneEnd = project.scenes.reduce((end, scene) => Math.max(end, scene.start + scene.duration), 0);
+  const audioEnd = (project.audio ?? []).reduce((end, track) => track.duration === undefined ? end : Math.max(end, (track.start ?? 0) + track.duration), 0);
+  const timelineEnd = Math.max(sceneEnd, audioEnd);
   return project.settings.durationMode === "fixed" ? project.settings.duration : timelineEnd;
 }
 
