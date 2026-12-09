@@ -91,6 +91,8 @@ Preserve the aspect ratio explicitly requested by the person. Do not silently ch
 
 ## Project hygiene: never confuse tests with production
 
+- The canonical entry point for the current project is the root `index.html` only after checking its metadata and the active brief. Nested folders such as `celular-gasto-glam/` and `celular-grande-visual/` are separate experiments/alternate compositions; do not select their `index.html` files as the main video unless the user explicitly chooses that project. Never discover the entry point by grabbing the first file named `index.html`.
+
 The root `index.html` is the active composition only when the project configuration and current brief identify it as such. Before editing, inspect project metadata and composition references.
 
 - Treat files explicitly named `test`, `smoke`, `fixture`, `example`, `demo`, `draft` or `preview` as non-production unless the current brief explicitly promotes them.
