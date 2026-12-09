@@ -60,6 +60,6 @@ test("escapes script-breaking scene identifiers in generated JavaScript", () => 
   project.scenes[0].id = "</script><script>alert(1)</script>";
   project.scenes[0].effects = [{ effectId: "yt-camera-move" }];
   const html = renderHyperFramesDocument(project);
-  assert.ok(!html.includes('JSON.stringify("</script>'));
+  assert.ok(!html.includes('</script><script>alert(1)</script>'));
   assert.ok(html.includes("\\u003c/script\\u003e"));
 });
