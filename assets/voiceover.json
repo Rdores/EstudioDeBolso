@@ -1,0 +1,213 @@
+{
+  "text": "A Isa é muito lésbica. Eu sei que você tá de caso com a Ana Clara. Eu sei",
+  "voice": "pt-BR-AntonioNeural",
+  "audio": "/workspaces/projetoCode/assets/voiceover.mp3",
+  "duration": 7.032,
+  "duration_ms": 7032,
+  "language": "pt",
+  "words": [
+    {
+      "word": " A",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": " isa",
+      "start": 0.3,
+      "end": 0.52
+    },
+    {
+      "word": " é",
+      "start": 0.52,
+      "end": 0.6
+    },
+    {
+      "word": " muito",
+      "start": 0.6,
+      "end": 0.96
+    },
+    {
+      "word": " lésbica.",
+      "start": 0.96,
+      "end": 1.52
+    },
+    {
+      "word": " Eu",
+      "start": 2.08,
+      "end": 2.56
+    },
+    {
+      "word": " sei",
+      "start": 2.56,
+      "end": 2.76
+    },
+    {
+      "word": " que",
+      "start": 2.76,
+      "end": 2.9
+    },
+    {
+      "word": " você",
+      "start": 2.9,
+      "end": 3.08
+    },
+    {
+      "word": " está",
+      "start": 3.08,
+      "end": 3.28
+    },
+    {
+      "word": " de",
+      "start": 3.28,
+      "end": 3.4
+    },
+    {
+      "word": " caso",
+      "start": 3.4,
+      "end": 3.68
+    },
+    {
+      "word": " com",
+      "start": 3.68,
+      "end": 3.94
+    },
+    {
+      "word": " a",
+      "start": 3.94,
+      "end": 4.06
+    },
+    {
+      "word": " Ana",
+      "start": 4.06,
+      "end": 4.22
+    },
+    {
+      "word": " Clara.",
+      "start": 4.22,
+      "end": 4.6
+    },
+    {
+      "word": " Eu",
+      "start": 5.44,
+      "end": 5.76
+    },
+    {
+      "word": " sei.",
+      "start": 5.76,
+      "end": 6.08
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.52,
+      "text": " A isa é muito lésbica.",
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": " isa",
+          "start": 0.3,
+          "end": 0.52
+        },
+        {
+          "word": " é",
+          "start": 0.52,
+          "end": 0.6
+        },
+        {
+          "word": " muito",
+          "start": 0.6,
+          "end": 0.96
+        },
+        {
+          "word": " lésbica.",
+          "start": 0.96,
+          "end": 1.52
+        }
+      ]
+    },
+    {
+      "start": 2.08,
+      "end": 4.6,
+      "text": " Eu sei que você está de caso com a Ana Clara.",
+      "words": [
+        {
+          "word": " Eu",
+          "start": 2.08,
+          "end": 2.56
+        },
+        {
+          "word": " sei",
+          "start": 2.56,
+          "end": 2.76
+        },
+        {
+          "word": " que",
+          "start": 2.76,
+          "end": 2.9
+        },
+        {
+          "word": " você",
+          "start": 2.9,
+          "end": 3.08
+        },
+        {
+          "word": " está",
+          "start": 3.08,
+          "end": 3.28
+        },
+        {
+          "word": " de",
+          "start": 3.28,
+          "end": 3.4
+        },
+        {
+          "word": " caso",
+          "start": 3.4,
+          "end": 3.68
+        },
+        {
+          "word": " com",
+          "start": 3.68,
+          "end": 3.94
+        },
+        {
+          "word": " a",
+          "start": 3.94,
+          "end": 4.06
+        },
+        {
+          "word": " Ana",
+          "start": 4.06,
+          "end": 4.22
+        },
+        {
+          "word": " Clara.",
+          "start": 4.22,
+          "end": 4.6
+        }
+      ]
+    },
+    {
+      "start": 5.44,
+      "end": 6.08,
+      "text": " Eu sei.",
+      "words": [
+        {
+          "word": " Eu",
+          "start": 5.44,
+          "end": 5.76
+        },
+        {
+          "word": " sei.",
+          "start": 5.76,
+          "end": 6.08
+        }
+      ]
+    }
+  ]
+}

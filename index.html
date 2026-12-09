@@ -21,177 +21,259 @@
         overflow: hidden;
         background: #07090f;
       }
-      .main-text {
+      .clip {
         position: absolute;
-        bottom: 220px;
-        width: 100%;
-        text-align: center;
-        color: #e0f7fa;
-        font-size: 48px;
-        font-weight: bold;
-        line-height: 1.2;
+        inset: 0;
       }
-      .subtitle {
-        position: absolute;
-        bottom: 150px;
-        width: 100%;
-        text-align: center;
-        color: #00d4ff;
-        font-size: 24px;
-        margin-bottom: 20px;
-      }
-      .caption-block {
-        position: absolute;
-        bottom: 130px;
-        width: 100%;
-        text-align: center;
-        color: #00d4ff;
-        font-size: 36px;
-        font-weight: bold;
-        text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
-        margin-bottom: 4px;
+      .word-span {
+        position: relative;
+        z-index: 10;
+        display: inline-block;
+        margin: 0 2px;
       }
     </style>
   </head>
   <body>
+
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="6.62"
+      data-duration="7.532"
       data-width="720"
       data-height="1280"
       data-fps="30"
       data-has-audio="true"
     >
 
-      <div class="main-text" id="main-text">
-        w isa eh mt lesbica, gostou da edicao? eu fiz com i.a
+      <!-- Sub-composições montadas via data-composition-src -->
+      <!-- Cena 1: Gancho visual (0s - 5s) -->
+      <div
+        data-composition-src="compositions/cena-gancho.html"
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+        style="width: 720px; height: 1280px;"
+      ></div>
+
+      <!-- Cena 2: Descoberta (5s - 12s) -->
+      <div
+        data-composition-src="compositions/cena-descoberta.html"
+        data-start="5"
+        data-duration="7"
+        data-track-index="1"
+        style="width: 720px; height: 1280px;"
+      ></div>
+
+      <!-- Cena 3: Celular + Nuvem + IA (12s - 20s) -->
+      <div
+        data-composition-src="compositions/cena-cloud-ia.html"
+        data-start="12"
+        data-duration="8"
+        data-track-index="2"
+        style="width: 720px; height: 1280px;"
+      ></div>
+
+      <!-- Cena 4: Checklist (20s - 29s) -->
+      <div
+        data-composition-src="compositions/cena-checklist.html"
+        data-start="20"
+        data-duration="9"
+        data-track-index="3"
+        style="width: 720px; height: 1280px;"
+      ></div>
+
+      <!-- Cena 5: Fechamento (29s - 35s) -->
+      <div
+        data-composition-src="compositions/cena-fechamento.html"
+        data-start="29"
+        data-duration="6.532"
+        data-track-index="4"
+        style="width: 720px; height: 1280px;"
+      ></div>
+
+      <!-- Legendas dinâmicas sobrepostas -->
+      <div
+        id="caption-host"
+        data-track-kind="captions"
+        data-start="0"
+        data-duration="7.532"
+        style="
+          position: absolute;
+          width: 100%;
+          text-align: center;
+          bottom: 100px;
+          margin-bottom: 4px;
+          pointer-events: none;
+        "
+      ></div>
+
+      <!-- Título/texto principal - com data-layout-allow-safe-zone e data-layout-allow-occlusion -->
+      <div
+        id="main-text"
+        class="main-text"
+        data-track-kind="subtitle"
+        data-start="0"
+        data-duration="7.532"
+        style="
+          position: absolute;
+          width: 100%;
+          text-align: center;
+          bottom: 200px;
+          pointer-events: none;
+          color: #e0f7fa;
+          font-size: 48px;
+          font-weight: bold;
+          line-height: 1.2;
+        "
+        data-layout-allow-safe-zone="true"
+        data-layout-allow-occlusion="true"
+      >
+        <!-- Palavras serão animadas pelo GSAP timeline -->
       </div>
 
-      <div class="subtitle" id="sub-text">
-        Teste do sistema HyperFrames - audio gerado por IA
-      </div>
     </div>
 
-    <audio id="audio-main" data-start="0" data-duration="6.12" src="assets/celular_gratis.mp3" preload="metadata" style="display: none;"></audio>
+    <audio id="audio-main" data-start="0" data-duration="7.032" src="assets/voiceover.mp3" preload="metadata" style="display: none;"></audio>
 
     <script>
-      // Initialize timelines
+      // Initialize timelines - padrão HyperFrames
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = gsap.timeline({ paused: true });
 
       var tl = window.__timelines["main"];
 
-      // Texto principal - fade in
-      tl.fromTo(
-        "#main-text",
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: "power3.out" },
-        0,
-      );
-
-      // Subtítulo aparecendo depois
-      tl.fromTo(
-        "#sub-text",
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-        0.5,
-      );
-
-      // Dados das palavras do audio
+      // Palavras da narração com tempos exatos do audio
       const wordsData = [
-        { id: "word1", text: "WIs", start: 0.0, end: 0.92 },
-        { id: "word2", text: "é", start: 0.92, end: 1.04 },
-        { id: "word3", text: "em", start: 1.04, end: 1.16 },
-        { id: "word4", text: "Teleésbica.", start: 1.16, end: 1.88 },
-        { id: "word5", text: "Gostou", start: 2.22, end: 2.52 },
-        { id: "word6", text: "da", start: 2.52, end: 2.68 },
-        { id: "word7", text: "edição?", start: 2.68, end: 3.0 },
-        { id: "word8", text: "Eu", start: 3.94, end: 4.14 },
-        { id: "word9", text: "fiz", start: 4.14, end: 4.4 },
-        { id: "word10", text: "com", start: 4.4, end: 4.62 },
-        { id: "word11", text: "i", start: 4.62, end: 4.74 },
-        { id: "word12", text: ".a.", start: 4.74, end: 5.22 },
+        { id: "word1", text: "A", start: 0.0, end: 0.3 },
+        { id: "word2", text: "isa", start: 0.3, end: 0.52 },
+        { id: "word3", text: "é", start: 0.52, end: 0.6 },
+        { id: "word4", text: "muito", start: 0.6, end: 0.96 },
+        { id: "word5", text: "lésbica.", start: 0.96, end: 1.52 },
+        { id: "word6", text: "Eu", start: 2.08, end: 2.56 },
+        { id: "word7", text: "sei", start: 2.56, end: 2.76 },
+        { id: "word8", text: "que", start: 2.76, end: 2.9 },
+        { id: "word9", text: "você", start: 2.9, end: 3.08 },
+        { id: "word10", text: "está", start: 3.08, end: 3.28 },
+        { id: "word11", text: "de", start: 3.28, end: 3.4 },
+        { id: "word12", text: "caso", start: 3.4, end: 3.68 },
+        { id: "word13", text: "com", start: 3.68, end: 3.94 },
+        { id: "word14", text: "a", start: 3.94, end: 4.06 },
+        { id: "word15", text: "Ana", start: 4.06, end: 4.22 },
+        { id: "word16", text: "Clara.", start: 4.22, end: 4.6 },
+        { id: "word17", text: "Eu", start: 5.44, end: 5.76 },
+        { id: "word18", text: "sei.", start: 5.76, end: 6.08 },
       ];
 
-      // Quebrar o texto em spans para animação palavra por palavra
+      // Inserir spans de palavras no main-text
       const mainText = document.getElementById("main-text");
       mainText.innerHTML = "";
 
       wordsData.forEach((wd, idx) => {
         const span = document.createElement("span");
         span.className = "word-span";
+        span.setAttribute("data-word-index", idx.toString());
         span.textContent = wd.text;
         span.style.display = "inline-block";
         span.style.margin = "0 2px";
         mainText.appendChild(span);
       });
 
-      // Animar cada palavra entrando com scale 1.1
+      // Animar cada palavra entrando com scale 1.1 e destaque
       wordsData.forEach((wd, idx) => {
         const span = mainText.children[idx];
+        // Cores diferentes para cada segmento
+        let accentColor = "#00d4ff"; // ciano padrão
+        if (idx < 5) {
+          // "A ISA é muito lésbica." - ciano/azul
+          accentColor = "#00d4ff";
+        } else if (idx >= 5 && idx < 16) {
+          // "Eu sei que você tá de caso com a Ana Clara." - verde/amber
+          accentColor = "#52e13d";
+        } else {
+          // "Eu sei." - vermelho/púrpura
+          accentColor = "#a855f7";
+        }
+
         tl.fromTo(
           span,
           { opacity: 0, transform: "scale(0.8)" },
-          { opacity: 1, transform: "scale(1.1)", duration: 0.3, ease: "power3.out" },
+          { opacity: 1, transform: "scale(1.1)", duration: 0.4, ease: "power3.out" },
           wd.start,
         );
         // Retornar ao normal após aparecer - usa tl.set como kill determinístico
         tl.set(
           span,
-          { opacity: 1, transform: "scale(1)", visibility: "hidden" },
+          { opacity: 1, transform: "scale(1)", color: accentColor },
           { duration: 0.2, ease: "power3.in" },
           wd.end + 0.3,
         );
       });
 
-      // Legendas em blocos de 2-3 palavras (baseado nos segments do JSON)
-      // Posicionadas dentro da safe zone (80% da altura, bottom: 130px)
-      // Bloco 1: "WIs é em" (0.0 a 1.16)
-      // Bloco 2: "Teleésbica Gostou" (1.16 a 2.52)
-      // Bloco 3: "da edição?" (2.68 a 3.0)
-      // Bloco 4: "Eu fiz com" (3.94 a 4.4)
-      // Bloco 5: "i .a." (4.4 a 5.22)
+      // Destacar palavras-chave: "A ISA" e "EU SEI!"
+      const keyWordIndices = [0, 1, 16, 17]; // A, isa, Eu, sei.
+      keyWordIndices.forEach((idx) => {
+        const span = mainText.children[idx];
+        const wd = wordsData.find(w => w.id === keyWordIndices.includes(idx + 100) ? idx : '');
+        if (!span || !wd) return;
 
-      const captionHost = document.createElement("div");
-      captionHost.style.position = "absolute";
-      captionHost.style.width = "100%";
-      captionHost.style.textAlign = "center";
-      captionHost.style.bottom = "130px";
-      captionHost.style.fontSize = "36px";
-      captionHost.style.fontWeight = "bold";
-      captionHost.style.color = "#00d4ff";
-      captionHost.style.textShadow = "0 0 8px rgba(0, 212, 255, 0.8)";
-      captionHost.style.marginBottom = "4px";
-      mainText.parentNode.appendChild(captionHost);
+        // "A ISA" - destaque no início
+        if (idx < 2) {
+          tl.to(
+            span,
+            { scale: 1.3, color: "#ffd700", duration: 0.3, ease: "power3.out" },
+            wd.start,
+          );
+          tl.to(
+            span,
+            { scale: 1.1, color: accentColor, duration: 0.3, ease: "power3.in" },
+            wd.end - 0.2,
+          );
+        }
+        // "EU SEI!" - destaque no final
+        else {
+          tl.to(
+            span,
+            { scale: 1.3, color: "#ffd700", duration: 0.3, ease: "power3.out" },
+            wd.start,
+          );
+          tl.to(
+            span,
+            { scale: 1.1, color: accentColor, duration: 0.3, ease: "power3.in" },
+            wd.end - 0.2,
+          );
+        }
+      });
 
-      // Dados das legendas com tempos e texto agrupado
+      // Legendas em blocos de 2-3 palavras
+      const captionHost = document.getElementById("caption-host");
+
       const captionBlocks = [
-        { start: 0.0, end: 1.16, text: "WIs é em", group: "c1" },
-        { start: 1.16, end: 2.52, text: "Teleésbica Gostou", group: "c2" },
-        { start: 2.68, end: 3.0, text: "da edição?", group: "c3" },
-        { start: 3.94, end: 4.4, text: "Eu fiz com", group: "c4" },
-        { start: 4.4, end: 5.22, text: "i .a.", group: "c5" },
+        { start: 0.0, end: 1.52, text: "A Isa é muito lésbica.", group: "c1" },
+        { start: 2.08, end: 4.6, text: "Eu sei que você tá de caso com a Ana Clara.", group: "c2" },
+        { start: 5.44, end: 6.08, text: "Eu sei.", group: "c3" },
       ];
 
       captionBlocks.forEach((block, idx) => {
         const blockEl = document.createElement("div");
         blockEl.className = "caption-block";
+        blockEl.setAttribute("data-layout-allow-safe-zone", "true");
         blockEl.style.opacity = "0";
         blockEl.style.transform = "translateY(20px)";
         blockEl.style.visibility = "hidden";
+        blockEl.style.color = "#00d4ff";
+        blockEl.style.textShadow = "0 0 8px rgba(0, 212, 255, 0.8)";
+        blockEl.style.fontSize = "36px";
+        blockEl.style.fontWeight = "bold";
         blockEl.textContent = block.text;
         captionHost.appendChild(blockEl);
 
-        // Entrada da legenda
         tl.fromTo(
           blockEl,
           { opacity: 0, transform: "translateY(20px)" },
           { opacity: 1, transform: "translateY(0)", duration: 0.5, ease: "power3.out" },
           block.start,
         );
-        // Saída da legenda com tl.set kill determinístico
         tl.set(
           blockEl,
           { opacity: 0, transform: "translateY(20px)", visibility: "hidden" },
@@ -199,6 +281,16 @@
           block.end,
         );
       });
+
+      // Áudio - HyperFrames gerencia play/pause via data-start/data-duration
+      const audioMain = document.getElementById("audio-main");
+      if (audioMain) {
+        audioMain.currentTime = 0;
+      }
+
+      // Registrar timeline final - padrão HyperFrames
+      window.__timelines["main"] = tl;
     </script>
+
   </body>
 </html>
