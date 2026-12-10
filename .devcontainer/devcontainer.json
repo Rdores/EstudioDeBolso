@@ -1,0 +1,6 @@
+{
+  "name": "Estudio de Bolso IA",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg && mkdir -p \"$HOME/.cache\" && chmod go-w \"$HOME/.cache\" && npm install",
+  "postStartCommand": "mkdir -p \"$HOME/.cache\" && chmod go-w \"$HOME/.cache\""
+}
